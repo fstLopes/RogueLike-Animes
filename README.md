@@ -1,7 +1,7 @@
 # Torre do Eclipse
 
-Roguelike de navegador com combate por turnos: seis torres (270 andares no total),
-rotas, eventos, lojas, descanso, maestria de itens, transformações e 317 itens.
+Roguelike de navegador com combate por turnos: sete torres (320 andares no total),
+rotas, eventos, lojas, descanso, maestria de itens, transformações e 357 itens.
 
 **[Jogue no navegador](https://fstlopes.github.io/RogueLike-Animes/)**
 
@@ -21,12 +21,15 @@ Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requ
 | Torre | Arcos (chefe de cada um) | Itens |
 |---|---|---|
 | **Jujutsu Kaisen** | Ventre Amaldiçoado (Mahito) · Intercâmbio de Kyoto (Hanami) · Inventário Oculto (Toji) · Incidente de Shibuya (Kenjaku) · Jogo do Abate (Sukuna) | 40 novos + Nuvem Brincalhona |
+| **Bleach** | Cidade de Karakura (Menos Grande) · Soul Society (Byakuya) · Hueco Mundo (Ulquiorra) · Karakura Falsa (Aizen) · Guerra Sangrenta (Yhwach) | 40 novos + Zangetsu e Sode no Shirayuki |
 
 - Mesma estrutura das outras torres de anime: 50 andares, 5 arcos, subchefe no 5º e
   chefe no 10º andar de cada arco, nível máximo 30.
 - Os itens que a obra já tinha na torre clássica continuam com as mesmas chaves e
   agora também contam para o "Mestre de …" e para a barra da obra no índice.
-- Transformações novas: Receptáculo de Sukuna e Rei das Maldições (Dedo de Sukuna).
+- Transformações novas: Receptáculo de Sukuna e Rei das Maldições (Dedo de Sukuna);
+  Hollowficação, Resurrección: Pantera, Segunda Etapa, Getsuga Final, Vollständig e
+  Fusão com o Hōgyoku (Bleach).
 - **Ícones provisórios:** os itens e retratos das torres novas são emblemas gerados
   por `ferramentas/icones/provisorios.ts` (marcados com `"provisorio": true` no
   manifesto). Para trocar por uma ilustração, sobrescreva o `.webp` com o mesmo nome.
@@ -134,7 +137,7 @@ Na tela inicial você escolhe a torre:
 
 ### Ícones e retratos
 
-- `public/icones/` tem 261 ícones de itens e 150 retratos de inimigos (WebP,
+- `public/icones/` tem 301 ícones de itens e 180 retratos de inimigos (WebP,
   176 × 176), listados em `public/icones/manifesto.json`. `public/icones/index.html`
   é uma galeria para conferir tudo no navegador. Veja `docs/icones-v2.2.md`.
 - Os ícones aparecem nas recompensas, na mochila, na ficha, no perfil e nos botões

@@ -1,5 +1,6 @@
 // Arsenal das torres de anime: junta os itens de cada obra num só conjunto.
 // Esses itens só aparecem nas torres de anime (a torre clássica mantém o catálogo original).
+import { arsenalBleach } from "./bleach.ts";
 import { arsenalDemonSlayer } from "./demon-slayer.ts";
 import { montarArsenal, type ArsenalMontado } from "./definicao.ts";
 import { arsenalDragonBall } from "./dragon-ball.ts";
@@ -13,6 +14,7 @@ const partes: ArsenalMontado[] = [
   montarArsenal("Demon Slayer", arsenalDemonSlayer),
   montarArsenal("Dragon Ball", arsenalDragonBall),
   montarArsenal("Jujutsu Kaisen", arsenalJujutsuKaisen),
+  montarArsenal("Bleach", arsenalBleach),
 ];
 
 export const itensDoArsenal = partes.flatMap((p) => p.itens);

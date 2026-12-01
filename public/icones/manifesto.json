@@ -2127,6 +2127,366 @@
       "raridade": 2,
       "arquivo": "itens/jk_shoko.webp",
       "provisorio": true
+    },
+    "bl_asauchi": {
+      "chave": "bl_asauchi",
+      "nome": "Asauchi",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bl_asauchi.webp",
+      "provisorio": true
+    },
+    "bl_arco_quincy": {
+      "chave": "bl_arco_quincy",
+      "nome": "Arco Quincy",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bl_arco_quincy.webp",
+      "provisorio": true
+    },
+    "bl_ruri_iro": {
+      "chave": "bl_ruri_iro",
+      "nome": "Ruri'iro Kujaku",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bl_ruri_iro.webp",
+      "provisorio": true
+    },
+    "bl_hozukimaru": {
+      "chave": "bl_hozukimaru",
+      "nome": "Hōzukimaru",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bl_hozukimaru.webp",
+      "provisorio": true
+    },
+    "bl_zabimaru": {
+      "chave": "bl_zabimaru",
+      "nome": "Zabimaru",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bl_zabimaru.webp",
+      "provisorio": true
+    },
+    "bl_seele": {
+      "chave": "bl_seele",
+      "nome": "Seele Schneider",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bl_seele.webp",
+      "provisorio": true
+    },
+    "bl_nozarashi": {
+      "chave": "bl_nozarashi",
+      "nome": "Nozarashi",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bl_nozarashi.webp",
+      "provisorio": true
+    },
+    "bl_senbonzakura": {
+      "chave": "bl_senbonzakura",
+      "nome": "Senbonzakura",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bl_senbonzakura.webp",
+      "provisorio": true
+    },
+    "bl_tensa": {
+      "chave": "bl_tensa",
+      "nome": "Tensa Zangetsu",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/bl_tensa.webp",
+      "provisorio": true
+    },
+    "bl_kyoka": {
+      "chave": "bl_kyoka",
+      "nome": "Kyōka Suigetsu",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/bl_kyoka.webp",
+      "provisorio": true
+    },
+    "bl_kido_sho": {
+      "chave": "bl_kido_sho",
+      "nome": "Hadō #1: Shō",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/bl_kido_sho.webp",
+      "provisorio": true
+    },
+    "bl_byakurai": {
+      "chave": "bl_byakurai",
+      "nome": "Hadō #4: Byakurai",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/bl_byakurai.webp",
+      "provisorio": true
+    },
+    "bl_cero": {
+      "chave": "bl_cero",
+      "nome": "Cero",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bl_cero.webp",
+      "provisorio": true
+    },
+    "bl_shunpo": {
+      "chave": "bl_shunpo",
+      "nome": "Shunpo",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bl_shunpo.webp",
+      "provisorio": true
+    },
+    "bl_bakudo": {
+      "chave": "bl_bakudo",
+      "nome": "Bakudō #61: Rikujōkōrō",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bl_bakudo.webp",
+      "provisorio": true
+    },
+    "bl_kurohitsugi": {
+      "chave": "bl_kurohitsugi",
+      "nome": "Hadō #90: Kurohitsugi",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_kurohitsugi.webp",
+      "provisorio": true
+    },
+    "bl_hollow": {
+      "chave": "bl_hollow",
+      "nome": "Máscara Hollow",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_hollow.webp",
+      "provisorio": true
+    },
+    "bl_pantera": {
+      "chave": "bl_pantera",
+      "nome": "Pantera",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_pantera.webp",
+      "provisorio": true
+    },
+    "bl_kamishini": {
+      "chave": "bl_kamishini",
+      "nome": "Kamishini no Yari",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_kamishini.webp",
+      "provisorio": true
+    },
+    "bl_murcielago": {
+      "chave": "bl_murcielago",
+      "nome": "Murciélago",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/bl_murcielago.webp",
+      "provisorio": true
+    },
+    "bl_mugetsu": {
+      "chave": "bl_mugetsu",
+      "nome": "Mugetsu",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/bl_mugetsu.webp",
+      "provisorio": true
+    },
+    "bl_almighty": {
+      "chave": "bl_almighty",
+      "nome": "O Todo-Poderoso",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/bl_almighty.webp",
+      "provisorio": true
+    },
+    "bl_reiatsu": {
+      "chave": "bl_reiatsu",
+      "nome": "Reiatsu",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/bl_reiatsu.webp",
+      "provisorio": true
+    },
+    "bl_hierro": {
+      "chave": "bl_hierro",
+      "nome": "Hierro",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/bl_hierro.webp",
+      "provisorio": true
+    },
+    "bl_sede": {
+      "chave": "bl_sede",
+      "nome": "Sede de Batalha",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/bl_sede.webp",
+      "provisorio": true
+    },
+    "bl_blut_vene": {
+      "chave": "bl_blut_vene",
+      "nome": "Blut Vene",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/bl_blut_vene.webp",
+      "provisorio": true
+    },
+    "bl_vollstandig": {
+      "chave": "bl_vollstandig",
+      "nome": "Quincy: Vollständig",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/bl_vollstandig.webp",
+      "provisorio": true
+    },
+    "bl_hogyoku": {
+      "chave": "bl_hogyoku",
+      "nome": "Hōgyoku",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/bl_hogyoku.webp",
+      "provisorio": true
+    },
+    "bl_tapa_olho": {
+      "chave": "bl_tapa_olho",
+      "nome": "Tapa-olho de Kenpachi",
+      "obra": "Bleach",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/bl_tapa_olho.webp",
+      "provisorio": true
+    },
+    "bl_kenseikan": {
+      "chave": "bl_kenseikan",
+      "nome": "Kenseikan",
+      "obra": "Bleach",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/bl_kenseikan.webp",
+      "provisorio": true
+    },
+    "bl_shihakusho": {
+      "chave": "bl_shihakusho",
+      "nome": "Shihakushō",
+      "obra": "Bleach",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/bl_shihakusho.webp",
+      "provisorio": true
+    },
+    "bl_haori_capitao": {
+      "chave": "bl_haori_capitao",
+      "nome": "Haori de Capitão",
+      "obra": "Bleach",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/bl_haori_capitao.webp",
+      "provisorio": true
+    },
+    "bl_hakama": {
+      "chave": "bl_hakama",
+      "nome": "Hakama Shinigami",
+      "obra": "Bleach",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/bl_hakama.webp",
+      "provisorio": true
+    },
+    "bl_calca_arrancar": {
+      "chave": "bl_calca_arrancar",
+      "nome": "Calça de Arrancar",
+      "obra": "Bleach",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/bl_calca_arrancar.webp",
+      "provisorio": true
+    },
+    "bl_waraji": {
+      "chave": "bl_waraji",
+      "nome": "Waraji Shinigami",
+      "obra": "Bleach",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/bl_waraji.webp",
+      "provisorio": true
+    },
+    "bl_botas_quincy": {
+      "chave": "bl_botas_quincy",
+      "nome": "Botas do Wandenreich",
+      "obra": "Bleach",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/bl_botas_quincy.webp",
+      "provisorio": true
+    },
+    "bl_lanche": {
+      "chave": "bl_lanche",
+      "nome": "Lanche da Orihime",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/bl_lanche.webp",
+      "provisorio": true
+    },
+    "bl_gikongan": {
+      "chave": "bl_gikongan",
+      "nome": "Gikongan",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/bl_gikongan.webp",
+      "provisorio": true
+    },
+    "bl_remedio": {
+      "chave": "bl_remedio",
+      "nome": "Kit da 4ª Divisão",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/bl_remedio.webp",
+      "provisorio": true
+    },
+    "bl_shun_shun": {
+      "chave": "bl_shun_shun",
+      "nome": "Shun Shun Rikka",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/bl_shun_shun.webp",
+      "provisorio": true
     }
   },
   "inimigos": [
@@ -3908,6 +4268,386 @@
       ],
       "papel": "chefe",
       "arquivo": "inimigos/jujutsu-kaisen/50.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Fishbone D",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/01.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Acidwire",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/02.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Shrieker",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/03.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Hollow do Parque",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/04.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Grand Fisher",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/05.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Menos Grande",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/10.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Jidanbō",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/11.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Ikkaku Madarame",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/12.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Renji Abarai",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/13.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Mayuri Kurotsuchi",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/14.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Kenpachi Zaraki",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/15.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Byakuya Kuchiki",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/20.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Di Roy Rinker",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/21.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Yammy Llargo",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/22.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Nnoitra Gilga",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/23.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Szayelaporro Granz",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/24.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Grimmjow Jaegerjaquez",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/25.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Ulquiorra Cifer",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/30.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Coyote Starrk",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/31.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Tier Harribel",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/32.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Barragan Luisenbarn",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/33.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Wonderweiss Margela",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/34.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Gin Ichimaru",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/35.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Sōsuke Aizen",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/40.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Bambietta Basterbine",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/41.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "As Nödt",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/42.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Bazz-B",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/43.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Askin Nakk Le Vaar",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/44.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Jugram Haschwalth",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/45.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Yhwach",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/50.webp",
       "provisorio": true
     }
   ]

@@ -15,16 +15,16 @@
     "reactionRule": "Use a reação como parâmetro do efeito quando o motor fornecer esse resultado.",
     "implementation": "Os IDs enemy.* são pontos de integração para ações já presentes na lógica. O HTML atual não tem animação própria para cada inimigo."
   },
-  "total": 932,
+  "total": 1084,
   "count": {
     "basic": 2,
-    "weapon": 75,
-    "power": 108,
-    "special": 32,
-    "weapon_skill": 38,
-    "form": 36,
-    "consumable": 25,
-    "enemy": 614,
+    "weapon": 85,
+    "power": 120,
+    "special": 36,
+    "weapon_skill": 42,
+    "form": 42,
+    "consumable": 29,
+    "enemy": 726,
     "reveal": 2
   },
   "animations": [
@@ -3468,6 +3468,392 @@
       "catalogKey": "jk_shoko",
       "item": "Cura de Shoko",
       "animationId": "consumivel:jk_shoko"
+    },
+    {
+      "id": "weapon.bl_asauchi.basic",
+      "category": "weapon",
+      "name": "Asauchi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_asauchi",
+      "item": "Asauchi",
+      "damageType": "cut",
+      "animationId": "golpe:bl_asauchi"
+    },
+    {
+      "id": "weapon.bl_arco_quincy.basic",
+      "category": "weapon",
+      "name": "Arco Quincy",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_arco_quincy",
+      "item": "Arco Quincy",
+      "damageType": "projectile",
+      "animationId": "golpe:bl_arco_quincy"
+    },
+    {
+      "id": "weapon.bl_ruri_iro.basic",
+      "category": "weapon",
+      "name": "Ruri'iro Kujaku",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_ruri_iro",
+      "item": "Ruri'iro Kujaku",
+      "damageType": "cut",
+      "animationId": "golpe:bl_ruri_iro"
+    },
+    {
+      "id": "weapon.bl_hozukimaru.basic",
+      "category": "weapon",
+      "name": "Hōzukimaru",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_hozukimaru",
+      "item": "Hōzukimaru",
+      "damageType": "cut",
+      "animationId": "golpe:bl_hozukimaru"
+    },
+    {
+      "id": "weapon.bl_hozukimaru.sansetsukon",
+      "category": "weapon_skill",
+      "name": "Sansetsukon",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_hozukimaru",
+      "item": "Hōzukimaru",
+      "damageType": "impact",
+      "animationId": "habilidade:bl_hozukimaru"
+    },
+    {
+      "id": "weapon.bl_zabimaru.basic",
+      "category": "weapon",
+      "name": "Zabimaru",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_zabimaru",
+      "item": "Zabimaru",
+      "damageType": "cut",
+      "animationId": "golpe:bl_zabimaru"
+    },
+    {
+      "id": "weapon.bl_zabimaru.higa_zekko",
+      "category": "weapon_skill",
+      "name": "Higa Zekkō",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_zabimaru",
+      "item": "Zabimaru",
+      "damageType": "energy",
+      "animationId": "habilidade:bl_zabimaru"
+    },
+    {
+      "id": "weapon.bl_seele.basic",
+      "category": "weapon",
+      "name": "Seele Schneider",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_seele",
+      "item": "Seele Schneider",
+      "damageType": "energy",
+      "animationId": "golpe:bl_seele"
+    },
+    {
+      "id": "weapon.bl_nozarashi.basic",
+      "category": "weapon",
+      "name": "Nozarashi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_nozarashi",
+      "item": "Nozarashi",
+      "damageType": "cut",
+      "animationId": "golpe:bl_nozarashi"
+    },
+    {
+      "id": "weapon.bl_senbonzakura.basic",
+      "category": "weapon",
+      "name": "Senbonzakura",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_senbonzakura",
+      "item": "Senbonzakura",
+      "damageType": "cut",
+      "animationId": "golpe:bl_senbonzakura"
+    },
+    {
+      "id": "weapon.bl_senbonzakura.senbonzakura_kageyoshi",
+      "category": "weapon_skill",
+      "name": "Senbonzakura Kageyoshi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_senbonzakura",
+      "item": "Senbonzakura",
+      "damageType": "cut",
+      "animationId": "habilidade:bl_senbonzakura"
+    },
+    {
+      "id": "weapon.bl_tensa.basic",
+      "category": "weapon",
+      "name": "Tensa Zangetsu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_tensa",
+      "item": "Tensa Zangetsu",
+      "damageType": "cut",
+      "animationId": "golpe:bl_tensa"
+    },
+    {
+      "id": "weapon.bl_tensa.getsuga_tensho_negro",
+      "category": "weapon_skill",
+      "name": "Getsuga Tenshō Negro",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_tensa",
+      "item": "Tensa Zangetsu",
+      "damageType": "shadow",
+      "animationId": "habilidade:bl_tensa"
+    },
+    {
+      "id": "weapon.bl_kyoka.basic",
+      "category": "weapon",
+      "name": "Kyōka Suigetsu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_kyoka",
+      "item": "Kyōka Suigetsu",
+      "damageType": "cut",
+      "animationId": "golpe:bl_kyoka"
+    },
+    {
+      "id": "technique.bl_kyoka.hipnose_completa",
+      "category": "special",
+      "name": "Hipnose Completa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_kyoka",
+      "item": "Kyōka Suigetsu",
+      "animationId": "especial:bl_kyoka"
+    },
+    {
+      "id": "power.bl_kido_sho.sho",
+      "category": "power",
+      "name": "Shō",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_kido_sho",
+      "item": "Hadō #1: Shō",
+      "damageType": "impact",
+      "animationId": "habilidade:bl_kido_sho"
+    },
+    {
+      "id": "power.bl_byakurai.byakurai",
+      "category": "power",
+      "name": "Byakurai",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_byakurai",
+      "item": "Hadō #4: Byakurai",
+      "damageType": "energy",
+      "animationId": "habilidade:bl_byakurai"
+    },
+    {
+      "id": "power.bl_cero.cero",
+      "category": "power",
+      "name": "Cero",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_cero",
+      "item": "Cero",
+      "damageType": "energy",
+      "animationId": "habilidade:bl_cero"
+    },
+    {
+      "id": "power.bl_shunpo.passo_relampago",
+      "category": "power",
+      "name": "Passo Relâmpago",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_shunpo",
+      "item": "Shunpo",
+      "damageType": "cut",
+      "animationId": "habilidade:bl_shunpo"
+    },
+    {
+      "id": "technique.bl_shunpo.shunpo",
+      "category": "special",
+      "name": "Shunpo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_shunpo",
+      "item": "Shunpo",
+      "animationId": "especial:bl_shunpo"
+    },
+    {
+      "id": "power.bl_bakudo.seis_raios_de_luz",
+      "category": "power",
+      "name": "Seis Raios de Luz",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_bakudo",
+      "item": "Bakudō #61: Rikujōkōrō",
+      "damageType": "energy",
+      "animationId": "habilidade:bl_bakudo"
+    },
+    {
+      "id": "technique.bl_bakudo.rikujokoro",
+      "category": "special",
+      "name": "Rikujōkōrō",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_bakudo",
+      "item": "Bakudō #61: Rikujōkōrō",
+      "animationId": "especial:bl_bakudo"
+    },
+    {
+      "id": "power.bl_kurohitsugi.kurohitsugi",
+      "category": "power",
+      "name": "Kurohitsugi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_kurohitsugi",
+      "item": "Hadō #90: Kurohitsugi",
+      "damageType": "shadow",
+      "animationId": "habilidade:bl_kurohitsugi"
+    },
+    {
+      "id": "power.bl_hollow.cero_hollow",
+      "category": "power",
+      "name": "Cero Hollow",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_hollow",
+      "item": "Máscara Hollow",
+      "damageType": "shadow",
+      "animationId": "habilidade:bl_hollow"
+    },
+    {
+      "id": "form.bl_hollow.hollowficacao",
+      "category": "form",
+      "name": "Hollowficação",
+      "trigger": "Forma ativada",
+      "catalogKey": "bl_hollow",
+      "item": "Máscara Hollow",
+      "animationId": "forma:hollowficacao"
+    },
+    {
+      "id": "power.bl_pantera.desgarron",
+      "category": "power",
+      "name": "Desgarrón",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_pantera",
+      "item": "Pantera",
+      "damageType": "cut",
+      "animationId": "habilidade:bl_pantera"
+    },
+    {
+      "id": "form.bl_pantera.pantera",
+      "category": "form",
+      "name": "Resurrección: Pantera",
+      "trigger": "Forma ativada",
+      "catalogKey": "bl_pantera",
+      "item": "Pantera",
+      "animationId": "forma:resurreccion-pantera"
+    },
+    {
+      "id": "power.bl_kamishini.kamishini_no_yari",
+      "category": "power",
+      "name": "Kamishini no Yari",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_kamishini",
+      "item": "Kamishini no Yari",
+      "damageType": "cut",
+      "animationId": "habilidade:bl_kamishini"
+    },
+    {
+      "id": "power.bl_murcielago.lanza_del_relampago",
+      "category": "power",
+      "name": "Lanza del Relámpago",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_murcielago",
+      "item": "Murciélago",
+      "damageType": "energy",
+      "animationId": "habilidade:bl_murcielago"
+    },
+    {
+      "id": "form.bl_murcielago.segunda_etapa",
+      "category": "form",
+      "name": "Segunda Etapa",
+      "trigger": "Forma ativada",
+      "catalogKey": "bl_murcielago",
+      "item": "Murciélago",
+      "animationId": "forma:segunda-etapa"
+    },
+    {
+      "id": "power.bl_mugetsu.mugetsu",
+      "category": "power",
+      "name": "Mugetsu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_mugetsu",
+      "item": "Mugetsu",
+      "damageType": "shadow",
+      "animationId": "habilidade:bl_mugetsu"
+    },
+    {
+      "id": "form.bl_mugetsu.getsuga_final",
+      "category": "form",
+      "name": "Getsuga Final",
+      "trigger": "Forma ativada",
+      "catalogKey": "bl_mugetsu",
+      "item": "Mugetsu",
+      "animationId": "forma:getsuga-final"
+    },
+    {
+      "id": "power.bl_almighty.auswahlen",
+      "category": "power",
+      "name": "Auswählen",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_almighty",
+      "item": "O Todo-Poderoso",
+      "damageType": "energy",
+      "animationId": "habilidade:bl_almighty"
+    },
+    {
+      "id": "technique.bl_almighty.almighty",
+      "category": "special",
+      "name": "Almighty",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bl_almighty",
+      "item": "O Todo-Poderoso",
+      "animationId": "especial:bl_almighty"
+    },
+    {
+      "id": "form.bl_vollstandig.vollstandig",
+      "category": "form",
+      "name": "Vollständig",
+      "trigger": "Forma ativada",
+      "catalogKey": "bl_vollstandig",
+      "item": "Quincy: Vollständig",
+      "animationId": "forma:vollstandig"
+    },
+    {
+      "id": "form.bl_hogyoku.fusao_com_o_hogyoku",
+      "category": "form",
+      "name": "Fusão com o Hōgyoku",
+      "trigger": "Forma ativada",
+      "catalogKey": "bl_hogyoku",
+      "item": "Hōgyoku",
+      "animationId": "forma:fusao-com-o-hogyoku"
+    },
+    {
+      "id": "consumable.bl_lanche.use",
+      "category": "consumable",
+      "name": "Lanche da Orihime",
+      "trigger": "Consumível usado",
+      "catalogKey": "bl_lanche",
+      "item": "Lanche da Orihime",
+      "animationId": "consumivel:bl_lanche"
+    },
+    {
+      "id": "consumable.bl_gikongan.use",
+      "category": "consumable",
+      "name": "Gikongan",
+      "trigger": "Consumível usado",
+      "catalogKey": "bl_gikongan",
+      "item": "Gikongan",
+      "animationId": "consumivel:bl_gikongan"
+    },
+    {
+      "id": "consumable.bl_remedio.use",
+      "category": "consumable",
+      "name": "Kit da 4ª Divisão",
+      "trigger": "Consumível usado",
+      "catalogKey": "bl_remedio",
+      "item": "Kit da 4ª Divisão",
+      "animationId": "consumivel:bl_remedio"
+    },
+    {
+      "id": "consumable.bl_shun_shun.use",
+      "category": "consumable",
+      "name": "Shun Shun Rikka",
+      "trigger": "Consumível usado",
+      "catalogKey": "bl_shun_shun",
+      "item": "Shun Shun Rikka",
+      "animationId": "consumivel:bl_shun_shun"
     },
     {
       "id": "enemy.one_piece.01_alvida.basic",
@@ -8598,6 +8984,1014 @@
       "tower": "jujutsu-kaisen",
       "floor": 50,
       "animationId": "inimigo:jujutsu-kaisen:50:pesado"
+    },
+    {
+      "id": "enemy.bleach.01_fishbone_d.basic",
+      "category": "enemy",
+      "name": "Fishbone D · 01_fishbone_d",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.01_fishbone_d.heavy",
+      "category": "enemy",
+      "name": "Fishbone D · 01_fishbone_d",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.02_acidwire.basic",
+      "category": "enemy",
+      "name": "Acidwire · 02_acidwire",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.02_acidwire.heavy",
+      "category": "enemy",
+      "name": "Acidwire · 02_acidwire",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.03_shrieker.basic",
+      "category": "enemy",
+      "name": "Shrieker · 03_shrieker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.03_shrieker.heavy",
+      "category": "enemy",
+      "name": "Shrieker · 03_shrieker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.04_hollow_do_parque.basic",
+      "category": "enemy",
+      "name": "Hollow do Parque · 04_hollow_do_parque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.04_hollow_do_parque.heavy",
+      "category": "enemy",
+      "name": "Hollow do Parque · 04_hollow_do_parque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.05_grand_fisher.basic",
+      "category": "enemy",
+      "name": "Grand Fisher · 05_grand_fisher",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.05_grand_fisher.special",
+      "category": "enemy",
+      "name": "Grand Fisher · 05_grand_fisher",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 5,
+      "animationId": "inimigo:bleach:5:preparacao"
+    },
+    {
+      "id": "enemy.bleach.05_grand_fisher.heavy",
+      "category": "enemy",
+      "name": "Grand Fisher · 05_grand_fisher",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 5,
+      "animationId": "inimigo:bleach:5:pesado"
+    },
+    {
+      "id": "enemy.bleach.06_fishbone_d.basic",
+      "category": "enemy",
+      "name": "Fishbone D · 06_fishbone_d",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.06_fishbone_d.heavy",
+      "category": "enemy",
+      "name": "Fishbone D · 06_fishbone_d",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.07_acidwire.basic",
+      "category": "enemy",
+      "name": "Acidwire · 07_acidwire",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.07_acidwire.heavy",
+      "category": "enemy",
+      "name": "Acidwire · 07_acidwire",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.08_shrieker.basic",
+      "category": "enemy",
+      "name": "Shrieker · 08_shrieker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.08_shrieker.heavy",
+      "category": "enemy",
+      "name": "Shrieker · 08_shrieker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.09_hollow_do_parque.basic",
+      "category": "enemy",
+      "name": "Hollow do Parque · 09_hollow_do_parque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.09_hollow_do_parque.heavy",
+      "category": "enemy",
+      "name": "Hollow do Parque · 09_hollow_do_parque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.10_menos_grande.basic",
+      "category": "enemy",
+      "name": "Menos Grande · 10_menos_grande",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.10_menos_grande.special",
+      "category": "enemy",
+      "name": "Menos Grande · 10_menos_grande",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 10,
+      "animationId": "inimigo:bleach:10:preparacao"
+    },
+    {
+      "id": "enemy.bleach.10_menos_grande.heavy",
+      "category": "enemy",
+      "name": "Menos Grande · 10_menos_grande",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 10,
+      "animationId": "inimigo:bleach:10:pesado"
+    },
+    {
+      "id": "enemy.bleach.11_jidanbo.basic",
+      "category": "enemy",
+      "name": "Jidanbō · 11_jidanbo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.11_jidanbo.heavy",
+      "category": "enemy",
+      "name": "Jidanbō · 11_jidanbo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.12_ikkaku_madarame.basic",
+      "category": "enemy",
+      "name": "Ikkaku Madarame · 12_ikkaku_madarame",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.12_ikkaku_madarame.heavy",
+      "category": "enemy",
+      "name": "Ikkaku Madarame · 12_ikkaku_madarame",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.13_renji_abarai.basic",
+      "category": "enemy",
+      "name": "Renji Abarai · 13_renji_abarai",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.13_renji_abarai.heavy",
+      "category": "enemy",
+      "name": "Renji Abarai · 13_renji_abarai",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.14_mayuri_kurotsuchi.basic",
+      "category": "enemy",
+      "name": "Mayuri Kurotsuchi · 14_mayuri_kurotsuchi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.14_mayuri_kurotsuchi.heavy",
+      "category": "enemy",
+      "name": "Mayuri Kurotsuchi · 14_mayuri_kurotsuchi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.15_kenpachi_zaraki.basic",
+      "category": "enemy",
+      "name": "Kenpachi Zaraki · 15_kenpachi_zaraki",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.15_kenpachi_zaraki.special",
+      "category": "enemy",
+      "name": "Kenpachi Zaraki · 15_kenpachi_zaraki",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 15,
+      "animationId": "inimigo:bleach:15:preparacao"
+    },
+    {
+      "id": "enemy.bleach.15_kenpachi_zaraki.heavy",
+      "category": "enemy",
+      "name": "Kenpachi Zaraki · 15_kenpachi_zaraki",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 15,
+      "animationId": "inimigo:bleach:15:pesado"
+    },
+    {
+      "id": "enemy.bleach.16_jidanbo.basic",
+      "category": "enemy",
+      "name": "Jidanbō · 16_jidanbo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.16_jidanbo.heavy",
+      "category": "enemy",
+      "name": "Jidanbō · 16_jidanbo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.17_ikkaku_madarame.basic",
+      "category": "enemy",
+      "name": "Ikkaku Madarame · 17_ikkaku_madarame",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.17_ikkaku_madarame.heavy",
+      "category": "enemy",
+      "name": "Ikkaku Madarame · 17_ikkaku_madarame",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.18_renji_abarai.basic",
+      "category": "enemy",
+      "name": "Renji Abarai · 18_renji_abarai",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.18_renji_abarai.heavy",
+      "category": "enemy",
+      "name": "Renji Abarai · 18_renji_abarai",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.19_mayuri_kurotsuchi.basic",
+      "category": "enemy",
+      "name": "Mayuri Kurotsuchi · 19_mayuri_kurotsuchi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.19_mayuri_kurotsuchi.heavy",
+      "category": "enemy",
+      "name": "Mayuri Kurotsuchi · 19_mayuri_kurotsuchi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.20_byakuya_kuchiki.basic",
+      "category": "enemy",
+      "name": "Byakuya Kuchiki · 20_byakuya_kuchiki",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.20_byakuya_kuchiki.special",
+      "category": "enemy",
+      "name": "Byakuya Kuchiki · 20_byakuya_kuchiki",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 20,
+      "animationId": "inimigo:bleach:20:preparacao"
+    },
+    {
+      "id": "enemy.bleach.20_byakuya_kuchiki.heavy",
+      "category": "enemy",
+      "name": "Byakuya Kuchiki · 20_byakuya_kuchiki",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 20,
+      "animationId": "inimigo:bleach:20:pesado"
+    },
+    {
+      "id": "enemy.bleach.21_di_roy_rinker.basic",
+      "category": "enemy",
+      "name": "Di Roy Rinker · 21_di_roy_rinker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.21_di_roy_rinker.heavy",
+      "category": "enemy",
+      "name": "Di Roy Rinker · 21_di_roy_rinker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.22_yammy_llargo.basic",
+      "category": "enemy",
+      "name": "Yammy Llargo · 22_yammy_llargo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.22_yammy_llargo.heavy",
+      "category": "enemy",
+      "name": "Yammy Llargo · 22_yammy_llargo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.23_nnoitra_gilga.basic",
+      "category": "enemy",
+      "name": "Nnoitra Gilga · 23_nnoitra_gilga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.23_nnoitra_gilga.heavy",
+      "category": "enemy",
+      "name": "Nnoitra Gilga · 23_nnoitra_gilga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.24_szayelaporro_granz.basic",
+      "category": "enemy",
+      "name": "Szayelaporro Granz · 24_szayelaporro_granz",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.24_szayelaporro_granz.heavy",
+      "category": "enemy",
+      "name": "Szayelaporro Granz · 24_szayelaporro_granz",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.25_grimmjow_jaegerjaquez.basic",
+      "category": "enemy",
+      "name": "Grimmjow Jaegerjaquez · 25_grimmjow_jaegerjaquez",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.25_grimmjow_jaegerjaquez.special",
+      "category": "enemy",
+      "name": "Grimmjow Jaegerjaquez · 25_grimmjow_jaegerjaquez",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 25,
+      "animationId": "inimigo:bleach:25:preparacao"
+    },
+    {
+      "id": "enemy.bleach.25_grimmjow_jaegerjaquez.heavy",
+      "category": "enemy",
+      "name": "Grimmjow Jaegerjaquez · 25_grimmjow_jaegerjaquez",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 25,
+      "animationId": "inimigo:bleach:25:pesado"
+    },
+    {
+      "id": "enemy.bleach.26_di_roy_rinker.basic",
+      "category": "enemy",
+      "name": "Di Roy Rinker · 26_di_roy_rinker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.26_di_roy_rinker.heavy",
+      "category": "enemy",
+      "name": "Di Roy Rinker · 26_di_roy_rinker",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.27_yammy_llargo.basic",
+      "category": "enemy",
+      "name": "Yammy Llargo · 27_yammy_llargo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.27_yammy_llargo.heavy",
+      "category": "enemy",
+      "name": "Yammy Llargo · 27_yammy_llargo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.28_nnoitra_gilga.basic",
+      "category": "enemy",
+      "name": "Nnoitra Gilga · 28_nnoitra_gilga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.28_nnoitra_gilga.heavy",
+      "category": "enemy",
+      "name": "Nnoitra Gilga · 28_nnoitra_gilga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.29_szayelaporro_granz.basic",
+      "category": "enemy",
+      "name": "Szayelaporro Granz · 29_szayelaporro_granz",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.29_szayelaporro_granz.heavy",
+      "category": "enemy",
+      "name": "Szayelaporro Granz · 29_szayelaporro_granz",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.30_ulquiorra_cifer.basic",
+      "category": "enemy",
+      "name": "Ulquiorra Cifer · 30_ulquiorra_cifer",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.30_ulquiorra_cifer.special",
+      "category": "enemy",
+      "name": "Ulquiorra Cifer · 30_ulquiorra_cifer",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 30,
+      "animationId": "inimigo:bleach:30:preparacao"
+    },
+    {
+      "id": "enemy.bleach.30_ulquiorra_cifer.heavy",
+      "category": "enemy",
+      "name": "Ulquiorra Cifer · 30_ulquiorra_cifer",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 30,
+      "animationId": "inimigo:bleach:30:pesado"
+    },
+    {
+      "id": "enemy.bleach.31_coyote_starrk.basic",
+      "category": "enemy",
+      "name": "Coyote Starrk · 31_coyote_starrk",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.31_coyote_starrk.heavy",
+      "category": "enemy",
+      "name": "Coyote Starrk · 31_coyote_starrk",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.32_tier_harribel.basic",
+      "category": "enemy",
+      "name": "Tier Harribel · 32_tier_harribel",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.32_tier_harribel.heavy",
+      "category": "enemy",
+      "name": "Tier Harribel · 32_tier_harribel",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.33_barragan_luisenbarn.basic",
+      "category": "enemy",
+      "name": "Barragan Luisenbarn · 33_barragan_luisenbarn",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.33_barragan_luisenbarn.special",
+      "category": "enemy",
+      "name": "Barragan Luisenbarn · 33_barragan_luisenbarn",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 33,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.bleach.33_barragan_luisenbarn.heavy",
+      "category": "enemy",
+      "name": "Barragan Luisenbarn · 33_barragan_luisenbarn",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.34_wonderweiss_margela.basic",
+      "category": "enemy",
+      "name": "Wonderweiss Margela · 34_wonderweiss_margela",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.34_wonderweiss_margela.heavy",
+      "category": "enemy",
+      "name": "Wonderweiss Margela · 34_wonderweiss_margela",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.35_gin_ichimaru.basic",
+      "category": "enemy",
+      "name": "Gin Ichimaru · 35_gin_ichimaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.35_gin_ichimaru.special",
+      "category": "enemy",
+      "name": "Gin Ichimaru · 35_gin_ichimaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 35,
+      "animationId": "inimigo:bleach:35:preparacao"
+    },
+    {
+      "id": "enemy.bleach.35_gin_ichimaru.heavy",
+      "category": "enemy",
+      "name": "Gin Ichimaru · 35_gin_ichimaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 35,
+      "animationId": "inimigo:bleach:35:pesado"
+    },
+    {
+      "id": "enemy.bleach.36_coyote_starrk.basic",
+      "category": "enemy",
+      "name": "Coyote Starrk · 36_coyote_starrk",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.36_coyote_starrk.heavy",
+      "category": "enemy",
+      "name": "Coyote Starrk · 36_coyote_starrk",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.37_tier_harribel.basic",
+      "category": "enemy",
+      "name": "Tier Harribel · 37_tier_harribel",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.37_tier_harribel.heavy",
+      "category": "enemy",
+      "name": "Tier Harribel · 37_tier_harribel",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.38_barragan_luisenbarn.basic",
+      "category": "enemy",
+      "name": "Barragan Luisenbarn · 38_barragan_luisenbarn",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.38_barragan_luisenbarn.special",
+      "category": "enemy",
+      "name": "Barragan Luisenbarn · 38_barragan_luisenbarn",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 38,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.bleach.38_barragan_luisenbarn.heavy",
+      "category": "enemy",
+      "name": "Barragan Luisenbarn · 38_barragan_luisenbarn",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.39_wonderweiss_margela.basic",
+      "category": "enemy",
+      "name": "Wonderweiss Margela · 39_wonderweiss_margela",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.39_wonderweiss_margela.heavy",
+      "category": "enemy",
+      "name": "Wonderweiss Margela · 39_wonderweiss_margela",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.40_sosuke_aizen.basic",
+      "category": "enemy",
+      "name": "Sōsuke Aizen · 40_sosuke_aizen",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.40_sosuke_aizen.special",
+      "category": "enemy",
+      "name": "Sōsuke Aizen · 40_sosuke_aizen",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 40,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.bleach.40_sosuke_aizen.heavy",
+      "category": "enemy",
+      "name": "Sōsuke Aizen · 40_sosuke_aizen",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 40,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.41_bambietta_basterbine.basic",
+      "category": "enemy",
+      "name": "Bambietta Basterbine · 41_bambietta_basterbine",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.41_bambietta_basterbine.heavy",
+      "category": "enemy",
+      "name": "Bambietta Basterbine · 41_bambietta_basterbine",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.42_as_nodt.basic",
+      "category": "enemy",
+      "name": "As Nödt · 42_as_nodt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.42_as_nodt.heavy",
+      "category": "enemy",
+      "name": "As Nödt · 42_as_nodt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.43_bazz_b.basic",
+      "category": "enemy",
+      "name": "Bazz-B · 43_bazz_b",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.43_bazz_b.heavy",
+      "category": "enemy",
+      "name": "Bazz-B · 43_bazz_b",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 43,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.44_askin_nakk_le_vaar.basic",
+      "category": "enemy",
+      "name": "Askin Nakk Le Vaar · 44_askin_nakk_le_vaar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.44_askin_nakk_le_vaar.heavy",
+      "category": "enemy",
+      "name": "Askin Nakk Le Vaar · 44_askin_nakk_le_vaar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 44,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.45_jugram_haschwalth.basic",
+      "category": "enemy",
+      "name": "Jugram Haschwalth · 45_jugram_haschwalth",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.45_jugram_haschwalth.special",
+      "category": "enemy",
+      "name": "Jugram Haschwalth · 45_jugram_haschwalth",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 45,
+      "animationId": "inimigo:bleach:45:preparacao"
+    },
+    {
+      "id": "enemy.bleach.45_jugram_haschwalth.heavy",
+      "category": "enemy",
+      "name": "Jugram Haschwalth · 45_jugram_haschwalth",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 45,
+      "animationId": "inimigo:bleach:45:pesado"
+    },
+    {
+      "id": "enemy.bleach.46_bambietta_basterbine.basic",
+      "category": "enemy",
+      "name": "Bambietta Basterbine · 46_bambietta_basterbine",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.46_bambietta_basterbine.heavy",
+      "category": "enemy",
+      "name": "Bambietta Basterbine · 46_bambietta_basterbine",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.47_as_nodt.basic",
+      "category": "enemy",
+      "name": "As Nödt · 47_as_nodt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.47_as_nodt.heavy",
+      "category": "enemy",
+      "name": "As Nödt · 47_as_nodt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.48_bazz_b.basic",
+      "category": "enemy",
+      "name": "Bazz-B · 48_bazz_b",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.48_bazz_b.heavy",
+      "category": "enemy",
+      "name": "Bazz-B · 48_bazz_b",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 48,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.49_askin_nakk_le_vaar.basic",
+      "category": "enemy",
+      "name": "Askin Nakk Le Vaar · 49_askin_nakk_le_vaar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.49_askin_nakk_le_vaar.heavy",
+      "category": "enemy",
+      "name": "Askin Nakk Le Vaar · 49_askin_nakk_le_vaar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 49,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.bleach.50_yhwach.basic",
+      "category": "enemy",
+      "name": "Yhwach · 50_yhwach",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.bleach.50_yhwach.special",
+      "category": "enemy",
+      "name": "Yhwach · 50_yhwach",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 50,
+      "animationId": "inimigo:bleach:50:preparacao"
+    },
+    {
+      "id": "enemy.bleach.50_yhwach.heavy",
+      "category": "enemy",
+      "name": "Yhwach · 50_yhwach",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "bleach",
+      "floor": 50,
+      "animationId": "inimigo:bleach:50:pesado"
     }
   ]
 }

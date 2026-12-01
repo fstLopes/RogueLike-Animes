@@ -17,7 +17,7 @@ const torresDeAnime = idsDasTorres.filter((id) => id !== "classica");
 
 describe("estrutura das torres", () => {
   test("torres de anime com 50 andares e cinco arcos", () => {
-    assert.deepEqual(torresDeAnime, ["one-piece", "naruto", "demon-slayer", "dragon-ball", "jujutsu-kaisen"]);
+    assert.deepEqual(torresDeAnime, ["one-piece", "naruto", "demon-slayer", "dragon-ball", "jujutsu-kaisen", "bleach"]);
     for (const id of torresDeAnime) {
       const torre = torres[id];
       assert.equal(torre.total, 50);
@@ -170,7 +170,7 @@ describe("save das torres", () => {
 
   test("recusa torre desconhecida e andar além do total da torre", () => {
     const base = { formato: "torre-do-eclipse", versao: 3, salvoEm: new Date().toISOString() };
-    const desconhecida = { ...estadoInicial(), torre: "bleach" };
+    const desconhecida = { ...estadoInicial(), torre: "torre-inexistente" };
     assert.equal(importarSave(JSON.stringify({ ...base, estado: desconhecida })).ok, false);
     const alem = { ...estadoInicial("classica"), andar: 21, tela: "rota" };
     assert.equal(importarSave(JSON.stringify({ ...base, estado: alem })).ok, false);
