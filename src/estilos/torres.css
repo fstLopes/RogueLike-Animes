@@ -7,25 +7,24 @@
   width: min(100%, 980px);
   margin: 0 auto;
 }
+/* Cartas compactas, quadradas e lado a lado: nome em cima, arte do chefe final
+   no meio e a faixa "Subir" na cor da torre embaixo. */
 .torres-anime {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 156px));
+  justify-content: center;
+  gap: 12px;
 }
 .carta-torre {
   --rarity: var(--cor-torre, var(--ouro));
   position: relative;
   overflow: hidden;
   display: grid;
-  align-content: start;
-  gap: 6px;
-  min-height: 200px;
-  padding: 14px 14px 40px;
-  text-align: left;
-  border-color: color-mix(in srgb, var(--cor-torre) 40%, var(--borda));
-  background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--cor-torre) 22%, transparent), transparent 60%),
-    linear-gradient(165deg, var(--painel-2), var(--painel) 70%);
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+  border-color: color-mix(in srgb, var(--cor-torre) 45%, var(--borda));
 }
 .carta-torre:hover,
 .carta-torre:focus-visible {
@@ -33,17 +32,69 @@
   box-shadow: 0 0 0 1px var(--cor-torre), 0 10px 30px color-mix(in srgb, var(--cor-torre) 25%, transparent);
   transform: translateY(-2px);
 }
-.carta-torre strong {
-  font: 800 21px/1.05 var(--fonte-titulo);
-  letter-spacing: 0.01em;
-  color: var(--texto);
+.carta-torre .torre-nome {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 8px 6px;
+  font: 400 15px/1.05 var(--fonte-titulo);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cor-torre);
 }
-.carta-torre p {
-  margin: 0;
-  color: var(--texto-2);
-  font-size: 13px;
-  line-height: 1.4;
+.torre-arte {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0 10px;
+  border-radius: calc(var(--raio) - 4px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--cor-torre) 40%, var(--borda));
+  background:
+    radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--cor-torre) 30%, transparent), transparent 70%),
+    var(--noite);
 }
+.torre-arte .torre-retrato {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.torre-arte .torre-simbolo {
+  width: 64%;
+  height: auto;
+  aspect-ratio: 1;
+  font-size: 60px;
+}
+.carta-torre .torre-subir {
+  position: static;
+  margin-top: 10px;
+  padding: 8px 6px;
+  font: 400 15px/1 var(--fonte-titulo);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 0 #0006;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-torre) 88%, #fff), var(--cor-torre));
+  box-shadow: inset 0 1px 0 #ffffff40;
+}
+/* Nas torres de cor clara (laranja e dourada), texto escuro para manter o contraste. */
+.torre-naruto .torre-subir,
+.torre-classica .torre-subir {
+  color: #1a1206;
+  text-shadow: 0 1px 0 #ffffff55;
+}
+@media (max-width: 900px) {
+  .torres-anime {
+    grid-template-columns: repeat(3, minmax(0, 156px));
+  }
+}
+@media (max-width: 520px) {
+  .torres-anime {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
 .torre-simbolo {
   display: grid;
   place-items: center;
@@ -55,20 +106,6 @@
   font-size: 22px;
   background: color-mix(in srgb, var(--cor-torre) 12%, transparent);
 }
-.torre-chefes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 2px;
-}
-.torre-chefes span {
-  padding: 2px 7px;
-  border-radius: 99px;
-  border: 1px solid #8a4a5c;
-  color: #ffc2cc;
-  font-size: 11px;
-  background: #2a1420aa;
-}
 .torre-subir {
   position: absolute;
   right: 12px;
@@ -78,43 +115,6 @@
   text-transform: uppercase;
   color: var(--cor-torre);
 }
-.torre-classica .carta-torre {
-  min-height: 0;
-  grid-template-columns: auto 1fr;
-  column-gap: 12px;
-  padding-bottom: 14px;
-}
-.torre-classica .carta-torre .torre-simbolo {
-  grid-row: span 4;
-}
-.torre-classica .carta-torre .torre-subir {
-  position: static;
-  grid-column: 2;
-  justify-self: end;
-}
-@media (max-width: 900px) {
-  .torres-anime {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 520px) {
-  .torres-anime {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .carta-torre {
-    min-height: 0;
-  }
-  .torre-classica .carta-torre .torre-simbolo {
-    grid-row: auto;
-  }
-  .torre-classica .carta-torre {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .torre-classica .carta-torre .torre-subir {
-    grid-column: 1;
-  }
-}
-
 /* ---- Trilha de 50 andares ---- */
 .trilha-regiao .trilha-andares + .trilha-andares {
   margin-top: 8px;

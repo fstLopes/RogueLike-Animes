@@ -67,70 +67,22 @@ html {
   color: var(--texto-2);
 }
 
-/* Cartas das torres: uma cor só por carta (--torre-1 da torre), em borda, ícone,
-   retrato, chefes, "Subir" e brilho, para a paleta de cada carta ficar coerente. */
+/* Cartas das torres: uma cor só por carta (--torre-1 da torre), em borda, nome,
+   arte e faixa "Subir", para a paleta de cada carta ficar coerente. */
 .carta-torre,
 .carta-continuar {
   --cor-torre: var(--torre-1);
 }
 .carta-torre {
-  min-height: 236px;
-  padding: var(--espaco-4) var(--espaco-4) 44px;
   border-radius: var(--raio);
-  border-top: 3px solid var(--torre-1);
   background:
-    linear-gradient(115deg, transparent 62%, color-mix(in srgb, var(--torre-1) 10%, transparent) 62.4%, transparent 78%),
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--torre-1) 26%, transparent), transparent 62%),
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--torre-1) 22%, transparent), transparent 65%),
     linear-gradient(165deg, var(--painel-2), var(--painel) 72%);
-}
-.carta-torre strong {
-  font: 400 24px/1 var(--fonte-titulo);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 .carta-torre .torre-simbolo {
   border-color: var(--torre-1);
   color: var(--torre-1);
   background: color-mix(in srgb, var(--torre-1) 12%, var(--noite));
-}
-.carta-torre {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-.carta-torre > * {
-  grid-column: 1 / -1;
-}
-.carta-torre > .torre-simbolo {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-}
-.torre-retrato {
-  grid-column: 2 !important;
-  grid-row: 1;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--torre-1);
-  box-shadow:
-    0 0 0 3px var(--noite),
-    0 0 22px color-mix(in srgb, var(--torre-1) 45%, transparent);
-  opacity: 0.92;
-}
-.carta-torre .torre-subir {
-  color: var(--torre-1);
-  font-family: var(--fonte-titulo);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.carta-torre .torre-chefes span {
-  border-color: color-mix(in srgb, var(--torre-1) 45%, var(--borda));
-  color: color-mix(in srgb, var(--torre-1) 55%, var(--texto));
-  background: color-mix(in srgb, var(--torre-1) 10%, var(--noite));
-}
-.torre-classica .torre-retrato {
-  display: none;
 }
 .carta-continuar {
   border-color: var(--ouro);
@@ -902,10 +854,6 @@ html {
   .comparacao td {
     padding: 6px 4px;
     font-size: 13px;
-  }
-  .torre-retrato {
-    width: 52px;
-    height: 52px;
   }
 }
 
