@@ -159,6 +159,10 @@
   --torre-1: #dfe6f0;
   --torre-2: #ff7a1a;
 }
+[data-torre="hunter-x-hunter"] {
+  --torre-1: #e23d9a;
+  --torre-2: #7ad04a;
+}
 
 /* O atributo hidden vence o display das classes (.button, .card…). */
 [hidden] {

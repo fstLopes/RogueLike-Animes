@@ -267,6 +267,28 @@
 .arena.t-falsa::before { box-shadow: 0 0 0 3px #f0e8ff, 0 0 26px 6px #c8b6ff88, 0 0 90px 30px #c8b6ff22; }
 .arena.t-wandenreich::before { box-shadow: 0 0 0 3px #e0f0ff, 0 0 26px 6px #9fd0ff88, 0 0 90px 30px #9fd0ff22; }
 
+/* ---- Cenários: Hunter × Hunter ---- */
+.arena.t-exame {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #9fff7a2c, transparent 46%), linear-gradient(150deg, #10221a, #182e22 55%, #1c2430);
+}
+.arena.t-arena {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(0deg, transparent 0 40px, #ffffff06 41px 43px), radial-gradient(ellipse at 78% 24%, #ffd36b2e, transparent 46%), linear-gradient(150deg, #1c1e30, #26263a 55%, #2a2232);
+}
+.arena.t-yorknew {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(105deg, transparent 0 14px, #9fb8d00c 15px 16px), radial-gradient(ellipse at 78% 24%, #ff3a4a2a, transparent 46%), linear-gradient(150deg, #12141f, #1a1c2b 55%, #241a26);
+}
+.arena.t-greed {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ffe08a30, transparent 48%), linear-gradient(150deg, #0e2030, #16303a 55%, #1e2a2e);
+}
+.arena.t-quimera {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #7affb82e, transparent 46%), linear-gradient(150deg, #141a14, #1c2418 55%, #241c2a);
+}
+.arena.t-exame::before,
+.arena.t-quimera::before { box-shadow: 0 0 0 3px #e0ffd8, 0 0 26px 6px #9fff7a88, 0 0 90px 30px #9fff7a22; }
+.arena.t-arena::before,
+.arena.t-greed::before { box-shadow: 0 0 0 3px #fff0c0, 0 0 26px 6px #ffd36b88, 0 0 90px 30px #ffd36b22; }
+.arena.t-yorknew::before { box-shadow: 0 0 0 3px #ffd0e8, 0 0 26px 6px #e23d9a88, 0 0 90px 30px #e23d9a22; }
+
 /* ---- Ícones de item gerados ---- */
 .item-art.icone-expansao {
   font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei", "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
