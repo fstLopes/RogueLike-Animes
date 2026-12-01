@@ -7,6 +7,8 @@ import {
   SLOTS_COM_MAESTRIA,
   SLOTS_DE_ARMADURA,
   dadosDoItem,
+  equipadosNoSlot,
+  espacosDoSlot,
   estaEquipado,
   itemPorId,
   maestria,
@@ -14,8 +16,69 @@ import {
   precoNaLoja,
 } from "../../motor/consultas.ts";
 import { abasDaMochila, type EstadoDaInterface } from "../estado-da-interface.ts";
-import { arteDoItem, botao, esc } from "../html.ts";
+import { arteDoItem, botao, esc, seloDeRaridade } from "../html.ts";
 import { habilidadesDoItem } from "./habilidades.ts";
+
+const ATRIBUTOS_COMPARADOS = [
+  ["atk", "Ataque", ""],
+  ["def", "Defesa", ""],
+  ["res", "Resistência", ""],
+  ["guarda", "Guarda", ""],
+  ["barreira", "Barreira", ""],
+  ["contra", "Contra-ataque", ""],
+  ["critico", "Crítico", "%"],
+  ["esquiva", "Esquiva", "%"],
+  ["regeneracao", "Regeneração", "/turno"],
+] as const;
+
+/** Números do item que entram na comparação (a defesa da melhoria conta nas armaduras). */
+function valoresDoItem(item: ItemDoInventario): Record<string, number> {
+  const e = dadosDoItem(item).efeitos;
+  const valores: Record<string, number> = {};
+  for (const [chave] of ATRIBUTOS_COMPARADOS) valores[chave] = Number(e[chave] ?? 0);
+  if ((SLOTS_DE_ARMADURA as readonly string[]).includes(item.slot)) valores.def = (valores.def ?? 0) + item.melhoria * 2;
+  return valores;
+}
+
+/** Comparação com o que está equipado no mesmo espaço. */
+function comparacao(estado: EstadoDaPartida, item: ItemDoInventario): string {
+  if (item.slot === "consumivel") return "";
+  if (estaEquipado(estado, item)) return `<section class="comparacao"><h3>Comparação</h3><p class="help">Este item já está equipado.</p></section>`;
+  const slot = item.slot;
+  const equipados = equipadosNoSlot(estado, slot);
+  const livre = equipados.length < espacosDoSlot(slot);
+  if (livre)
+    return (
+      `<section class="comparacao"><h3>Comparação</h3><p class="comparacao-livre"><span aria-hidden="true">＋</span> Há espaço livre em ${esc(nomesDosSlots[slot])}: equipar soma tudo, sem trocar nada.</p></section>`
+    );
+  const este = valoresDoItem(item);
+  // Com vários espaços (poderes, passivas), compara com o item mais fraco, que seria trocado.
+  const alvo = [...equipados].sort((a, b) => soma(valoresDoItem(a)) - soma(valoresDoItem(b)))[0];
+  if (!alvo) return "";
+  const outro = valoresDoItem(alvo);
+  const linhas = ATRIBUTOS_COMPARADOS.filter(([chave]) => (este[chave] ?? 0) || (outro[chave] ?? 0))
+    .map(([chave, rotulo, unidade]) => {
+      const a = este[chave] ?? 0;
+      const b = outro[chave] ?? 0;
+      const d = a - b;
+      const classe = d > 0 ? "melhor" : d < 0 ? "pior" : "igual";
+      const sinal = d > 0 ? `▲ +${d}` : d < 0 ? `▼ ${d}` : "=";
+      return `<tr class="${classe}"><th scope="row">${rotulo}</th><td>${a}${unidade}</td><td>${b}${unidade}</td><td><span class="delta">${sinal}</span></td></tr>`;
+    })
+    .join("");
+  return (
+    `<section class="comparacao"><h3>Comparação</h3>` +
+    `<div class="comparacao-alvo">${arteDoItem(alvo.chave, "mini")}<span>Contra <strong>${esc(dadosDoItem(alvo).nome)}</strong> (equipado)</span></div>` +
+    (linhas
+      ? `<table><thead><tr><th scope="col">Atributo</th><th scope="col">Este</th><th scope="col">Equipado</th><th scope="col">Diferença</th></tr></thead><tbody>${linhas}</tbody></table>`
+      : `<p class="help">Nenhum dos dois tem atributos numéricos; compare as habilidades abaixo.</p>`) +
+    `</section>`
+  );
+}
+
+function soma(valores: Record<string, number>): number {
+  return Object.values(valores).reduce((t, v) => t + v, 0);
+}
 
 function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
   const { nome, obra, slot, raridade, descricao, efeitos: e } = dadosDoItem(item);
@@ -58,10 +121,11 @@ function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
 
   return (
     `<div class="item-sheet r${raridade}${raridade >= 3 ? " brilho" : ""}"><div>${botao("fechar-ficha", null, "← Voltar à mochila", "button secundario")}</div>` +
-    `<div class="sheet-top">${arteDoItem(item.chave)}<div class="sheet-titulo"><div class="loot-selos"><span class="selo-raridade">${raridades[raridade]}</span>` +
+    `<div class="sheet-top">${arteDoItem(item.chave)}<div class="sheet-titulo"><div class="loot-selos">${seloDeRaridade(raridade)}` +
     `<span class="tag">${nomesDosSlots[slot]}</span>${ativo ? '<span class="worn">✓ Equipado</span>' : ""}</div>` +
     `<h2 tabindex="-1">${esc(nome)}</h2><small>${esc(obra)}</small></div></div><p class="sheet-descricao">${esc(descricao)}</p>` +
     `<dl class="facts">${fatos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
+    comparacao(estado, item) +
     habilidadesDoItem(dadosDoItem(item), item, estado) +
     usos +
     (slot === "consumivel"
@@ -69,6 +133,24 @@ function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
       : botao("equipar", item.id, ativo ? "Retirar equipamento" : "Equipar", "button primary", estado.tela === "combate")) +
     `</div>`
   );
+}
+
+/** Faixa com os espaços de equipamento: ocupados (com a arte) e livres. */
+function espacosEquipados(estado: EstadoDaPartida): string {
+  const blocos = slotsDeEquipamento
+    .map((slot) => {
+      const itens = equipadosNoSlot(estado, slot);
+      const vagas = espacosDoSlot(slot);
+      const celulas = Array.from({ length: vagas }, (_, i) => {
+        const item = itens[i];
+        if (!item) return `<span class="espaco vazio" aria-label="${esc(nomesDosSlots[slot])}: vazio"></span>`;
+        const d = dadosDoItem(item);
+        return `<button type="button" class="espaco r${d.raridade}" data-acao="inspecionar" data-arg="${item.id}" aria-label="${esc(nomesDosSlots[slot])}: ${esc(d.nome)}" title="${esc(d.nome)}">${arteDoItem(item.chave, "mini")}</button>`;
+      }).join("");
+      return `<div class="grupo-espaco"><small>${esc(nomesDosSlots[slot])} <b>${itens.length}/${vagas}</b></small><div class="celulas">${celulas}</div></div>`;
+    })
+    .join("");
+  return `<section class="espacos-equipados" aria-label="Espaços de equipamento">${blocos}</section>`;
 }
 
 /** Ordena por raridade (maior → menor ou o contrário); empates ficam na ordem de chegada. */
@@ -132,7 +214,7 @@ export function telaDaMochila(estado: EstadoDaPartida, ui: EstadoDaInterface): s
       return (
         `<article class="loot inspect-card r${raridade}${raridade >= 3 ? " brilho" : ""}${ativo ? " equipado" : ""}">` +
         `<button type="button" class="inspect-link" data-acao="inspecionar" data-arg="${item.id}" aria-label="Ver ficha de ${esc(nome)}"></button>` +
-        `<div class="loot-top">${arteDoItem(item.chave)}<div class="loot-selos"><span class="selo-raridade">${raridades[raridade]}</span>` +
+        `<div class="loot-top">${arteDoItem(item.chave)}<div class="loot-selos">${seloDeRaridade(raridade)}` +
         `${ativo ? '<span class="worn">✓ Equipado</span>' : ""}</div></div>` +
         `<div class="loot-nome"><h3>${esc(nome)}${item.melhoria ? ` <span class="melhoria">+${item.melhoria}</span>` : ""}</h3><small>${esc(obra)} · ${nomesDosSlots[slot]}</small></div>` +
         `<p>${esc(descricao)}</p>${progresso}${requisito}<small class="ver-ficha" aria-hidden="true">Ver ficha ↗</small>` +
@@ -151,7 +233,8 @@ export function telaDaMochila(estado: EstadoDaPartida, ui: EstadoDaInterface): s
   const tituloDaAba = abasDaMochila[aba]?.[0] ?? "Todos";
   return (
     `<div class="bag-head"><div class="eyebrow">Equipamentos · Andar ${estado.andar}</div><div class="row"><h2 tabindex="-1">Mochila</h2>${botao("mochila", null, "Voltar à jornada", "button secundario")}</div><p>${nota}</p></div>` +
-    `<div class="bag-body"><div class="bag-tools">${botao("equipar-melhores", null, "Equipar melhores", "button primary", !podeEquiparMelhores)}<small>Equilibra ataque, defesa e formas disponíveis.</small></div>` +
+    `<div class="bag-body"><div class="bag-tools">${botao("equipar-melhores", null, `<span aria-hidden="true">✦</span> Equipar melhores`, "button primary destaque-equipar", !podeEquiparMelhores)}<small>Equilibra ataque, defesa e formas disponíveis.</small></div>` +
+    espacosEquipados(estado) +
     filtrosDeItens(ui, obrasDe(estado.itens.map((i) => i.chave))) +
     `<div class="bag-tabs" role="tablist" aria-label="Tipos de item">${abas}</div>` +
     `<section role="tabpanel" tabindex="0" id="painel-mochila" aria-labelledby="aba-${aba}"><div class="bag-caption"><h3>${tituloDaAba}</h3><small>${visiveis.length}${visiveis.length === 1 ? " item" : " itens"}</small></div>` +

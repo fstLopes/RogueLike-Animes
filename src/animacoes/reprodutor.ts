@@ -5,7 +5,7 @@ import type { ModoDeAnimacao } from "../salvamento/save.ts";
 import { Cena } from "./cena.ts";
 import type { ContextoDeGolpe, ContextoInimigo } from "./contexto.ts";
 import { Diretor, juntos } from "./diretor.ts";
-import { anel, clarao, luz, numero, reacaoDoInimigo, rotulo } from "./efeitos.ts";
+import { anel, clarao, luz, numero, reacaoDoInimigo, rotulo, painelManga } from "./efeitos.ts";
 import { golpeFinal, quedaDoHeroi } from "./inimigos.ts";
 import { animacaoDaAcao, registroDeEvasivas, registroDeFormas, registroInimigo } from "./registro.ts";
 
@@ -42,6 +42,7 @@ function mostrarResultadoDoJogador(c: Cena, eventos: EventoDoTurno[], estadoFina
     if (dano.critico) {
       void numero(c, { x: c.inimigoCentro.x, y: c.inimigoCentro.y - 44 }, "CRÍTICO", "critico", 40);
       void clarao(c, "#ffe08a", 160, 0.35);
+      if (!vitoria && !c.d.pulado) void painelManga(c, "CRÍTICO!", "critico", 900);
     }
     if (dano.reduzidoPelaNevoa) void numero(c, { x: c.inimigoCentro.x, y: c.inimigoCentro.y + 36 }, "névoa −25%", "nevoa", 120);
     ajustarMedidor(c.raiz, "inimigo", dano.pvRestante);
@@ -142,6 +143,7 @@ async function tocarCompleto(c: Cena, eventos: EventoDoTurno[], estadoFinal: Est
   if (acao.categoria === "forma") {
     const forma = registroDeFormas[acao.animacaoId];
     if (forma) await forma.entrada(c, acao.animacaoId);
+    if (!c.d.pulado) void painelManga(c, acao.nome.toUpperCase(), "forma", 1100);
     ctx.impacto();
   } else {
     await animacaoDaAcao(acao.animacaoId)(ctx);
@@ -150,6 +152,7 @@ async function tocarCompleto(c: Cena, eventos: EventoDoTurno[], estadoFinal: Est
   c.d.ritmo = 1;
 
   if (vitoria) {
+    if (!c.d.pulado) void painelManga(c, "K.O.!", "final", 1300);
     await golpeFinal(c);
     return;
   }

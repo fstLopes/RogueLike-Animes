@@ -3,6 +3,7 @@
 import { posicaoDoRecorte, recorteDoIcone } from "../dados/arte.ts";
 import { iconesDoArsenal } from "../dados/arsenal/index.ts";
 import { iconesDaExpansao } from "../dados/expansao.ts";
+import { raridades as raridadesDoSelo } from "../dados/catalogo.ts";
 import { iconeIlustradoDoItem } from "../dados/icones-ilustrados.ts";
 
 const ENTIDADES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -58,6 +59,14 @@ export function arena(rotulo: string, titulo: string, detalhe: string, simbolo =
     `<div class="enemy-symbol" aria-hidden="true">${esc(simbolo)}</div>` +
     `<div class="eyebrow">${esc(rotulo)}</div><h2 tabindex="-1">${esc(titulo)}</h2><p>${esc(detalhe)}</p>${extra}</div>`
   );
+}
+
+/** Símbolo de cada raridade: a raridade nunca depende só da cor. */
+export const SIMBOLOS_DE_RARIDADE = ["●", "◆", "✦", "★", "✺"] as const;
+
+/** Selo de raridade com símbolo e nome. */
+export function seloDeRaridade(raridade: number): string {
+  return `<span class="selo-raridade"><span aria-hidden="true">${SIMBOLOS_DE_RARIDADE[raridade] ?? "●"}</span> ${raridadesDoSelo[raridade] ?? ""}</span>`;
 }
 
 export function eclipse(tamanho: number, classes = ""): string {

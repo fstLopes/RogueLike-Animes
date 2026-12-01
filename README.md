@@ -3,6 +3,27 @@
 Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
 rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
 
+## Novidades da v2.4 · identidade "Eclipse Astral"
+
+- **Marca nova:** símbolo da torre dentro do eclipse, logo horizontal (cabeçalho),
+  empilhado (título), ícone (celular) e favicon. SVGs em `public/marca/`, guia em
+  `docs/marca/guia-visual.html` e gerador em `ferramentas/marca/gerar.py`.
+- **Tokens:** cores, fontes, espaçamentos, raios, sombras e cortes em `src/estilos/tema.css`;
+  a aplicação nas telas fica em `src/estilos/astral.css`. Acento por torre via `data-torre`.
+- **Fontes embutidas (OFL):** Anton (títulos), Inter (interface), Archivo Black (números).
+- **Título:** logo empilhado; cartas de torre com o acento de cada anime e o chefe final.
+- **Combate:** placas de PV do inimigo e do herói dentro da arena, selo do turno, cor por
+  tipo de ação, custo de energia nas categorias e quadros de mangá no crítico, na
+  transformação e no golpe final (respeitam o modo de animação reduzido).
+- **Rota:** mapa do arco com ícones de combate, elite, chefe, loja, evento e descanso,
+  posição atual e rotas abertas.
+- **Mochila e ficha:** símbolo de raridade junto da cor, molduras por raridade, espaços de
+  equipamento, "Equipar melhores" em destaque e comparação com o item equipado.
+- **Recompensas:** lendárias e míticas aparecem em etapas (ícone, nome, raridade, efeito),
+  com botão para pular.
+
+IDs de itens, regras de combate e saves não mudaram.
+
 ## Novidades da v2.3
 
 - **Defesa:** cada ponto de atributo em defesa dá +2 de defesa, +10 de vida máxima
