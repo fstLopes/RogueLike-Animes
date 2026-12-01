@@ -455,6 +455,8 @@ export class Aplicacao {
   }
 
   desenhar(): void {
+    // O CSS lê o modo para ligar ou não o movimento das cartas e barras (movimento.css).
+    document.documentElement.dataset.animacoes = this.modoDeAnimacao;
     const e = this.estado;
     const ui = this.ui;
     const noMenu = ui.noMenu || e.tela === "titulo";
