@@ -1,7 +1,7 @@
 {
   "name": "torre-do-eclipse",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.4.0",
   "description": "Roguelike por turnos de navegador: 20 andares, rotas, lojas, maestria e transformações.",
   "type": "module",
   "scripts": {

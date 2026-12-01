@@ -473,6 +473,8 @@ export class Aplicacao {
         : (e.tela === "combate" ? telaDeCombate(e, ui.menuDeCombate) : telaDeSala(e)) + (comRegistro ? registroDaJornada(e) : "");
     }
     this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : noMenu ? "titulo" : e.tela;
+    // Acento visual da torre atual (no menu, o acento neutro do Eclipse).
+    document.body.dataset.torre = noMenu ? "menu" : e.torre;
     this.desenharLateral();
     this.revelar();
 
@@ -497,11 +499,37 @@ export class Aplicacao {
   /** Revelação dourada (Lendária) ou rosa (Mítica) na primeira vez que a carta aparece. */
   private revelar(): void {
     if (this.modoDeAnimacao !== "completas") return;
+    const novos: HTMLElement[] = [];
     for (const item of this.el.palco.querySelectorAll<HTMLElement>(".discovery")) {
       const id = `${this.estado.andar}:${this.estado.tela}:${item.dataset.arg ?? ""}`;
       if (this.revelados.has(id)) continue;
       this.revelados.add(id);
+      novos.push(item);
+      // Em etapas: primeiro o ícone, depois nome, raridade e efeito (CSS em astral.css).
+      item.classList.add("revelando");
       animacoesDeRevelacao[item.classList.contains("r4") ? "revelacao:mitica" : "revelacao:lendaria"]?.(item);
     }
+    if (!novos.length) return;
+    const pular = document.createElement("button");
+    pular.type = "button";
+    pular.className = "pular-revelacao";
+    pular.textContent = "Pular revelação ›";
+    const concluir = () => {
+      for (const item of novos) {
+        item.classList.remove("revelando");
+        item.classList.add("revelado");
+        for (const animacao of item.getAnimations({ subtree: true })) {
+          try {
+            animacao.finish();
+          } catch {
+            animacao.cancel(); // animações infinitas não têm fim
+          }
+        }
+      }
+      pular.remove();
+    };
+    pular.addEventListener("click", concluir, { once: true });
+    novos[0]?.parentElement?.after(pular);
+    window.setTimeout(concluir, 1900);
   }
 }

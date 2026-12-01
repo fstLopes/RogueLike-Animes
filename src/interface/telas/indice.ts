@@ -6,7 +6,7 @@ import { origensDoDrop } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { precoNaLoja } from "../../motor/consultas.ts";
 import type { EstadoDaInterface } from "../estado-da-interface.ts";
-import { arteDoItem, botao, esc } from "../html.ts";
+import { arteDoItem, botao, esc, seloDeRaridade } from "../html.ts";
 import { habilidadesDoItem } from "./habilidades.ts";
 import { filtrosDeItens, obrasDe, ordenarItens } from "./mochila.ts";
 
@@ -29,7 +29,7 @@ function fichaDoIndice(chave: string): string {
   ];
   return (
     `<div class="item-sheet r${item.raridade}${item.raridade >= 3 ? " brilho" : ""}"><div>${botao("fechar-ficha-indice", null, "← Voltar ao índice", "button secundario")}</div>` +
-    `<div class="sheet-top">${arteDoItem(chave)}<div class="sheet-titulo"><div class="loot-selos"><span class="selo-raridade">${raridades[item.raridade]}</span>` +
+    `<div class="sheet-top">${arteDoItem(chave)}<div class="sheet-titulo"><div class="loot-selos">${seloDeRaridade(item.raridade)}` +
     `<span class="tag">${nomesDosSlots[item.slot]}</span></div><h2 tabindex="-1">${esc(item.nome)}</h2><small>${esc(item.obra)}</small></div></div>` +
     `<p class="sheet-descricao">${esc(item.descricao)}</p>` +
     `<dl class="facts">${fatos.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` +
@@ -70,13 +70,13 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
         return (
           `<article class="carta-indice faltando r${item.raridade}" aria-label="Item não obtido: ${esc(raridades[item.raridade])} de ${esc(item.obra)}">` +
           `<div class="indice-arte" aria-hidden="true">${arteDoItem(chave)}</div><strong>???</strong>` +
-          `<small>${esc(item.obra)} · ${nomesDosSlots[item.slot]}</small><span class="selo-raridade">${raridades[item.raridade]}</span></article>`
+          `<small>${esc(item.obra)} · ${nomesDosSlots[item.slot]}</small>${seloDeRaridade(item.raridade)}</article>`
         );
       return botao(
         "ficha-indice",
         chave,
         `<div class="indice-arte">${arteDoItem(chave)}</div><strong>${esc(item.nome)}</strong>` +
-          `<small>${esc(item.obra)} · ${nomesDosSlots[item.slot]}</small><span class="selo-raridade">${raridades[item.raridade]}</span>`,
+          `<small>${esc(item.obra)} · ${nomesDosSlots[item.slot]}</small>${seloDeRaridade(item.raridade)}`,
         `carta-indice obtido r${item.raridade}`,
         false,
         `aria-label="${esc(item.nome)}, ${esc(raridades[item.raridade])}. Ver ficha"`,

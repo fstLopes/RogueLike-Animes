@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torre do Eclipse · Guia visual Eclipse Astral</title>
+<link rel="icon" href="favicon.svg">
+<style>
+@font-face{font-family:Anton;src:url(fontes/anton.woff) format("woff")}
+@font-face{font-family:"Archivo Black";src:url(fontes/archivo-black.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:400;src:url(fontes/inter-400.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:600;src:url(fontes/inter-600.woff) format("woff")}
+@font-face{font-family:Inter;font-weight:800;src:url(fontes/inter-800.woff) format("woff")}
+body{margin:0;background:#0B0D1A;color:#F4EFE3;font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 22px 80px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px}
+h1{font-size:44px} h2{font-size:28px;margin-top:48px;color:#F2C46D} h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#B4B8D6;margin:0 0 10px}
+p{color:#B4B8D6;max-width:72ch}
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.logos figure{margin:0;padding:22px;border-radius:14px;border:1px solid #2E3460;display:grid;place-items:center;gap:10px;min-height:170px}
+.logos figure.claro{background:#F6F1E6;color:#12152A} .logos figcaption{font-size:12px;color:inherit;opacity:.75}
+.logos img{max-width:100%;max-height:150px}
+.fav{display:flex;gap:18px;align-items:end} .fav img{image-rendering:auto}
+.grupos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grupo{padding:16px;border-radius:14px;background:#12152A;border:1px solid #2E3460}
+.grupo ul{list-style:none;margin:0;padding:0;display:grid;gap:8px} .grupo li{display:flex;gap:10px;align-items:center}
+.cor{width:34px;height:34px;border-radius:8px;border:1px solid #fff2;flex:none} .cor+.cor{margin-left:-14px}
+.grupo b{display:block;font-size:13px} code{font-size:12px;color:#F2C46D;margin-right:8px} small{color:#858AB0;font-size:12px}
+.fontes{display:grid;gap:12px} .fonte{padding:18px;border-radius:14px;background:#12152A;border:1px solid #2E3460}
+.f-titulo{font-family:Anton,Impact,sans-serif;font-size:40px;text-transform:uppercase} .f-num{font-family:"Archivo Black",sans-serif;font-size:36px;color:#FF5D73}
+.capturas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px} .capturas figure{margin:0} .capturas img{width:100%;border-radius:12px;border:1px solid #2E3460} .capturas figcaption{font-size:12px;color:#858AB0;margin-top:4px}
+pre{white-space:pre-wrap;background:#12152A;border:1px solid #2E3460;border-radius:12px;padding:16px;color:#F4EFE3;font-size:13px}
+</style></head><body><main>
+<img src="logo-horizontal.svg" alt="Torre do Eclipse" width="406" height="76">
+<h1>Guia visual · Eclipse Astral</h1>
+<p>Azul-noite, violeta e ouro. O halo do eclipse é a assinatura: aparece no símbolo, na tela de título e no brilho das raridades altas. Os quadros de mangá (moldura inclinada, linhas de velocidade e onomatopeia) ficam reservados aos momentos decisivos do combate: crítico, transformação e golpe final.</p>
+
+<h2>Marca</h2>
+<p>O símbolo une a silhueta da torre ao eclipse: a torre se ergue do disco escuro, a coroa dourada em crescente marca o eclipse e uma faísca fica no topo. Use o logo horizontal no cabeçalho, o empilhado na tela de título e o ícone sozinho no celular e como favicon. Deixe uma margem livre de ¼ da altura do ícone em volta.</p>
+<div class="logos">
+<figure><img src="logo-icon.svg" alt=""><figcaption>logo-icon.svg · fundo escuro</figcaption></figure>
+<figure class="claro"><img src="logo-icon-claro.svg" alt=""><figcaption>logo-icon-claro.svg · fundo claro</figcaption></figure>
+<figure><img src="logo-horizontal.svg" alt=""><figcaption>logo-horizontal.svg · cabeçalho</figcaption></figure>
+<figure class="claro"><img src="logo-horizontal-claro.svg" alt=""><figcaption>logo-horizontal-claro.svg</figcaption></figure>
+<figure><img src="logo-vertical.svg" alt=""><figcaption>logo-vertical.svg · tela de título</figcaption></figure>
+<figure class="claro"><img src="logo-vertical-claro.svg" alt=""><figcaption>logo-vertical-claro.svg</figcaption></figure>
+<figure class="claro"><img src="logo-mono.svg" alt=""><figcaption>logo-mono.svg · uma cor (#0B0D1A)</figcaption></figure>
+<figure><img src="logo-mono-marfim.svg" alt=""><figcaption>logo-mono-marfim.svg · uma cor (#F4EFE3)</figcaption></figure>
+<figure><div class="fav"><img src="favicon.svg" width="16" height="16" alt=""><img src="favicon.svg" width="32" height="32" alt=""><img src="favicon.svg" width="64" height="64" alt=""></div><figcaption>favicon.svg · 16, 32 e 64 px</figcaption></figure>
+</div>
+
+<h2>Paleta</h2>
+<p>Todas as cores ficam em variáveis CSS em <code>src/estilos/tema.css</code>. A raridade e o tipo de sala nunca dependem só da cor: cada uma tem símbolo ou silhueta própria.</p>
+<div class="grupos"><section class="grupo"><h3>Fundo</h3><ul><li><span class="cor" style="background:#070915"></span><div><b>--noite</b><code>#070915</code><small>Fundo mais escuro, bordas de texto em quadrinhos</small></div></li><li><span class="cor" style="background:#0B0D1A"></span><div><b>--fundo</b><code>#0B0D1A</code><small>Fundo da página</small></div></li></ul></section><section class="grupo"><h3>Superfícies</h3><ul><li><span class="cor" style="background:#12152A"></span><div><b>--painel</b><code>#12152A</code><small>Painéis e cartas</small></div></li><li><span class="cor" style="background:#1A1E3A"></span><div><b>--painel-2</b><code>#1A1E3A</code><small>Cartas elevadas</small></div></li><li><span class="cor" style="background:#232849"></span><div><b>--painel-3</b><code>#232849</code><small>Destaque/realce</small></div></li></ul></section><section class="grupo"><h3>Bordas</h3><ul><li><span class="cor" style="background:#2E3460"></span><div><b>--borda</b><code>#2E3460</code><small>Divisórias</small></div></li><li><span class="cor" style="background:#474F86"></span><div><b>--borda-forte</b><code>#474F86</code><small>Contorno de cartas e placas</small></div></li></ul></section><section class="grupo"><h3>Texto</h3><ul><li><span class="cor" style="background:#F4EFE3"></span><div><b>--texto</b><code>#F4EFE3</code><small>Marfim: texto principal</small></div></li><li><span class="cor" style="background:#B4B8D6"></span><div><b>--texto-2</b><code>#B4B8D6</code><small>Secundário</small></div></li><li><span class="cor" style="background:#858AB0"></span><div><b>--texto-3</b><code>#858AB0</code><small>Legendas</small></div></li></ul></section><section class="grupo"><h3>Ação principal</h3><ul><li><span class="cor" style="background:#F2C46D"></span><div><b>--ouro</b><code>#F2C46D</code><small>Botão principal, turno, posição no mapa</small></div></li><li><span class="cor" style="background:#E9A84C"></span><div><b>--ouro-forte</b><code>#E9A84C</code><small>Gradiente e hover</small></div></li><li><span class="cor" style="background:#A08CFF"></span><div><b>--magia</b><code>#A08CFF</code><small>Halo do eclipse, transformações</small></div></li></ul></section><section class="grupo"><h3>Vida e energia</h3><ul><li><span class="cor" style="background:#FF5D73"></span><div><b>--vida</b><code>#FF5D73</code><small>PV, dano, K.O.</small></div></li><li><span class="cor" style="background:#5BC0FF"></span><div><b>--energia</b><code>#5BC0FF</code><small>Energia e custos</small></div></li><li><span class="cor" style="background:#6ADFA6"></span><div><b>--cura</b><code>#6ADFA6</code><small>Cura, ganho, comparação positiva</small></div></li></ul></section><section class="grupo"><h3>Tipos de ação</h3><ul><li><span class="cor" style="background:#FF7A4D"></span><div><b>--acao-ataque</b><code>#FF7A4D</code><small>Ataque</small></div></li><li><span class="cor" style="background:#7DA2FF"></span><div><b>--acao-defesa</b><code>#7DA2FF</code><small>Defesa</small></div></li><li><span class="cor" style="background:#A88BFF"></span><div><b>--acao-tecnica</b><code>#A88BFF</code><small>Técnica</small></div></li><li><span class="cor" style="background:#57D6C8"></span><div><b>--acao-especial</b><code>#57D6C8</code><small>Especial</small></div></li><li><span class="cor" style="background:#F2C46D"></span><div><b>--acao-forma</b><code>#F2C46D</code><small>Transformação</small></div></li><li><span class="cor" style="background:#6ADFA6"></span><div><b>--acao-consumivel</b><code>#6ADFA6</code><small>Consumível</small></div></li></ul></section><section class="grupo"><h3>Raridades (sempre com símbolo)</h3><ul><li><span class="cor" style="background:#AEB4CF"></span><div><b>● Comum</b><code>#AEB4CF</code><small></small></div></li><li><span class="cor" style="background:#4FA3FF"></span><div><b>◆ Rara</b><code>#4FA3FF</code><small></small></div></li><li><span class="cor" style="background:#A67CFF"></span><div><b>✦ Épica</b><code>#A67CFF</code><small></small></div></li><li><span class="cor" style="background:#FFB23F"></span><div><b>★ Lendária</b><code>#FFB23F</code><small>moldura com cantos cortados</small></div></li><li><span class="cor" style="background:#FF4FA3"></span><div><b>✺ Mítica</b><code>#FF4FA3</code><small>moldura cortada + brilho</small></div></li></ul></section><section class="grupo"><h3>Salas do mapa</h3><ul><li><span class="cor" style="background:#FF7A4D"></span><div><b>Combate</b><code>#FF7A4D</code><small>lâminas cruzadas</small></div></li><li><span class="cor" style="background:#FF9D5C"></span><div><b>Elite</b><code>#FF9D5C</code><small>estrela sobre lâmina</small></div></li><li><span class="cor" style="background:#FF4F6D"></span><div><b>Chefe</b><code>#FF4F6D</code><small>coroa</small></div></li><li><span class="cor" style="background:#57D6C8"></span><div><b>Evento</b><code>#57D6C8</code><small>pergaminho</small></div></li><li><span class="cor" style="background:#F2C46D"></span><div><b>Loja</b><code>#F2C46D</code><small>bolsa de moedas</small></div></li><li><span class="cor" style="background:#6ADFA6"></span><div><b>Descanso</b><code>#6ADFA6</code><small>fogueira e lua</small></div></li></ul></section><section class="grupo"><h3>Acento das torres</h3><ul><li><span class="cor" style="background:#2B8FE0"></span><span class="cor" style="background:#D98A4E"></span><div><b>One Piece</b><code>#2B8FE0 / #D98A4E</code><small>azul marítimo + cobre</small></div></li><li><span class="cor" style="background:#FFA21F"></span><span class="cor" style="background:#3FB26C"></span><div><b>Naruto</b><code>#FFA21F / #3FB26C</code><small>âmbar + verde</small></div></li><li><span class="cor" style="background:#5B5FF0"></span><span class="cor" style="background:#E0304A"></span><div><b>Demon Slayer</b><code>#5B5FF0 / #E0304A</code><small>índigo + carmesim</small></div></li><li><span class="cor" style="background:#2F6BFF"></span><span class="cor" style="background:#FFC531"></span><div><b>Dragon Ball</b><code>#2F6BFF / #FFC531</code><small>azul intenso + dourado</small></div></li><li><span class="cor" style="background:#F2C46D"></span><span class="cor" style="background:#8E7CFF"></span><div><b>Clássica</b><code>#F2C46D / #8E7CFF</code><small>ouro + violeta</small></div></li></ul></section></div>
+
+<h2>Fontes</h2>
+<div class="fontes">
+<div class="fonte"><div class="f-titulo">Anton · títulos</div><small>Títulos, nomes de inimigos, categorias de ação, onomatopeias. Sempre em caixa alta. <code>--fonte-titulo</code></small></div>
+<div class="fonte"><div style="font-size:20px"><b>Inter</b> · interface e textos longos (400, 600, 800)</div><small>Botões, descrições, fichas, registro. <code>--fonte-texto</code></small></div>
+<div class="fonte"><div class="f-num">106 / 118 · −32</div><small>Archivo Black · números de combate, PV, custos e diferenças na comparação. <code>--fonte-numero</code></small></div>
+</div>
+<p>As três são OFL e vão embutidas no jogo (subconjunto latino em WOFF), sem depender de rede. Licenças em <code>fontes/</code>.</p>
+
+<h2>Aplicação</h2>
+<div class="capturas">
+<figure><img src="capturas/titulo-1440.png" alt=""><figcaption>Título: logo empilhado e cartas de torre com o acento de cada anime</figcaption></figure>
+<figure><img src="capturas/combate-op-1440.png" alt=""><figcaption>Arena: placas de PV dos dois lados, selo do turno, ações por cor com custo</figcaption></figure>
+<figure><img src="capturas/rota-1440.png" alt=""><figcaption>Rota: mapa do arco com posição atual, rotas abertas e ícones de sala</figcaption></figure>
+<figure><img src="capturas/recompensa-1440.png" alt=""><figcaption>Recompensa: lendária e mítica com moldura cortada e revelação em etapas</figcaption></figure>
+<figure><img src="capturas/mochila-1440.png" alt=""><figcaption>Mochila: “Equipar melhores” em destaque e espaços de equipamento</figcaption></figure>
+<figure><img src="capturas/ficha-1440.png" alt=""><figcaption>Ficha: atributos, comparação com o equipado e habilidades</figcaption></figure>
+<figure><img src="capturas/painel-ko.png" alt=""><figcaption>Quadro de mangá no golpe final (também no crítico e na transformação)</figcaption></figure>
+<figure><img src="capturas/revelacao.png" alt=""><figcaption>Revelação em etapas: ícone primeiro, depois nome, raridade e efeito; botão Pular</figcaption></figure>
+<figure><img src="capturas/combate-op-390.png" alt=""><figcaption>Celular: arena reorganizada e ações grandes para o toque</figcaption></figure>
+</div>
+
+<h2>Prompts para arte final (inglês)</h2>
+<h3>Símbolo 1024 × 1024</h3>
+<pre id="prompt-simbolo">Flat vector emblem for a fantasy anime roguelike game called &quot;Torre do Eclipse&quot;, 1024x1024, centered on a deep night-blue background (#0B0D1A). A slender stepped stone tower in ivory (#F4EFE3) rises from the center of a dark eclipse disc; behind it, a thick crescent corona in warm gold gradient (#FFE3A3 to #E9A84C) wraps the right and lower edge of the disc, and a thin violet halo ring (#8E7CFF) glows around the whole circle. A small four-pointed spark sits on the tower tip. Two tiny dark windows and an arched door on the tower. Bold, clean silhouettes, minimal detail, strong contrast, readable when scaled down to 32x32 and 16x16. No text, no letters, no characters, no gradients on the background, no 3D, no photorealism, generous safe margin around the emblem.</pre>
+<h3>Fundo da tela de título 16:9</h3>
+<pre id="prompt-fundo">Cinematic 16:9 title-screen background for an anime-inspired turn-based roguelike, 3840x2160. A lone, impossibly tall stepped tower silhouette rises in the center under a total solar eclipse: a black disc with a blazing gold corona (#F2C46D) and a soft violet halo (#8E7CFF) spreading into a deep night-blue sky (#0B0D1A to #1A1E3A). Faint manga-style radial speed lines burst from the eclipse, subtle star dust, layered mountain silhouettes and drifting clouds at the bottom in dark indigo. Painterly anime key-visual lighting with crisp shapes, rim light in gold along the tower edges. Keep the center-top third calm and darker so a logo can sit over it, and keep the lower third dark for UI cards. No text, no logos, no recognizable characters from any existing franchise, no people.</pre>
+</main>
+</body></html>

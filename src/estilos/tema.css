@@ -1,45 +1,116 @@
-/* Tema "Eclipse": base preto-azulada, violeta para energia e magia,
-   dourado quente para ações principais e conquistas. Todas as cores do jogo
-   saem destas variáveis. */
+/* Identidade "Eclipse Astral": azul-noite, violeta e dourado, com o halo do
+   eclipse como elemento recorrente. Todas as cores, fontes, espaços, raios e
+   efeitos do jogo saem destas variáveis (guia: docs/marca/guia-visual.html). */
+@font-face {
+  font-family: "Anton";
+  src: local("Anton"), local("Anton-Regular"), url("../assets/fontes/anton.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo Black";
+  src: local("Archivo Black"), local("ArchivoBlack-Regular"), url("../assets/fontes/archivo-black.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  src: local("Inter"), local("Inter-Regular"), url("../assets/fontes/inter-400.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 500 600;
+  src: local("Inter SemiBold"), local("Inter-SemiBold"), url("../assets/fontes/inter-600.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 700 900;
+  src: local("Inter ExtraBold"), local("Inter-ExtraBold"), url("../assets/fontes/inter-800.woff") format("woff");
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 
-  --fundo: #0b0e18;
-  --painel: #141929;
-  --painel-2: #1c2236;
-  --painel-3: #232a42;
-  --borda: #303850;
-  --borda-forte: #444e6c;
-  --texto: #f4f1ff;
-  --texto-2: #b7bdd4;
-  --texto-3: #8b92ad;
+  /* Fundo e superfícies (do mais fundo ao mais alto) */
+  --noite: #070915;
+  --fundo: #0b0d1a;
+  --painel: #12152a;
+  --painel-2: #1a1e3a;
+  --painel-3: #232849;
+  --borda: #2e3460;
+  --borda-forte: #474f86;
 
-  --ouro: #ffc779;
-  --ouro-escuro: #3a2a12;
-  --magia: #a995ff;
-  --magia-escura: #2a2350;
-  --vida: #ff727e;
-  --cura: #68ddb3;
+  /* Texto */
+  --texto: #f4efe3;
+  --texto-2: #b4b8d6;
+  --texto-3: #858ab0;
 
-  /* Raridades */
-  --r-comum: #b7bdd4;
-  --r-rara: #6fb7ff;
-  --r-epica: #a995ff;
-  --r-lendaria: #ffc779;
-  --r-mitica: #ff5fc8;
+  /* Marca */
+  --ouro: #f2c46d;
+  --ouro-claro: #ffe3a3;
+  --ouro-forte: #e9a84c;
+  --ouro-escuro: #3b2c12;
+  --magia: #a08cff;
+  --magia-escura: #2a2458;
+  --halo: #8e7cff;
 
-  /* Acentos das salas */
-  --sala-evento: #7fd6ff;
-  --sala-loja: #ffc779;
-  --sala-descanso: #68ddb3;
+  /* Estado do personagem */
+  --vida: #ff5d73;
+  --vida-escura: #4a1824;
+  --energia: #5bc0ff;
+  --energia-escura: #12304a;
+  --cura: #6adfa6;
 
-  --fonte-titulo: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", sans-serif;
+  /* Tipos de ação no combate */
+  --acao-ataque: #ff7a4d;
+  --acao-defesa: #7da2ff;
+  --acao-tecnica: #a88bff;
+  --acao-especial: #57d6c8;
+  --acao-forma: #f2c46d;
+  --acao-consumivel: #6adfa6;
+
+  /* Raridades (cor + símbolo: ● ◆ ✦ ★ ✺) */
+  --r-comum: #aeb4cf;
+  --r-rara: #4fa3ff;
+  --r-epica: #a67cff;
+  --r-lendaria: #ffb23f;
+  --r-mitica: #ff4fa3;
+
+  /* Salas */
+  --sala-combate: #ff7a4d;
+  --sala-elite: #ff9d5c;
+  --sala-chefe: #ff4f6d;
+  --sala-evento: #57d6c8;
+  --sala-loja: #f2c46d;
+  --sala-descanso: #6adfa6;
+
+  /* Acento da torre (trocado por [data-torre]) */
+  --torre-1: var(--ouro);
+  --torre-2: var(--halo);
+
+  /* Fontes */
+  --fonte-titulo: "Anton", "Barlow Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
   --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-numero: "Archivo Black", "Anton", "Arial Black", sans-serif;
 
-  --raio: 12px;
-  --raio-pequeno: 8px;
-  --sombra: 0 14px 34px #04060d99;
+  /* Espaços, raios, sombras e efeitos */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --raio: 14px;
+  --raio-pequeno: 9px;
+  --raio-redondo: 999px;
+  --sombra: 0 16px 40px #04060dcc;
+  --brilho-ouro: 0 0 0 1px #f2c46d66, 0 8px 26px #f2c46d33;
+  --halo-eclipse: radial-gradient(circle at 50% 50%, transparent 58%, #ffe3a344 60%, #8e7cff22 66%, transparent 72%);
   --corte: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  --corte-diagonal: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  --duracao-rapida: 0.15s;
 
   /* Nomes antigos usados por módulos de efeitos e conta */
   --ink: var(--texto);
@@ -50,6 +121,28 @@
   --rose: var(--vida);
   --violet: var(--magia);
   --panel: var(--painel);
+}
+
+/* Acentos de cada torre */
+[data-torre="classica"] {
+  --torre-1: #f2c46d;
+  --torre-2: #8e7cff;
+}
+[data-torre="one-piece"] {
+  --torre-1: #2b8fe0;
+  --torre-2: #d98a4e;
+}
+[data-torre="naruto"] {
+  --torre-1: #ffa21f;
+  --torre-2: #3fb26c;
+}
+[data-torre="demon-slayer"] {
+  --torre-1: #5b5ff0;
+  --torre-2: #e0304a;
+}
+[data-torre="dragon-ball"] {
+  --torre-1: #2f6bff;
+  --torre-2: #ffc531;
 }
 
 *,
@@ -69,8 +162,8 @@ body {
   /* Fundo contínuo: os brilhos ficam no topo e se dissolvem na cor de base,
      que é a mesma do html (sem faixa ou emenda no fim da página). */
   background:
-    radial-gradient(1100px 620px at 78% -120px, #a995ff1f, transparent 62%),
-    radial-gradient(800px 460px at 6% 420px, #ffc7790d, transparent 60%), linear-gradient(180deg, #0d1120 0, var(--fundo) 900px);
+    radial-gradient(1100px 620px at 80% -140px, #8e7cff26, transparent 62%),
+    radial-gradient(760px 440px at 4% 380px, #f2c46d0f, transparent 60%), linear-gradient(180deg, #0e1124 0, var(--fundo) 900px);
   background-repeat: no-repeat;
   background-color: var(--fundo);
   overflow-x: hidden;
@@ -88,9 +181,10 @@ ul {
 h1,
 h2 {
   font-family: var(--fonte-titulo);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 h2 {
   font-size: clamp(28px, 4.6vw, 46px);
@@ -173,15 +267,15 @@ button:disabled {
   opacity: 0.5;
 }
 .button.primary {
-  background: linear-gradient(115deg, #ffd99c, var(--ouro) 55%, #f3a95c);
-  border-color: #ffd99c;
-  color: #22160a;
+  background: linear-gradient(115deg, var(--ouro-claro), var(--ouro) 55%, var(--ouro-forte));
+  border-color: var(--ouro-claro);
+  color: #1d1406;
   font-weight: 800;
-  box-shadow: 0 6px 18px #ffc77933;
+  box-shadow: 0 6px 18px #f2c46d33;
 }
 .button.primary:not(:disabled):hover {
-  background: linear-gradient(115deg, #ffe4b5, #ffd08f 55%, #f6b56d);
-  border-color: #fff0d2;
+  background: linear-gradient(115deg, #fff0cc, var(--ouro-claro) 55%, var(--ouro));
+  border-color: #fff4dc;
 }
 .button.secundario {
   background: transparent;

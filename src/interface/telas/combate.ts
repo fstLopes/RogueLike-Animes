@@ -104,18 +104,30 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
   const arte = retrato
     ? `<img class="retrato-inimigo" src="${esc(retrato)}" alt="" width="176" height="176" decoding="async">`
     : `<span>${esc(inimigo.simbolo)}</span>`;
+  const papel = dados.chefeDoArco || (dados.chefe && estado.torre === "classica") ? "Chefe" : dados.chefe ? "Elite" : "Inimigo";
+  const s = atributos(estado);
   return (
-    `<div class="arena combate ${regiao.tema}" data-arena>` +
+    `<div class="arena combate ${regiao.tema}" data-arena data-papel="${papel.toLowerCase()}">` +
     `<div class="arc-lines" aria-hidden="true"></div>` +
     `<div class="arena-texto"><div class="eyebrow">${esc(regiao.nome)} · Andar ${estado.andar}</div>` +
     `<h2 tabindex="-1">${esc(inimigo.nome)}</h2>` +
-    `<div class="chips-arena"><span class="chip">Turno ${b?.turno ?? 1}</span>` +
-    (dados.chefeDoArco ? `<span class="chip chefe">♛ Chefe do arco</span>` : dados.chefe ? `<span class="chip chefe">♛ Chefe</span>` : "") +
+    `<div class="chips-arena"><span class="selo-turno" aria-label="Turno ${b?.turno ?? 1}"><small>Turno</small><b>${b?.turno ?? 1}</b></span>` +
+    (papel !== "Inimigo" ? `<span class="chip chefe papel-${papel.toLowerCase()}">${papel === "Chefe" ? "♛" : "★"} ${dados.chefeDoArco && estado.torre !== "classica" ? "Chefe do arco" : papel}</span>` : "") +
     formas
       .map((f) => `<span class="chip forma" data-forma-ativa>✹ ${esc(f.nome)} · ${f.turnos} ${f.turnos === 1 ? "turno" : "turnos"}</span>`)
       .join("") +
     `</div></div>` +
     `<div class="enemy-symbol${retrato ? " com-retrato" : ""}" data-inimigo aria-hidden="true">${arte}</div>` +
+    (b
+      ? `<div class="placa placa-inimigo"><div class="placa-titulo"><span>Inimigo</span><span class="papel">${papel}</span></div>` +
+        medidor("PV do inimigo", b.pvInimigo, inimigo.pv, "inimigo", "inimigo") +
+        `</div>` +
+        `<div class="placa placa-heroi"><div class="placa-titulo"><span>Você</span><span>Nível ${estado.nivel}</span></div>` +
+        medidor("Vida", b.pv, s.pv, "", "heroi") +
+        medidor("Energia", b.energia, s.energia, "energy", "energia") +
+        chancesDoHeroi(estado) +
+        `</div>`
+      : "") +
     `<div class="heroi" data-heroi data-forma="${esc(forma?.id ?? "")}"${atributosDaFormaGerada(forma?.id)}>${heroiSvg()}</div>` +
     `<div class="combat-fx" data-fx aria-hidden="true"></div>` +
     `</div>`
@@ -180,12 +192,13 @@ function blocoDeMenu(menu: Exclude<MenuDeCombate, "principal">, conteudo: string
   );
 }
 
-function botaoDeCategoria(menu: Exclude<MenuDeCombate, "principal">, detalhe: string, quantidade: number, foco: boolean): string {
+function botaoDeCategoria(menu: Exclude<MenuDeCombate, "principal">, detalhe: string, quantidade: number, foco: boolean, custo = ""): string {
   const m = MENUS[menu];
   return botao(
     "menu-combate",
     menu,
-    `<span class="categoria-icone" aria-hidden="true">${m.icone}</span><strong>${m.titulo}</strong><small>${esc(detalhe)}</small>`,
+    `<span class="categoria-icone" aria-hidden="true">${m.icone}</span><strong>${m.titulo}</strong><small>${esc(detalhe)}</small>` +
+      (custo ? `<span class="categoria-custo">${esc(custo)}</span>` : ""),
     `button categoria-combate categoria-${menu}${quantidade ? "" : " vazia"}`,
     false,
     `aria-label="${m.titulo}: ${esc(detalhe)}"${foco ? " data-foco-menu" : ""}`,
@@ -213,6 +226,16 @@ export function telaDeCombate(estado: EstadoDaPartida, menu: MenuDeCombate = "pr
   const formasProntas = opcoesDeForma(estado).filter((o) => !o.motivo).length;
   const especiaisProntos = todas.filter(({ a }) => a.categoria === "especial" && !a.desativada && b.energia >= a.custo).length;
   const defender = todas.find(({ a }) => a.id === "defender");
+  const tecnicas = todas.filter(({ a }) => a.categoria === "habilidade");
+  const resumoDeAtaques =
+    `${ataques.length} ${ataques.length === 1 ? "opção" : "opções"}` +
+    (tecnicas.length ? ` · ${tecnicas.length} ${tecnicas.length === 1 ? "técnica" : "técnicas"}` : "");
+  const custoMinimo = (categoria: "forma" | "especial") => {
+    const custos = (categoria === "forma" ? opcoesDeForma(estado).map((o) => o.forma.custo) : todas.filter(({ a }) => a.categoria === "especial").map(({ a }) => a.custo));
+    if (!custos.length) return "";
+    const menor = Math.min(...custos);
+    return menor > b.energia ? `A partir de ${menor} energia · falta energia` : `A partir de ${menor} energia`;
+  };
   let painel: string;
   if (menu === "atacar") painel = blocoDeMenu("atacar", ataques);
   else if (menu === "especial") painel = blocoDeMenu("especial", especiais);
@@ -223,10 +246,22 @@ export function telaDeCombate(estado: EstadoDaPartida, menu: MenuDeCombate = "pr
       `<section class="painel-acoes menu-combate" aria-label="Ações do turno"><div class="painel-cabecalho"><h3>O que fazer?</h3>` +
       `<small>Energia ${b.energia} de ${s.energia}</small></div>` +
       `<div class="menu-principal">` +
-      botaoDeCategoria("atacar", `${ataques.length} ${ataques.length === 1 ? "ataque" : "ataques"} e poderes`, ataques.length, true) +
-      botaoDeCategoria("forma", formas.length ? `${formasProntas} ${formasProntas === 1 ? "pronta" : "prontas"} · ${b.formas.length}/${regras().formasSimultaneas} ativas` : "Nenhuma", formas.length, false) +
-      botaoDeCategoria("consumivel", consumiveis.length ? `${consumiveis.length} na mochila` : "Nenhum", consumiveis.length, false) +
-      botaoDeCategoria("especial", especiais.length ? `${especiaisProntos} ${especiaisProntos === 1 ? "pronto" : "prontos"}` : "Nenhum", especiais.length, false) +
+      botaoDeCategoria("atacar", resumoDeAtaques, ataques.length, true, "Golpes recuperam energia") +
+      botaoDeCategoria(
+        "forma",
+        formas.length ? `${formasProntas} ${formasProntas === 1 ? "pronta" : "prontas"} · ${b.formas.length}/${regras().formasSimultaneas} ativas` : "Nenhuma equipada",
+        formas.length,
+        false,
+        custoMinimo("forma"),
+      ) +
+      botaoDeCategoria("consumivel", consumiveis.length ? `${consumiveis.length} na mochila` : "Nenhum na mochila", consumiveis.length, false, consumiveis.length ? "Sem custo de energia" : "") +
+      botaoDeCategoria(
+        "especial",
+        especiais.length ? `${especiaisProntos} ${especiaisProntos === 1 ? "pronto" : "prontos"} · evita 1 ação` : "Liberado na maestria II",
+        especiais.length,
+        false,
+        custoMinimo("especial"),
+      ) +
       (defender ? botaoDeAcao(defender.a.id, defender.a.nome, defender.p, false) : "") +
       `</div></section>`;
   const icone =
@@ -240,15 +275,6 @@ export function telaDeCombate(estado: EstadoDaPartida, menu: MenuDeCombate = "pr
   return (
     arenaDeCombate(estado) +
     `<div class="main-content">` +
-    `<div class="hud-batalha">` +
-    `<div class="hud-bloco hud-heroi"><div class="hud-bloco-titulo"><span>Você</span><span>Nível ${estado.nivel}</span></div>` +
-    medidor("Vida", b.pv, s.pv, "", "heroi") +
-    medidor("Energia", b.energia, s.energia, "energy", "energia") +
-    chancesDoHeroi(estado) +
-    `</div>` +
-    `<div class="hud-bloco hud-inimigo"><div class="hud-bloco-titulo"><span>${esc(inimigo.nome)}</span><span>${dadosDoAndar.chefe ? "Chefe" : "Inimigo"}</span></div>` +
-    medidor("PV do inimigo", b.pvInimigo, inimigo.pv, "inimigo", "inimigo") +
-    `</div></div>` +
     (b.turno === 1 && lugar ? historia(lugar[0], lugar[1]) : "") +
     `<div class="intent${agora.dano ? "" : " calmo"}"><span class="intent-icone" aria-hidden="true">${icone}</span><div><strong>Intenção do inimigo</strong> · ${esc(agora.rotulo)}` +
     (temPrevisao(estado) ? `<small>Previsão · próximo turno: ${esc(intencao(estado, b.turno + 1).rotulo)}</small>` : "") +

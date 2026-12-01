@@ -1,12 +1,14 @@
 import { tiposDeSala } from "../../dados/andares.ts";
+import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
+import { NOMES_DE_SALA, iconeDeSala, type TipoVisualDeSala } from "../icones-de-sala.ts";
 import { catalogo, nomesDosSlots, raridades } from "../../dados/catalogo.ts";
 import { itensDoArsenal } from "../../dados/arsenal/index.ts";
-import { andarDaTorre, idsDasTorres, rotasDaPartida, torreDe, torres } from "../../dados/torres.ts";
+import { andarDaTorre, idsDasTorres, rotasDaPartida, salasDoAndar as salasPrevistas, torreDe, torres } from "../../dados/torres.ts";
 import type { EstadoDaPartida, TipoDeSala } from "../../dominio/tipos.ts";
 import { dadosDoItem, precoNaLoja } from "../../motor/consultas.ts";
 import { podeMelhorar, podeTreinar } from "../../motor/progressao.ts";
 import { registroDaJornada } from "./lateral.ts";
-import { arena, arteDoItem, botao, eclipse, esc } from "../html.ts";
+import { arena, arteDoItem, botao, eclipse, esc, seloDeRaridade } from "../html.ts";
 
 /** Carta de item. Lendárias e Míticas recebem a classe `discovery` (revelação dourada ou rosa). */
 export function carta(chave: string, acao: string, extra = "", desativada = false): string {
@@ -15,7 +17,7 @@ export function carta(chave: string, acao: string, extra = "", desativada = fals
   return botao(
     acao,
     chave,
-    `<span class="carta-topo">${arteDoItem(chave)}<span class="selo-raridade">${raridades[item.raridade]}</span></span>` +
+    `<span class="carta-topo">${arteDoItem(chave)}${seloDeRaridade(item.raridade)}</span>` +
       `<strong>${esc(item.nome)}</strong><small>${esc(item.obra)} · ${nomesDosSlots[item.slot]}</small><p>${esc(item.descricao)}</p>${extra}`,
     `card carta-item r${item.raridade}${item.raridade >= 3 ? " discovery" : ""}`,
     desativada,
@@ -29,6 +31,54 @@ export function revelacaoDoDrop(chave: string): string {
     `<div data-arg="${esc(chave)}" class="headline-drop r${item.raridade}${item.raridade >= 3 ? " discovery" : ""}">` +
     `${arteDoItem(chave)}<div><div class="rarity-stamp">Drop exclusivo · ${raridades[item.raridade]}</div>` +
     `<strong>${esc(item.nome)}</strong><p>Guardado na mochila</p></div></div>`
+  );
+}
+
+/** Tipo visual de uma sala: o "chefe" do 5º andar de um arco de 10 é a elite. */
+function tipoVisualDaSala(estado: EstadoDaPartida, andar: number, tipo: TipoDeSala): TipoVisualDeSala {
+  if (tipo !== "chefe") return tipo;
+  const dados = torreDe(estado).andares[andar - 1];
+  return dados && dados.chefe && !dados.chefeDoArco ? "elite" : "chefe";
+}
+
+/**
+ * Mapa do arco atual: andares já vencidos, a posição do jogador, as rotas que
+ * dá para escolher agora e, esmaecidos, os andares seguintes.
+ */
+function mapaDoArco(estado: EstadoDaPartida): string {
+  const torre = torreDe(estado);
+  const porRegiao = torre.total / torre.regioes.length;
+  const proximo = estado.andar + 1;
+  const inicio = Math.floor((Math.min(proximo, torre.total) - 1) / porRegiao) * porRegiao + 1;
+  const fim = Math.min(torre.total, inicio + porRegiao - 1);
+  const nos: string[] = [];
+  for (let andar = inicio; andar <= fim; andar++) {
+    const salas = andar === proximo ? rotasDaPartida(estado) : salasPrevistas(andar);
+    const tipos = salas.map((t) => tipoVisualDaSala(estado, andar, t));
+    const estadoDoNo = andar < estado.andar ? "feito" : andar === estado.andar ? "atual" : andar === proximo ? "aberto" : "futuro";
+    const rotulo =
+      estadoDoNo === "atual"
+        ? `Andar ${andar}: você está aqui`
+        : estadoDoNo === "aberto"
+          ? `Andar ${andar}: escolha entre ${tipos.map((t) => NOMES_DE_SALA[t]).join(" ou ")}`
+          : estadoDoNo === "feito"
+            ? `Andar ${andar}: concluído`
+            : `Andar ${andar}: ${tipos.map((t) => NOMES_DE_SALA[t]).join(" ou ")} (ainda bloqueado)`;
+    nos.push(
+      `<li class="no-mapa ${estadoDoNo}${tipos.includes("chefe") ? " no-chefe" : tipos.includes("elite") ? " no-elite" : ""}" aria-label="${esc(rotulo)}"${estadoDoNo === "atual" ? ' aria-current="step"' : ""}>` +
+        `<span class="no-icones">${estadoDoNo === "feito" ? '<span class="no-feito" aria-hidden="true">✓</span>' : tipos.map((t) => iconeDeSala(t)).join("")}</span>` +
+        `<span class="no-andar" aria-hidden="true">${andar}</span>` +
+        (estadoDoNo === "atual" ? `<span class="no-voce" aria-hidden="true">Você</span>` : "") +
+        `</li>`,
+    );
+  }
+  const regiao = torre.regioes[Math.floor((inicio - 1) / porRegiao)];
+  return (
+    `<nav class="mapa-arco" aria-label="Mapa de ${esc(regiao?.nome ?? "arco")}"><div class="mapa-titulo"><span>${esc(regiao?.nome ?? "")}</span><small>Andares ${inicio}–${fim}</small></div>` +
+    `<ol>${nos.join("")}</ol>` +
+    `<div class="mapa-legenda" aria-hidden="true">${(["combate", "elite", "chefe", "evento", "loja", "descanso"] as const)
+      .map((t) => `<span>${iconeDeSala(t)}${NOMES_DE_SALA[t]}</span>`)
+      .join("")}</div></nav>`
   );
 }
 
@@ -60,7 +110,7 @@ function telaDeVitoria(estado: EstadoDaPartida): string {
     `<div class="resumo-item ouro"><small>Moedas</small><strong>${estado.moedas}</strong></div>` +
     (destaque && dados
       ? `<div class="resumo-item destaque r${dados.raridade}"><small>Recompensa de destaque</small><div class="resumo-recompensa">${arteDoItem(destaque.chave)}` +
-        `<div><strong>${esc(dados.nome)}</strong><span class="selo-raridade">${raridades[dados.raridade]}</span></div></div></div>`
+        `<div><strong>${esc(dados.nome)}</strong>${seloDeRaridade(dados.raridade)}</div></div></div>`
       : "");
   const historico = estado.historico
     .map(
@@ -100,10 +150,12 @@ function telaDeDerrota(estado: EstadoDaPartida): string {
 function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
   const t = torres[id];
   const chefes = t.andares.filter((a) => a.chefeDoArco).map((a) => a.inimigo.nome);
+  const chefeFinal = id === "classica" ? undefined : retratoDoAndar(id, t.total);
   return botao(
     "iniciar",
     id,
-    `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>` +
+    (chefeFinal ? `<img class="torre-retrato" src="${esc(chefeFinal)}" alt="" width="96" height="96" loading="lazy" decoding="async">` : "") +
+      `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>` +
       `<strong>${esc(t.nome)}</strong>` +
       `<small>${t.total} andares · ${t.regioes.length} ${t.regioes.length === 4 ? "regiões" : "arcos"} · nível até ${t.nivelMaximo}</small>` +
       `<p>${esc(t.descricao)}</p>` +
@@ -111,7 +163,7 @@ function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
       `<span class="torre-subir" aria-hidden="true">Subir ›</span>`,
     `card carta-torre torre-${id}`,
     false,
-    `style="--cor-torre:${t.cor}" aria-label="${esc(t.nome)}: iniciar jornada"`,
+    `data-torre="${id}" aria-label="${esc(t.nome)}: iniciar jornada"`,
   );
 }
 
@@ -131,7 +183,7 @@ function cartaDeContinuar(estado: EstadoDaPartida): string {
       `<span class="torre-subir" aria-hidden="true">Continuar ›</span>`,
     "card carta-continuar",
     false,
-    `style="--cor-torre:${torre.cor}"`,
+    `data-torre="${estado.torre}"`,
   );
 }
 
@@ -141,8 +193,8 @@ export function telaDoMenu(estado: EstadoDaPartida): string {
   const continuar = jornadaEmAndamento(estado);
   return (
     `<section class="tela-final titulo" aria-labelledby="titulo-final">` +
-    `<div class="final-cena" aria-hidden="true"><div class="linhas-velocidade"></div>${eclipse(170, "girando")}</div>` +
-    `<div class="final-texto"><span class="eyebrow">Roguelike por turnos</span><h2 id="titulo-final" class="titulo-impacto" tabindex="-1">Torre do Eclipse</h2>` +
+    `<div class="final-cena logo-cena" aria-hidden="true"><div class="linhas-velocidade"></div><span class="halo-titulo"></span></div>` +
+    `<div class="final-texto"><h2 id="titulo-final" class="logo-titulo" tabindex="-1"><img src="./marca/logo-vertical.svg" alt="" width="320" height="292"><span class="sr-only">Torre do Eclipse</span></h2>` +
     `<p>Escolha uma torre. Cada anime tem a sua: 50 andares em 5 arcos, com um chefe a cada 10.</p></div>` +
     (continuar ? `<div class="escolha-de-torre">${cartaDeContinuar(estado)}</div>` : "") +
     `<div class="escolha-de-torre" role="group" aria-label="${continuar ? "Começar uma jornada nova" : "Escolha a torre"}">` +
@@ -191,29 +243,34 @@ export function telaDeSala(estado: EstadoDaPartida): string {
         `</div>`
       );
     }
-    case "rota":
+    case "rota": {
+      const proximo = estado.andar + 1;
+      const opcoes = rotasDaPartida(estado);
       return (
-        arena(`Andar ${estado.andar} concluído`, "Escolha a rota", "Próximo andar · " + (estado.andar + 1), "✧", nevoa, "", cenario("sala-rota")) +
+        arena(`Andar ${estado.andar} concluído`, "Escolha a rota", `Próximo andar · ${proximo}`, "✧", nevoa, mapaDoArco(estado), cenario("sala-rota")) +
         `<div class="main-content">` +
         escolhas(
           "Bifurcação",
-          rotasDaPartida(estado).length > 1
-            ? "Dois caminhos levam ao próximo andar. Escolha um."
-            : "Só há um caminho para o próximo andar.",
-          rotasDaPartida(estado)
+          opcoes.length > 1 ? "Dois caminhos levam ao próximo andar. Escolha um." : "Só há um caminho para o próximo andar.",
+          opcoes
             .map((tipo) => {
-              const t = tiposDeSala[tipo];
+              const visual = tipoVisualDaSala(estado, proximo, tipo);
+              const dica = visual === "elite" ? "Subchefe do arco: combate obrigatório e recompensa maior." : tiposDeSala[tipo].dica;
               return botao(
                 "rota",
                 tipo,
-                `<span class="rota-icone" aria-hidden="true">${t.icone}</span><strong>${t.nome}</strong><p>${t.dica}</p>`,
-                `card carta-rota rota-${tipo}`,
+                `<span class="rota-icone">${iconeDeSala(visual)}</span><span class="rota-andar">Andar ${proximo}</span><strong>${NOMES_DE_SALA[visual]}</strong><p>${esc(dica)}</p>` +
+                  `<span class="rota-acao" aria-hidden="true">Seguir ›</span>`,
+                `card carta-rota rota-${visual}`,
+                false,
+                `aria-label="Seguir para ${NOMES_DE_SALA[visual]} no andar ${proximo}"`,
               );
             })
             .join(""),
         ) +
         `</div>`
       );
+    }
     case "evento":
       return (
         arena(
@@ -272,7 +329,7 @@ export function telaDeSala(estado: EstadoDaPartida): string {
             .map((item) => {
               const d = dadosDoItem(item);
               return (
-                `<article class="card carta-descanso r${d.raridade}"><span class="carta-topo">${arteDoItem(item.chave)}<span class="selo-raridade">${raridades[d.raridade]}</span></span>` +
+                `<article class="card carta-descanso r${d.raridade}"><span class="carta-topo">${arteDoItem(item.chave)}${seloDeRaridade(d.raridade)}</span>` +
                 `<strong>${esc(d.nome)}${item.melhoria ? " +" + item.melhoria : ""}</strong>` +
                 `<div class="carta-botoes">${podeMelhorar(item) ? botao("melhorar", item.id, "Melhorar · +1") : ""}` +
                 `${podeTreinar(item) ? botao("treinar", item.id, "Treinar · +4 maestria") : ""}</div></article>`

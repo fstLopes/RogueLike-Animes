@@ -68,10 +68,10 @@ async function fluxo(largura: number) {
   await p.locator("#bag").click();
   await p.getByRole("heading", { name: "Mochila" }).waitFor();
   await semRolagemHorizontal(p, "mochila");
-  const nome = (await p.locator(".loot h3").first().innerText()).trim();
+  const nome = (await p.locator(".loot h3").first().textContent() ?? "").trim();
   await p.locator(".inspect-link").first().click();
   await p.locator(".item-sheet h2").waitFor();
-  assert.equal((await p.locator(".item-sheet h2").innerText()).trim(), nome, "a ficha abre o item clicado");
+  assert.equal((await p.locator(".item-sheet h2").textContent() ?? "").trim(), nome, "a ficha abre o item clicado");
   await p.getByRole("button", { name: "← Voltar à mochila" }).click();
   await p.locator("#bag").click();
 

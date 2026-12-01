@@ -440,6 +440,36 @@ export function rotulo(c: Cena, texto: string, cor = "#ffe9ab", duracao = 950): 
   );
 }
 
+export type TipoDePainel = "critico" | "final" | "forma";
+
+/**
+ * Quadro de mangá nos momentos decisivos (crítico, golpe final, transformação):
+ * moldura inclinada, linhas de velocidade e uma onomatopeia. Com movimento
+ * reduzido, vira só um carimbo de texto que aparece e some.
+ */
+export function painelManga(c: Cena, texto: string, tipo: TipoDePainel = "critico", duracao = 1000): Promise<void> {
+  const el = c.criar(
+    `fx-painel painel-${tipo}`,
+    "",
+    `<span class="painel-linhas"></span><span class="painel-moldura"></span><strong class="painel-texto"></strong>`,
+  );
+  const forte = el.querySelector("strong");
+  if (forte) forte.textContent = texto;
+  if (semMovimento(c))
+    return efemero(c, el, [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.75 }, { opacity: 0 }], { duration: duracao });
+  return efemero(
+    c,
+    el,
+    [
+      { opacity: 0, transform: "scale(1.18) rotate(-3deg)", clipPath: "polygon(50% 0,50% 0,50% 100%,50% 100%)" },
+      { opacity: 1, transform: "scale(1) rotate(-2deg)", clipPath: "polygon(0 6%,100% 0,100% 94%,0 100%)", offset: 0.14 },
+      { opacity: 1, transform: "scale(1.02) rotate(-2deg)", clipPath: "polygon(0 6%,100% 0,100% 94%,0 100%)", offset: 0.85 },
+      { opacity: 0, transform: "scale(1.06) rotate(-2deg)", clipPath: "polygon(0 6%,100% 0,100% 94%,0 100%)" },
+    ],
+    { duration: duracao, easing: "cubic-bezier(.2,.8,.2,1)" },
+  );
+}
+
 /** Escurece o céu da arena (a lua some) por um tempo. */
 export function ceu(c: Cena, cor: string, duracao: number, intensidade = 0.75): Promise<void> {
   const el = c.criar("fx-ceu", `--c:${cor}`);
