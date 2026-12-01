@@ -5,6 +5,7 @@
 // drop, história e mecânica especial.
 import type { ArcoDeTorre, DefinicaoDeTorre } from "../torres.ts";
 import { esquiva, inimigo, regiao, tecnica } from "./construtores.ts";
+import { bleach } from "./bleach.ts";
 import { jujutsuKaisen } from "./jujutsu-kaisen.ts";
 
 // ---- One Piece -----------------------------------------------------------------
@@ -273,4 +274,5 @@ export const arcosDaTorre: readonly DefinicaoDeTorre[] = [
   { id: "demon-slayer", nome: "Torre de Demon Slayer", obra: "Demon Slayer", descricao: "Da seleção final ao Castelo Infinito: Kyogai, Rui, Akaza, Gyutaro e Muzan.", simbolo: "滅", cor: "#f3a8ce", arcos: demonSlayer },
   { id: "dragon-ball", nome: "Torre de Dragon Ball", obra: "Dragon Ball", descricao: "Do Exército Red Ribbon a Majin Buu: Piccolo, Vegeta, Freeza, Cell e Buu.", simbolo: "★", cor: "#ffc779", arcos: dragonBall, forca: { pv: 1.1, ataque: 1.08 } },
   { id: "jujutsu-kaisen", nome: "Torre de Jujutsu Kaisen", obra: "Jujutsu Kaisen", descricao: "Do Ventre Amaldiçoado ao Jogo do Abate: Mahito, Hanami, Toji, Kenjaku e Sukuna.", simbolo: "呪", cor: "#b18cff", arcos: jujutsuKaisen, forca: { pv: 1.14, ataque: 1.1 } },
+  { id: "bleach", nome: "Torre de Bleach", obra: "Bleach", descricao: "De Karakura à Guerra Sangrenta: Menos Grande, Byakuya, Ulquiorra, Aizen e Yhwach.", simbolo: "卍", cor: "#dfe6f0", arcos: bleach, forca: { pv: 1.14, ataque: 1.1 } },
 ];

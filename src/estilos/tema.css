@@ -155,6 +155,10 @@
   --torre-1: #9d6bff;
   --torre-2: #3fd0ff;
 }
+[data-torre="bleach"] {
+  --torre-1: #dfe6f0;
+  --torre-2: #ff7a1a;
+}
 
 /* O atributo hidden vence o display das classes (.button, .card…). */
 [hidden] {
