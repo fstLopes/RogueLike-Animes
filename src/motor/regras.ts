@@ -29,6 +29,12 @@ export interface Regras {
   /** Ao se transformar: fica imune ao inimigo naquele turno e recupera esta fração da vida. */
   imuneAoTransformar: boolean;
   curaAoTransformar: number;
+  /**
+   * Força dos inimigos da torre clássica no último andar (1 = original). Cresce aos poucos
+   * a partir do 1º andar, que fica igual ao original. As curas da v2.5 deixaram a jornada
+   * de 20 andares fácil demais; as torres de anime têm a própria escala.
+   */
+  forcaDaTorreClassica: { pv: number; ataque: number };
 }
 
 export const REGRAS_ATUAIS: Readonly<Regras> = {
@@ -45,6 +51,7 @@ export const REGRAS_ATUAIS: Readonly<Regras> = {
   energiaPorRaridade: 1,
   imuneAoTransformar: true,
   curaAoTransformar: 0.3,
+  forcaDaTorreClassica: { pv: 1.85, ataque: 1.7 },
 };
 
 export const REGRAS_ORIGINAIS: Readonly<Regras> = {
@@ -61,6 +68,7 @@ export const REGRAS_ORIGINAIS: Readonly<Regras> = {
   energiaPorRaridade: 0,
   imuneAoTransformar: false,
   curaAoTransformar: 0,
+  forcaDaTorreClassica: { pv: 1, ataque: 1 },
 };
 
 let atuais: Readonly<Regras> = REGRAS_ATUAIS;
