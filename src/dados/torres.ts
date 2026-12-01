@@ -114,17 +114,18 @@ function torreClassica(): Torre {
 export type Papel = "comum" | "subchefe" | "chefe";
 
 /**
- * Força dos inimigos das torres de 50 andares. A curva foi ajustada simulando
+ * Força dos inimigos das torres de 50 andares (reajustada na v2.5, quando defender e
+ * transformar passaram a curar). A curva foi ajustada simulando
  * centenas de partidas com jogadores automáticos (tests/ajudantes/jogador-esperto.ts):
  * quem luta em quase todo andar vence ~9 em 10; quem alterna lutas e salas
  * especiais vence cerca de metade; quem evita lutas raramente passa do andar 45.
  */
 export const ESCALA = {
   pvInicial: 42,
-  pvPorAndar: 9.0,
+  pvPorAndar: 10.5,
   pvQuadratico: 0.036,
-  ataqueInicial: 8,
-  ataquePorAndar: 0.92,
+  ataqueInicial: 10,
+  ataquePorAndar: 1.2,
   pesadoSobreAtaque: 2.2,
   papel: {
     comum: { pv: 1, ataque: 1, pesado: 1 },

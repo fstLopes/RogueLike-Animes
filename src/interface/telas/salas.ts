@@ -4,8 +4,9 @@ import { NOMES_DE_SALA, iconeDeSala, type TipoVisualDeSala } from "../icones-de-
 import { catalogo, nomesDosSlots, raridades } from "../../dados/catalogo.ts";
 import { itensDoArsenal } from "../../dados/arsenal/index.ts";
 import { andarDaTorre, idsDasTorres, rotasDaPartida, salasDoAndar as salasPrevistas, torreDe, torres } from "../../dados/torres.ts";
-import type { EstadoDaPartida, TipoDeSala } from "../../dominio/tipos.ts";
-import { dadosDoItem, precoNaLoja } from "../../motor/consultas.ts";
+import type { EstadoDaPartida, ItemDoInventario, TipoDeSala } from "../../dominio/tipos.ts";
+import { dadosDoItem, danoDaMelhoria, precoNaLoja } from "../../motor/consultas.ts";
+import { regras } from "../../motor/regras.ts";
 import { podeMelhorar, podeTreinar } from "../../motor/progressao.ts";
 import { registroDaJornada } from "./lateral.ts";
 import { arena, arteDoItem, botao, eclipse, esc, seloDeRaridade } from "../html.ts";
@@ -32,6 +33,19 @@ export function revelacaoDoDrop(chave: string): string {
     `${arteDoItem(chave)}<div><div class="rarity-stamp">Drop exclusivo · ${raridades[item.raridade]}</div>` +
     `<strong>${esc(item.nome)}</strong><p>Guardado na mochila</p></div></div>`
   );
+}
+
+/** O que a próxima melhoria faz (e o limite, em armas e poderes). */
+function efeitoDaMelhoria(item: ItemDoInventario): string {
+  if (item.slot === "passiva") return "Passivas não são melhoradas";
+  if (item.slot !== "arma" && item.slot !== "poder") return `Melhoria +${item.melhoria} · cada nível dá +2 de defesa`;
+  const e = dadosDoItem(item).efeitos;
+  const base = e.golpe?.dano ?? e.habilidade?.dano ?? 0;
+  const maximo = regras().melhoriaMaxima;
+  const limite = Number.isFinite(maximo) ? `/${maximo}` : "";
+  if (!podeMelhorar(item)) return `Melhoria +${Math.min(item.melhoria, maximo)}${limite} · no máximo (+${danoDaMelhoria(item, base)} de dano)`;
+  const depois = danoDaMelhoria({ ...item, melhoria: item.melhoria + 1 }, base);
+  return `Melhoria +${item.melhoria}${limite} · próxima: +${depois - danoDaMelhoria(item, base)} de dano (25% do dano base ${base})`;
 }
 
 /** Tipo visual de uma sala: o "chefe" do 5º andar de um arco de 10 é a elite. */
@@ -331,6 +345,7 @@ export function telaDeSala(estado: EstadoDaPartida): string {
               return (
                 `<article class="card carta-descanso r${d.raridade}"><span class="carta-topo">${arteDoItem(item.chave)}${seloDeRaridade(d.raridade)}</span>` +
                 `<strong>${esc(d.nome)}${item.melhoria ? " +" + item.melhoria : ""}</strong>` +
+                `<small class="efeito-melhoria">${esc(efeitoDaMelhoria(item))}</small>` +
                 `<div class="carta-botoes">${podeMelhorar(item) ? botao("melhorar", item.id, "Melhorar · +1") : ""}` +
                 `${podeTreinar(item) ? botao("treinar", item.id, "Treinar · +4 maestria") : ""}</div></article>`
               );

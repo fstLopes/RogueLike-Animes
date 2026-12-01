@@ -110,9 +110,9 @@ export class Aplicacao {
     this.estado = resultado.estado;
     this.salvar();
     if (comando.tipo === "iniciar") {
-      // Filtros e ordem da mochila continuam como o jogador deixou.
-      const { filtroObra, filtroRaridade, ordem } = this.ui;
-      this.ui = { ...interfaceInicial(), filtroObra, filtroRaridade, ordem };
+      // Jornada nova: a mochila abre sem filtro; a ordem e os filtros do índice continuam.
+      const { filtroObraIndice, filtroRaridadeIndice, ordem } = this.ui;
+      this.ui = { ...interfaceInicial(), filtroObraIndice, filtroRaridadeIndice, ordem };
       this.revelados.clear();
     }
     // Depois de cada turno o combate volta ao menu principal.
@@ -253,8 +253,13 @@ export class Aplicacao {
         this.focarDepois = true;
         break;
       case "limpar-filtros":
-        ui.filtroObra = "todas";
-        ui.filtroRaridade = "todas";
+        if (this.noIndice()) {
+          ui.filtroObraIndice = "todas";
+          ui.filtroRaridadeIndice = "todas";
+        } else {
+          ui.filtroObra = "todas";
+          ui.filtroRaridade = "todas";
+        }
         break;
       case "menu-combate":
         if (["principal", "atacar", "especial", "forma", "consumivel"].includes(arg)) ui.menuDeCombate = arg as MenuDeCombate;
@@ -342,13 +347,20 @@ export class Aplicacao {
     this.acaoDaInterface(aba.dataset.acao ?? "", chaves[proximo] ?? "");
   }
 
+  /** O índice de itens está na tela (os filtros dele são separados dos da mochila). */
+  private noIndice(): boolean {
+    const ui = this.ui;
+    return ui.indice && (ui.noMenu || this.estado.tela === "titulo") && !ui.conta;
+  }
+
   private aoMudar(evento: Event): void {
     const alvo = evento.target as HTMLInputElement | null;
     if (!alvo) return;
     const filtro = alvo.dataset.acao;
     if (filtro === "filtro-obra" || filtro === "filtro-raridade" || filtro === "ordem-itens") {
-      if (filtro === "filtro-obra") this.ui.filtroObra = alvo.value;
-      if (filtro === "filtro-raridade") this.ui.filtroRaridade = alvo.value;
+      const indice = this.noIndice();
+      if (filtro === "filtro-obra") this.ui[indice ? "filtroObraIndice" : "filtroObra"] = alvo.value;
+      if (filtro === "filtro-raridade") this.ui[indice ? "filtroRaridadeIndice" : "filtroRaridade"] = alvo.value;
       if (filtro === "ordem-itens" && ["chegada", "raridade-desc", "raridade-asc"].includes(alvo.value)) this.ui.ordem = alvo.value as OrdemDaMochila;
       this.desenhar();
       this.el.palco.querySelector<HTMLElement>(`[data-acao="${filtro}"]`)?.focus({ preventScroll: true });

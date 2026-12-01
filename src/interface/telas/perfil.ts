@@ -44,7 +44,7 @@ export function telaDoPerfil(estado: EstadoDaPartida, ui: EstadoDaInterface): st
         ([chave, rotulo]) =>
           `<article class="card atributo-perfil"><small>${rotulo}</small><strong class="valor">${s[chave]}</strong><small>+${estado.bonus[chave]} por pontos distribuídos</small>` +
           (chave === "def" && regras().pvPorPontoDeDefesa
-            ? `<small class="extra-defesa">Cada ponto também dá +${regras().pvPorPontoDeDefesa} de vida e +${regras().energiaPorPontoDeDefesa} de energia máximas (${s.pv} PV · ${s.energia} energia).</small>`
+            ? `<small class="extra-defesa">Cada 2 de defesa${regras().defesaDosItensDaVida ? " (pontos e itens)" : ""} também dá +${regras().pvPorPontoDeDefesa} de vida e +${regras().energiaPorPontoDeDefesa} de energia máximas (${s.pv} PV · ${s.energia} energia).</small>`
             : "") +
           botao("atributo", chave, "Melhorar +" + ganhoDoAtributo(chave), "button", emCombate || !estado.pontos) +
           `</article>`,

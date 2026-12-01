@@ -12,6 +12,8 @@ import {
   formasDoItem,
   itemPorId,
   maestria,
+  danoDaMelhoria,
+  energiaDoGolpe,
 } from "./consultas.ts";
 import { anotar } from "./registro.ts";
 
@@ -55,9 +57,10 @@ function valorDasFormas(estado: EstadoDaPartida, conjunto: ItemDoInventario[]): 
 export function valorDoEquipamento(item: ItemDoInventario): number {
   const e = efeitos(item);
   const nivel = maestria(item);
-  const bonus = 2 * (nivel + item.melhoria);
-  const ataque = e.golpe ? e.golpe.dano + bonus : 0;
-  const habilidade = e.habilidade && (item.slot === "poder" || nivel >= 2) ? e.habilidade.dano + bonus - e.habilidade.custo * 0.65 : 0;
+  const bonus = (base: number) => 2 * nivel + danoDaMelhoria(item, base);
+  const ataque = e.golpe ? e.golpe.dano + bonus(e.golpe.dano) + (energiaDoGolpe(item) - 2) * 0.65 : 0;
+  const habilidade =
+    e.habilidade && (item.slot === "poder" || nivel >= 2) ? e.habilidade.dano + bonus(e.habilidade.dano) - e.habilidade.custo * 0.65 : 0;
   return (
     Math.max(ataque, habilidade) +
     (e.atk ?? 0) +
@@ -98,11 +101,17 @@ export function equiparMelhores(estado: EstadoDaPartida): boolean {
   const espacos = regras().espacosDePoder;
   const gruposDePoder: ItemDoInventario[][] =
     espacos <= 1 ? [[], ...doSlot("poder").map((p) => [p])] : [[], ...poderes.map((p) => [p, ...poderes.filter((o) => o !== p).slice(0, espacos - 1)])];
+  const limiteDePassivas = espacosDoSlot("passiva");
   for (const grupo of gruposDePoder) {
-    const candidatas = doSlot("passiva").filter((p) => {
+    let candidatas = doSlot("passiva").filter((p) => {
       const exige = efeitos(p).exige;
       return !exige || grupo.some((poder) => poder.chave === exige);
     });
+    // Com mais de 3 espaços, testar todas as combinações fica caro: só as 9 melhores entram.
+    if (limiteDePassivas > LIMITE_DE_PASSIVAS && candidatas.length > 9)
+      candidatas = [...candidatas]
+        .sort((a, b) => valorDoEquipamento(b) + valorDaForma(estado, b) - valorDoEquipamento(a) - valorDaForma(estado, a))
+        .slice(0, 9);
     const comparar = (selecionadas: ItemDoInventario[], inicio: number): void => {
       const conjunto = [...grupo, ...selecionadas];
       const pontuacao =
@@ -114,7 +123,7 @@ export function equiparMelhores(estado: EstadoDaPartida): boolean {
         montagem.poder = grupo.map((p) => p.id);
         montagem.passiva = selecionadas.map((i) => i.id);
       }
-      if (selecionadas.length < LIMITE_DE_PASSIVAS) {
+      if (selecionadas.length < limiteDePassivas) {
         for (let i = inicio; i < candidatas.length; i++) {
           const candidata = candidatas[i];
           if (candidata) comparar([...selecionadas, candidata], i + 1);

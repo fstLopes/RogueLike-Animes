@@ -1,6 +1,7 @@
 // Experiência do personagem, pontos de atributo e maestria dos itens.
 import { nomesDosAtributos } from "../dados/andares.ts";
 import { torreDe } from "../dados/torres.ts";
+import { regras } from "./regras.ts";
 import type { Atributo, EstadoDaPartida, EventoDoTurno, ItemDoInventario } from "../dominio/tipos.ts";
 import { SLOTS_COM_MAESTRIA, XP_MAXIMO_DO_ITEM, dadosDoItem, maestria, podeUsar } from "./consultas.ts";
 import { anotar } from "./registro.ts";
@@ -72,5 +73,8 @@ export function podeTreinar(item: ItemDoInventario): boolean {
 
 /** Itens que podem ser melhorados no descanso: tudo menos passivas e consumíveis. */
 export function podeMelhorar(item: ItemDoInventario): boolean {
-  return item.slot !== "passiva" && item.slot !== "consumivel";
+  if (item.slot === "passiva" || item.slot === "consumivel") return false;
+  // Armas e poderes têm limite de melhoria (+4 nas regras atuais); armaduras não.
+  if ((item.slot === "arma" || item.slot === "poder") && item.melhoria >= regras().melhoriaMaxima) return false;
+  return true;
 }

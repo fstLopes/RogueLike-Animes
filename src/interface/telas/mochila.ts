@@ -7,6 +7,7 @@ import {
   SLOTS_COM_MAESTRIA,
   SLOTS_DE_ARMADURA,
   dadosDoItem,
+  danoDaMelhoria,
   equipadosNoSlot,
   espacosDoSlot,
   estaEquipado,
@@ -15,6 +16,7 @@ import {
   podeUsar,
   precoNaLoja,
 } from "../../motor/consultas.ts";
+import { regras } from "../../motor/regras.ts";
 import { abasDaMochila, type EstadoDaInterface } from "../estado-da-interface.ts";
 import { arteDoItem, botao, esc, seloDeRaridade } from "../html.ts";
 import { habilidadesDoItem } from "./habilidades.ts";
@@ -80,6 +82,15 @@ function soma(valores: Record<string, number>): number {
   return Object.values(valores).reduce((t, v) => t + v, 0);
 }
 
+function textoDaMelhoria(item: ItemDoInventario): string {
+  if (item.slot === "consumivel" || item.slot === "passiva") return "Não melhora";
+  if (item.slot !== "arma" && item.slot !== "poder") return `+${item.melhoria} · +${item.melhoria * 2} de defesa`;
+  const e = dadosDoItem(item).efeitos;
+  const base = e.golpe?.dano ?? e.habilidade?.dano ?? 0;
+  const maximo = regras().melhoriaMaxima;
+  return `+${Math.min(item.melhoria, maximo)}${Number.isFinite(maximo) ? "/" + maximo : ""} · +${danoDaMelhoria(item, base)} de dano`;
+}
+
 function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
   const { nome, obra, slot, raridade, descricao, efeitos: e } = dadosDoItem(item);
   const nivel = maestria(item);
@@ -91,7 +102,7 @@ function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
     ["Categoria", nomesDosSlots[slot]],
     ["Raridade", raridades[raridade]],
     ["Estado", ativo ? "Equipado" : "Na mochila"],
-    ["Melhoria", "+" + item.melhoria],
+    ["Melhoria", textoDaMelhoria(item)],
     [
       "Origem",
       origem
@@ -190,6 +201,9 @@ export function telaDaMochila(estado: EstadoDaPartida, ui: EstadoDaInterface): s
       ? "Consulta durante o combate. Equipe os itens entre as lutas."
       : "Escolha o equipamento para a próxima luta.";
   const aba = ui.abaDaMochila;
+  // Um filtro de anime que não existe mais na mochila (outra jornada) não esconde nada.
+  const obras = obrasDe(estado.itens.map((i) => i.chave));
+  if (ui.filtroObra !== "todas" && !obras.includes(ui.filtroObra)) ui = { ...ui, filtroObra: "todas" };
   const passaNoFiltro = (item: ItemDoInventario) => {
     const d = dadosDoItem(item);
     return (ui.filtroObra === "todas" || d.obra === ui.filtroObra) && (ui.filtroRaridade === "todas" || String(d.raridade) === ui.filtroRaridade);
@@ -235,7 +249,7 @@ export function telaDaMochila(estado: EstadoDaPartida, ui: EstadoDaInterface): s
     `<div class="bag-head"><div class="eyebrow">Equipamentos · Andar ${estado.andar}</div><div class="row"><h2 tabindex="-1">Mochila</h2>${botao("mochila", null, "Voltar à jornada", "button secundario")}</div><p>${nota}</p></div>` +
     `<div class="bag-body"><div class="bag-tools">${botao("equipar-melhores", null, `<span aria-hidden="true">✦</span> Equipar melhores`, "button primary destaque-equipar", !podeEquiparMelhores)}<small>Equilibra ataque, defesa e formas disponíveis.</small></div>` +
     espacosEquipados(estado) +
-    filtrosDeItens(ui, obrasDe(estado.itens.map((i) => i.chave))) +
+    filtrosDeItens(ui, obras) +
     `<div class="bag-tabs" role="tablist" aria-label="Tipos de item">${abas}</div>` +
     `<section role="tabpanel" tabindex="0" id="painel-mochila" aria-labelledby="aba-${aba}"><div class="bag-caption"><h3>${tituloDaAba}</h3><small>${visiveis.length}${visiveis.length === 1 ? " item" : " itens"}</small></div>` +
     (cartas

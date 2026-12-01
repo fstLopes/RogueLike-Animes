@@ -3,7 +3,7 @@ import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
 import { andarDaTorre } from "../../dados/torres.ts";
 import type { AcaoDeCombate, EstadoDaPartida } from "../../dominio/tipos.ts";
 import { acoesDisponiveis, intencao, opcoesDeForma } from "../../motor/combate.ts";
-import { atributos, chanceDeCritico, chanceDeEsquiva, duracaoDaForma, efeitos, itemPorId, temPrevisao } from "../../motor/consultas.ts";
+import { atributos, chanceDeCritico, chanceDeEsquiva, duracaoDaForma, efeitos, itemPorId, temPrevisao, energiaDoGolpe } from "../../motor/consultas.ts";
 import { regras } from "../../motor/regras.ts";
 import { atributosDaFormaGerada, heroiSvg } from "../heroi.ts";
 import { arteDoItem, botao, esc, historia, medidor } from "../html.ts";
@@ -36,13 +36,18 @@ function apresentar(estado: EstadoDaPartida, acao: AcaoDeCombate): Apresentacao 
   switch (acao.categoria) {
     case "basico":
       return acao.id === "defender"
-        ? { tipo: "defesa", texto: "Recebe metade do dano", energia: -3, motivo }
+        ? {
+            tipo: "defesa",
+            texto: "Recebe metade do dano" + (regras().curaAoDefender ? ` · cura ${Math.round(regras().curaAoDefender * 100)}% da vida` : ""),
+            energia: -3,
+            motivo,
+          }
         : { tipo: "ataque", texto: "10 de dano base", energia: -4, motivo };
     case "golpe":
       return {
         tipo: "ataque",
         texto: `${e?.golpe?.dano ?? 0} de dano base · ${nomesDosTiposDeDano[e?.golpe?.tipo ?? "impacto"]}`,
-        energia: -2,
+        energia: item ? -energiaDoGolpe(item) : -2,
         motivo,
       };
     case "habilidade": {

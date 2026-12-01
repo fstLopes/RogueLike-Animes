@@ -104,18 +104,21 @@ describe("recompensas com aleatoriedade controlada", () => {
 });
 
 describe("equipamento", () => {
-  test("passivas têm 3 espaços", () => {
+  test("passivas têm 5 espaços", () => {
     const estado = cenario({
       foraDeCombate: true,
       itens: [
         { chave: "haki", equipar: true },
         { chave: "ten", equipar: true },
         { chave: "armament", equipar: true },
-        { chave: "sage", equipar: false },
+        { chave: "sage", equipar: true },
+        { chave: "db_anel", equipar: true },
+        { chave: "db_nuvem", equipar: false },
       ],
     });
-    assert.equal(alternarEquipamento(estado, idDoItem(estado, "sage")), false);
-    assert.equal(estado.registro[0], "Retire uma passiva para liberar um dos 3 espaços.");
+    assert.equal(estado.equipados.passiva?.length, 5);
+    assert.equal(alternarEquipamento(estado, idDoItem(estado, "db_nuvem")), false);
+    assert.equal(estado.registro[0], "Retire uma passiva para liberar um dos 5 espaços.");
   });
 
   test("não dá para trocar equipamento durante o combate", () => {

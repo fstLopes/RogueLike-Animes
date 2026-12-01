@@ -16,9 +16,12 @@ export interface EstadoDaInterface {
   noMenu: boolean;
   /** Submenu aberto no combate (Atacar, Transformar…). */
   menuDeCombate: MenuDeCombate;
-  /** Filtros e ordem da mochila e do índice ("todas" = sem filtro). */
+  /** Filtros da mochila ("todas" = sem filtro). A ordem vale para mochila e índice. */
   filtroObra: string;
   filtroRaridade: string;
+  /** Filtros do índice de itens, separados dos da mochila. */
+  filtroObraIndice: string;
+  filtroRaridadeIndice: string;
   ordem: OrdemDaMochila;
   /** Índice de itens aberto (menu principal). */
   indice: boolean;
@@ -41,6 +44,8 @@ export function interfaceInicial(): EstadoDaInterface {
     menuDeCombate: "principal",
     filtroObra: "todas",
     filtroRaridade: "todas",
+    filtroObraIndice: "todas",
+    filtroRaridadeIndice: "todas",
     ordem: "raridade-desc",
     indice: false,
     filtroIndice: "todos",

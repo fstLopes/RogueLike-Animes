@@ -237,7 +237,7 @@ export type EventoDoTurno =
   | { tipo: "maestria"; itemId: number; chave: string; nivel: number }
   | { tipo: "acaoInimiga"; animacaoId: string; intencao: IntencaoInimiga; danoBase: number }
   | { tipo: "acaoInimigaEvitada"; especialId: string; intencao: IntencaoInimiga }
-  | { tipo: "danoNoJogador"; valor: number; bloqueado: boolean; absorvido: number; pvRestante: number; esquivou?: boolean }
+  | { tipo: "danoNoJogador"; valor: number; bloqueado: boolean; absorvido: number; pvRestante: number; esquivou?: boolean; imune?: boolean }
   | { tipo: "formaEncerrada"; formaId: string }
   | { tipo: "vitoria"; golpeFinal: string; moedas: number; xp: number; drop: string | null }
   | { tipo: "nivel"; nivel: number }

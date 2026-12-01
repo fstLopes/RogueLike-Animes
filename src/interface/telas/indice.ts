@@ -57,8 +57,8 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
     `<li><span>${esc(o.obra)}</span><b>${o.obtidos}/${o.total}</b><div class="mastery" aria-hidden="true"><i style="width:${(100 * o.obtidos) / o.total}%"></i></div></li>`;
   const visiveis = ordenarItens(
     todas
-      .filter((c) => ui.filtroObra === "todas" || catalogo[c]?.obra === ui.filtroObra)
-      .filter((c) => ui.filtroRaridade === "todas" || String(catalogo[c]?.raridade) === ui.filtroRaridade)
+      .filter((c) => ui.filtroObraIndice === "todas" || catalogo[c]?.obra === ui.filtroObraIndice)
+      .filter((c) => ui.filtroRaridadeIndice === "todas" || String(catalogo[c]?.raridade) === ui.filtroRaridadeIndice)
       .filter((c) => (ui.filtroIndice === "obtidos" ? obtidos.has(c) : ui.filtroIndice === "faltando" ? !obtidos.has(c) : true))
       .map((chave) => ({ chave })),
     ui.ordem,
@@ -103,7 +103,7 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
     `<div class="bag-body">` +
     `<ul class="indice-obras">${destaques.map(linhaDeObra).join("")}</ul>` +
     `<details class="indice-outras"><summary>Outros animes · ${outrasObtidas}/${outrasTotal}</summary><ul class="indice-obras">${outras.map(linhaDeObra).join("")}</ul></details>` +
-    filtrosDeItens(ui, obrasDe(todas)) +
+    filtrosDeItens({ ...ui, filtroObra: ui.filtroObraIndice, filtroRaridade: ui.filtroRaridadeIndice }, obrasDe(todas)) +
     `<div class="bag-tabs" role="group" aria-label="Mostrar">${abas}</div>` +
     `<div class="bag-caption"><h3>${visiveis.length} ${visiveis.length === 1 ? "item" : "itens"}</h3></div>` +
     (cartas ? `<div class="grade-indice">${cartas}</div>` : `<div class="empty-bin"><b>Nada aqui</b>Nenhum item com estes filtros.</div>`) +
