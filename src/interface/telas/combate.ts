@@ -1,10 +1,11 @@
 import { nomesDosTiposDeDano } from "../../dados/catalogo.ts";
+import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
 import { andarDaTorre } from "../../dados/torres.ts";
 import type { AcaoDeCombate, EstadoDaPartida } from "../../dominio/tipos.ts";
 import { acoesDisponiveis, intencao, opcoesDeForma } from "../../motor/combate.ts";
 import { atributos, duracaoDaForma, efeitos, itemPorId, temPrevisao } from "../../motor/consultas.ts";
 import { atributosDaFormaGerada, heroiSvg } from "../heroi.ts";
-import { botao, esc, historia, medidor } from "../html.ts";
+import { arteDoItem, botao, esc, historia, medidor } from "../html.ts";
 
 /** Como cada tipo de ação aparece: ícone, rótulo e cor (classe). */
 const TIPOS = {
@@ -63,7 +64,7 @@ function apresentar(estado: EstadoDaPartida, acao: AcaoDeCombate): Apresentacao 
   }
 }
 
-function botaoDeAcao(id: string, nome: string, a: Apresentacao, desativado: boolean, extra = ""): string {
+function botaoDeAcao(id: string, nome: string, a: Apresentacao, desativado: boolean, extra = "", chaveDoItem?: string): string {
   const tipo = TIPOS[a.tipo];
   const energia =
     a.energia > 0
@@ -76,7 +77,10 @@ function botaoDeAcao(id: string, nome: string, a: Apresentacao, desativado: bool
     "turno",
     id,
     `<span class="acao-topo"><span class="acao-icone" aria-hidden="true">${tipo.icone}</span>${tipo.rotulo}${energia}</span>` +
-      `<strong>${esc(nome)}</strong>${a.texto ? `<small>${esc(a.texto)}</small>` : ""}${extra}` +
+      (chaveDoItem
+        ? `<span class="acao-nome">${arteDoItem(chaveDoItem, "acao-arte")}<strong>${esc(nome)}</strong></span>`
+        : `<strong>${esc(nome)}</strong>`) +
+      `${a.texto ? `<small>${esc(a.texto)}</small>` : ""}${extra}` +
       (a.motivo ? `<small class="acao-motivo">${esc(a.motivo)}</small>` : ""),
     `button action acao-${a.tipo}`,
     desativado,
@@ -93,6 +97,10 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
   const inimigo = dados.inimigo;
   const regiao = dados.regiao;
   const forma = b?.forma;
+  const retrato = retratoDoAndar(estado.torre, dados.numero);
+  const arte = retrato
+    ? `<img class="retrato-inimigo" src="${esc(retrato)}" alt="" width="176" height="176" decoding="async">`
+    : `<span>${esc(inimigo.simbolo)}</span>`;
   return (
     `<div class="arena combate ${regiao.tema}" data-arena>` +
     `<div class="arc-lines" aria-hidden="true"></div>` +
@@ -104,7 +112,7 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
       ? `<span class="chip forma" data-forma-ativa>✹ ${esc(forma.nome)} · ${forma.turnos} ${forma.turnos === 1 ? "turno" : "turnos"}</span>`
       : "") +
     `</div></div>` +
-    `<div class="enemy-symbol" data-inimigo aria-hidden="true"><span>${esc(inimigo.simbolo)}</span></div>` +
+    `<div class="enemy-symbol${retrato ? " com-retrato" : ""}" data-inimigo aria-hidden="true">${arte}</div>` +
     `<div class="heroi" data-heroi data-forma="${esc(forma?.id ?? "")}"${atributosDaFormaGerada(forma?.id)}>${heroiSvg()}</div>` +
     `<div class="combat-fx" data-fx aria-hidden="true"></div>` +
     `</div>`
@@ -114,7 +122,7 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
 function painelDeFormas(estado: EstadoDaPartida): string {
   const opcoes = opcoesDeForma(estado);
   if (!opcoes.length) return "";
-  const botoes = opcoes.map(({ acaoId, forma, motivo }) =>
+  const botoes = opcoes.map(({ acaoId, forma, motivo, item }) =>
     botaoDeAcao(
       acaoId,
       forma.nome,
@@ -125,6 +133,8 @@ function painelDeFormas(estado: EstadoDaPartida): string {
         motivo,
       },
       !!motivo,
+      "",
+      item.chave,
     ),
   );
   return (
@@ -145,7 +155,7 @@ export function telaDeCombate(estado: EstadoDaPartida): string {
     .filter((a) => a.categoria !== "forma")
     .map((a) => ({ a, p: apresentar(estado, a) }))
     .sort((x, y) => ORDEM[x.p.tipo] - ORDEM[y.p.tipo])
-    .map(({ a, p }) => botaoDeAcao(a.id, a.nome, p, a.desativada || b.energia < a.custo))
+    .map(({ a, p }) => botaoDeAcao(a.id, a.nome, p, a.desativada || b.energia < a.custo, "", itemPorId(estado, a.itemId)?.chave))
     .join("");
   const icone =
     agora.tipo === "nevoa" || agora.tipo === "preparacao"
