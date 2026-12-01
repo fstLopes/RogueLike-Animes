@@ -160,20 +160,19 @@ function telaDeDerrota(estado: EstadoDaPartida): string {
   );
 }
 
-/** Carta de uma torre na tela inicial. */
+/** Carta compacta de uma torre na tela inicial: nome, arte do chefe final e faixa "Subir". */
 function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
   const t = torres[id];
-  const chefes = t.andares.filter((a) => a.chefeDoArco).map((a) => a.inimigo.nome);
   const chefeFinal = id === "classica" ? undefined : retratoDoAndar(id, t.total);
+  const arte = chefeFinal
+    ? `<img class="torre-retrato" src="${esc(chefeFinal)}" alt="" width="176" height="176" loading="lazy" decoding="async">`
+    : `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>`;
   return botao(
     "iniciar",
     id,
-    (chefeFinal ? `<img class="torre-retrato" src="${esc(chefeFinal)}" alt="" width="96" height="96" loading="lazy" decoding="async">` : "") +
-      `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>` +
-      `<strong>${esc(t.nome)}</strong>` +
-      `<p>${esc(t.descricao)}</p>` +
-      `<span class="torre-chefes" aria-label="Chefes">${chefes.map((c) => `<span>${esc(c)}</span>`).join("")}</span>` +
-      `<span class="torre-subir" aria-hidden="true">Subir ›</span>`,
+    `<strong class="torre-nome">${esc(t.nome)}</strong>` +
+      `<span class="torre-arte" aria-hidden="true">${arte}</span>` +
+      `<span class="torre-subir" aria-hidden="true">Subir</span>`,
     `card carta-torre torre-${id}`,
     false,
     `data-torre="${id}" aria-label="${esc(t.nome)}: iniciar jornada"`,
@@ -212,8 +211,7 @@ export function telaDoMenu(estado: EstadoDaPartida): string {
     (continuar ? `<div class="escolha-de-torre">${cartaDeContinuar(estado)}</div>` : "") +
     `<div class="escolha-de-torre" role="group" aria-label="${continuar ? "Começar uma jornada nova" : "Escolha a torre"}">` +
     (continuar ? `<span class="eyebrow centro">Ou comece uma jornada nova</span>` : "") +
-    `<div class="torres-anime">${deAnime.map(cartaDaTorre).join("")}</div>` +
-    `<div class="torre-classica">${cartaDaTorre("classica")}</div></div>` +
+    `<div class="torres-anime">${[...deAnime, "classica" as const].map(cartaDaTorre).join("")}</div></div>` +
     `<div class="acoes-menu">${botao(
       "abrir-indice",
       null,
