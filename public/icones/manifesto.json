@@ -2847,6 +2847,366 @@
       "raridade": 3,
       "arquivo": "itens/hx_carta_anjo.webp",
       "provisorio": true
+    },
+    "at_lamina": {
+      "chave": "at_lamina",
+      "nome": "Lâminas de Aço Ultrarresistente",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/at_lamina.webp",
+      "provisorio": true
+    },
+    "at_rifle": {
+      "chave": "at_rifle",
+      "nome": "Rifle da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/at_rifle.webp",
+      "provisorio": true
+    },
+    "at_arco_sasha": {
+      "chave": "at_arco_sasha",
+      "nome": "Arco de Sasha",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/at_arco_sasha.webp",
+      "provisorio": true
+    },
+    "at_canhao": {
+      "chave": "at_canhao",
+      "nome": "Canhão da Muralha",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_canhao.webp",
+      "provisorio": true
+    },
+    "at_escopeta_kenny": {
+      "chave": "at_escopeta_kenny",
+      "nome": "Escopetas de Kenny",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_escopeta_kenny.webp",
+      "provisorio": true
+    },
+    "at_lamina_mikasa": {
+      "chave": "at_lamina_mikasa",
+      "nome": "Lâminas de Mikasa",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_lamina_mikasa.webp",
+      "provisorio": true
+    },
+    "at_lamina_levi": {
+      "chave": "at_lamina_levi",
+      "nome": "Lâminas do Capitão Levi",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/at_lamina_levi.webp",
+      "provisorio": true
+    },
+    "at_lanca_trovao": {
+      "chave": "at_lanca_trovao",
+      "nome": "Lança-Trovão",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/at_lanca_trovao.webp",
+      "provisorio": true
+    },
+    "at_anti_pessoal": {
+      "chave": "at_anti_pessoal",
+      "nome": "Equipamento Anti-Pessoal",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/at_anti_pessoal.webp",
+      "provisorio": true
+    },
+    "at_martelo": {
+      "chave": "at_martelo",
+      "nome": "Martelo de Cristal",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/at_martelo.webp",
+      "provisorio": true
+    },
+    "at_giro": {
+      "chave": "at_giro",
+      "nome": "Ataque Giratório",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/at_giro.webp",
+      "provisorio": true
+    },
+    "at_sinalizador": {
+      "chave": "at_sinalizador",
+      "nome": "Sinalizador de Fumaça",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/at_sinalizador.webp",
+      "provisorio": true
+    },
+    "at_plano_armin": {
+      "chave": "at_plano_armin",
+      "nome": "Plano de Armin",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/at_plano_armin.webp",
+      "provisorio": true
+    },
+    "at_titan_carroca": {
+      "chave": "at_titan_carroca",
+      "nome": "Titã Carroça",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/at_titan_carroca.webp",
+      "provisorio": true
+    },
+    "at_titan_mandibula": {
+      "chave": "at_titan_mandibula",
+      "nome": "Titã Mandíbula",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/at_titan_mandibula.webp",
+      "provisorio": true
+    },
+    "at_soro": {
+      "chave": "at_soro",
+      "nome": "Soro da Família Reiss",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_soro.webp",
+      "provisorio": true
+    },
+    "at_titan_ataque": {
+      "chave": "at_titan_ataque",
+      "nome": "Titã de Ataque",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_ataque.webp",
+      "provisorio": true
+    },
+    "at_titan_femea": {
+      "chave": "at_titan_femea",
+      "nome": "Titã Fêmea",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_femea.webp",
+      "provisorio": true
+    },
+    "at_titan_blindado": {
+      "chave": "at_titan_blindado",
+      "nome": "Titã Blindado",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_blindado.webp",
+      "provisorio": true
+    },
+    "at_titan_colossal": {
+      "chave": "at_titan_colossal",
+      "nome": "Titã Colossal",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_colossal.webp",
+      "provisorio": true
+    },
+    "at_titan_bestial": {
+      "chave": "at_titan_bestial",
+      "nome": "Titã Bestial",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/at_titan_bestial.webp",
+      "provisorio": true
+    },
+    "at_titan_fundador": {
+      "chave": "at_titan_fundador",
+      "nome": "Titã Fundador",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/at_titan_fundador.webp",
+      "provisorio": true
+    },
+    "at_juramento": {
+      "chave": "at_juramento",
+      "nome": "Juramento da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/at_juramento.webp",
+      "provisorio": true
+    },
+    "at_manobra": {
+      "chave": "at_manobra",
+      "nome": "Equipamento de Manobra 3D",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/at_manobra.webp",
+      "provisorio": true
+    },
+    "at_endurecimento": {
+      "chave": "at_endurecimento",
+      "nome": "Endurecimento",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/at_endurecimento.webp",
+      "provisorio": true
+    },
+    "at_ackerman": {
+      "chave": "at_ackerman",
+      "nome": "Despertar Ackerman",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/at_ackerman.webp",
+      "provisorio": true
+    },
+    "at_regeneracao": {
+      "chave": "at_regeneracao",
+      "nome": "Regeneração de Titã",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/at_regeneracao.webp",
+      "provisorio": true
+    },
+    "at_coordenada": {
+      "chave": "at_coordenada",
+      "nome": "Coordenada",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/at_coordenada.webp",
+      "provisorio": true
+    },
+    "at_oculos_hange": {
+      "chave": "at_oculos_hange",
+      "nome": "Óculos de Hange",
+      "obra": "Attack on Titan",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/at_oculos_hange.webp",
+      "provisorio": true
+    },
+    "at_chapeu_kenny": {
+      "chave": "at_chapeu_kenny",
+      "nome": "Chapéu de Kenny",
+      "obra": "Attack on Titan",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/at_chapeu_kenny.webp",
+      "provisorio": true
+    },
+    "at_jaqueta": {
+      "chave": "at_jaqueta",
+      "nome": "Jaqueta da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/at_jaqueta.webp",
+      "provisorio": true
+    },
+    "at_capa": {
+      "chave": "at_capa",
+      "nome": "Capa das Asas da Liberdade",
+      "obra": "Attack on Titan",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/at_capa.webp",
+      "provisorio": true
+    },
+    "at_calca_marley": {
+      "chave": "at_calca_marley",
+      "nome": "Calça do Uniforme de Marley",
+      "obra": "Attack on Titan",
+      "slot": "calca",
+      "raridade": 1,
+      "arquivo": "itens/at_calca_marley.webp",
+      "provisorio": true
+    },
+    "at_cintos": {
+      "chave": "at_cintos",
+      "nome": "Cintos do Equipamento",
+      "obra": "Attack on Titan",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/at_cintos.webp",
+      "provisorio": true
+    },
+    "at_botas": {
+      "chave": "at_botas",
+      "nome": "Botas da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/at_botas.webp",
+      "provisorio": true
+    },
+    "at_botas_levi": {
+      "chave": "at_botas_levi",
+      "nome": "Botas do Capitão Levi",
+      "obra": "Attack on Titan",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/at_botas_levi.webp",
+      "provisorio": true
+    },
+    "at_batata": {
+      "chave": "at_batata",
+      "nome": "Batata da Sasha",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/at_batata.webp",
+      "provisorio": true
+    },
+    "at_cha_levi": {
+      "chave": "at_cha_levi",
+      "nome": "Chá Preto do Levi",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/at_cha_levi.webp",
+      "provisorio": true
+    },
+    "at_carne": {
+      "chave": "at_carne",
+      "nome": "Carne do Banquete",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/at_carne.webp",
+      "provisorio": true
+    },
+    "at_remedio_hange": {
+      "chave": "at_remedio_hange",
+      "nome": "Remédio Experimental de Hange",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 3,
+      "arquivo": "itens/at_remedio_hange.webp",
+      "provisorio": true
     }
   },
   "inimigos": [
@@ -5388,6 +5748,386 @@
       ],
       "papel": "chefe",
       "arquivo": "inimigos/hunter-x-hunter/50.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã de 3 Metros",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/01.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã de 7 Metros",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/02.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Anômalo",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/03.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã de 15 Metros",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/04.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Sorridente",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/05.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Colossal",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/10.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Corredor",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/11.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Barbudo",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/12.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Rastejante",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/13.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã da Floresta",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/14.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Saltador",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/15.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Fêmea",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/20.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Esquadrão Anti-Pessoal",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/21.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Policial Militar",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/22.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Djel Sannes",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/23.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Traute Carven",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/24.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Kenny Ackerman",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/25.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã de Rod Reiss",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/30.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Puro de Zeke",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/31.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Carroça",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/32.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã de Ragako",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/33.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Lançado",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/34.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Blindado",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/35.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Bestial",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/40.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Soldado de Marley",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/41.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Mandíbula",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/42.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã da Muralha",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/43.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Yelena",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/44.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Martelo de Guerra",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/45.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Titã Fundador",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/50.webp",
       "provisorio": true
     }
   ]

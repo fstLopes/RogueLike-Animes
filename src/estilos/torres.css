@@ -81,9 +81,10 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--cor-torre) 88%, #fff), var(--cor-torre));
   box-shadow: inset 0 1px 0 #ffffff40;
 }
-/* Nas torres de cor clara (laranja, dourada e prata), texto escuro para manter o contraste. */
+/* Nas torres de cor clara (laranja, dourada, prata e ciano), texto escuro para manter o contraste. */
 .torre-naruto .torre-subir,
 .torre-bleach .torre-subir,
+.torre-attack-on-titan .torre-subir,
 .torre-classica .torre-subir {
   color: #1a1206;
   text-shadow: 0 1px 0 #ffffff55;
@@ -288,6 +289,28 @@
 .arena.t-arena::before,
 .arena.t-greed::before { box-shadow: 0 0 0 3px #fff0c0, 0 0 26px 6px #ffd36b88, 0 0 90px 30px #ffd36b22; }
 .arena.t-yorknew::before { box-shadow: 0 0 0 3px #ffd0e8, 0 0 26px 6px #e23d9a88, 0 0 90px 30px #e23d9a22; }
+
+/* ---- Cenários: Attack on Titan ---- */
+.arena.t-trost {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(0deg, transparent 0 22px, #ffffff06 23px 25px), radial-gradient(ellipse at 78% 24%, #ff8a4a30, transparent 46%), linear-gradient(150deg, #22181a, #2e2020 55%, #22202c);
+}
+.arena.t-floresta-gigante {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(90deg, transparent 0 70px, #3f8a5a12 71px 86px), radial-gradient(ellipse at 78% 24%, #9fff9a26, transparent 46%), linear-gradient(150deg, #0e1e16, #16281e 55%, #1a2228);
+}
+.arena.t-capital {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ffcf6b2c, transparent 46%), linear-gradient(150deg, #1a1a26, #242232 55%, #2a2028);
+}
+.arena.t-shiganshina {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ffb36b34, transparent 48%), linear-gradient(150deg, #2a1c16, #36241a 55%, #221c2a);
+}
+.arena.t-estrondo {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-conic-gradient(at 78% 24%, transparent 0 16deg, #9fe8ff0a 16deg 18deg), radial-gradient(ellipse at 78% 24%, #9fe8ff30, transparent 48%), linear-gradient(150deg, #101a22, #18242e 55%, #1c1a28);
+}
+.arena.t-trost::before,
+.arena.t-shiganshina::before { box-shadow: 0 0 0 3px #ffe0c8, 0 0 26px 6px #ff8a4a88, 0 0 90px 30px #ff8a4a22; }
+.arena.t-floresta-gigante::before { box-shadow: 0 0 0 3px #e0ffe0, 0 0 26px 6px #9fff9a88, 0 0 90px 30px #9fff9a22; }
+.arena.t-capital::before { box-shadow: 0 0 0 3px #fff0c0, 0 0 26px 6px #ffcf6b88, 0 0 90px 30px #ffcf6b22; }
+.arena.t-estrondo::before { box-shadow: 0 0 0 3px #e0f8ff, 0 0 26px 6px #2ec4d688, 0 0 90px 30px #2ec4d622; }
 
 /* ---- Ícones de item gerados ---- */
 .item-art.icone-expansao {

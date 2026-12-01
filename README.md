@@ -1,7 +1,7 @@
 # Torre do Eclipse
 
-Roguelike de navegador com combate por turnos: oito torres (370 andares no total),
-rotas, eventos, lojas, descanso, maestria de itens, transformações e 397 itens.
+Roguelike de navegador com combate por turnos: nove torres (420 andares no total),
+rotas, eventos, lojas, descanso, maestria de itens, transformações e 437 itens.
 
 **[Jogue no navegador](https://fstlopes.github.io/RogueLike-Animes/)**
 
@@ -23,6 +23,7 @@ Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requ
 | **Jujutsu Kaisen** | Ventre Amaldiçoado (Mahito) · Intercâmbio de Kyoto (Hanami) · Inventário Oculto (Toji) · Incidente de Shibuya (Kenjaku) · Jogo do Abate (Sukuna) | 40 novos + Nuvem Brincalhona |
 | **Bleach** | Cidade de Karakura (Menos Grande) · Soul Society (Byakuya) · Hueco Mundo (Ulquiorra) · Karakura Falsa (Aizen) · Guerra Sangrenta (Yhwach) | 40 novos + Zangetsu e Sode no Shirayuki |
 | **Hunter × Hunter** | Exame Hunter (Illumi) · Arena Celestial (Hisoka) · Leilão de Yorknew (Chrollo) · Greed Island (Genthru) · Formigas Quimera (Meruem) | 40 novos + Ten e Botas do uniforme de caçador |
+| **Attack on Titan** | Batalha de Trost (Titã Colossal) · Floresta Gigante (Titã Fêmea) · Golpe de Estado (Titã de Rod Reiss) · Retomada de Shiganshina (Titã Bestial) · O Estrondo (Titã Fundador) | 40 novos + Calça, Cachecol e Ração da Tropa |
 
 - Mesma estrutura das outras torres de anime: 50 andares, 5 arcos, subchefe no 5º e
   chefe no 10º andar de cada arco, nível máximo 30.
@@ -30,7 +31,8 @@ Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requ
   agora também contam para o "Mestre de …" e para a barra da obra no índice.
 - Transformações novas: Receptáculo de Sukuna e Rei das Maldições (Dedo de Sukuna);
   Hollowficação, Resurrección: Pantera, Segunda Etapa, Getsuga Final, Vollständig e
-  Fusão com o Hōgyoku (Bleach); Terpsichora, Emperor Time e Gon Adulto (Hunter × Hunter).
+  Fusão com o Hōgyoku (Bleach); Terpsichora, Emperor Time e Gon Adulto (Hunter × Hunter);
+  Titã de Ataque, Fêmea, Blindado, Colossal, Bestial e Fundador (Attack on Titan).
 - **Ícones provisórios:** os itens e retratos das torres novas são emblemas gerados
   por `ferramentas/icones/provisorios.ts` (marcados com `"provisorio": true` no
   manifesto). Para trocar por uma ilustração, sobrescreva o `.webp` com o mesmo nome.
@@ -138,7 +140,7 @@ Na tela inicial você escolhe a torre:
 
 ### Ícones e retratos
 
-- `public/icones/` tem 341 ícones de itens e 210 retratos de inimigos (WebP,
+- `public/icones/` tem 381 ícones de itens e 240 retratos de inimigos (WebP,
   176 × 176), listados em `public/icones/manifesto.json`. `public/icones/index.html`
   é uma galeria para conferir tudo no navegador. Veja `docs/icones-v2.2.md`.
 - Os ícones aparecem nas recompensas, na mochila, na ficha, no perfil e nos botões

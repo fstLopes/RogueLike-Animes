@@ -3,8 +3,8 @@
 ## Arquivos
 
 - `public/icones/index.html` abre a galeria diretamente no navegador. Busque por nome, ID ou arco e filtre por anime ou categoria.
-- `public/icones/itens/` contém 341 ícones em WebP, com o ID do catálogo no nome do arquivo.
-- `public/icones/inimigos/` contém 210 retratos em WebP, agrupados por torre. O arquivo leva o número do primeiro andar da aparição. As duas aparições de um inimigo comum compartilham o retrato.
+- `public/icones/itens/` contém 381 ícones em WebP, com o ID do catálogo no nome do arquivo.
+- `public/icones/inimigos/` contém 240 retratos em WebP, agrupados por torre. O arquivo leva o número do primeiro andar da aparição. As duas aparições de um inimigo comum compartilham o retrato.
 - `public/icones/manifesto.json` mapeia os arquivos para os IDs dos itens e para os andares dos inimigos.
 
 As imagens medem 176 × 176 pixels. A galeria abre o arquivo individual quando você clica na imagem. No jogo, os itens aparecem no inventário, no perfil e nas recompensas, e os retratos aparecem na arena das torres de anime.

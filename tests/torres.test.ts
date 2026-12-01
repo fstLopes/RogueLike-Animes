@@ -17,7 +17,7 @@ const torresDeAnime = idsDasTorres.filter((id) => id !== "classica");
 
 describe("estrutura das torres", () => {
   test("torres de anime com 50 andares e cinco arcos", () => {
-    assert.deepEqual(torresDeAnime, ["one-piece", "naruto", "demon-slayer", "dragon-ball", "jujutsu-kaisen", "bleach", "hunter-x-hunter"]);
+    assert.deepEqual(torresDeAnime, ["one-piece", "naruto", "demon-slayer", "dragon-ball", "jujutsu-kaisen", "bleach", "hunter-x-hunter", "attack-on-titan"]);
     for (const id of torresDeAnime) {
       const torre = torres[id];
       assert.equal(torre.total, 50);

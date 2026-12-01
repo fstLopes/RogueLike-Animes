@@ -15,16 +15,16 @@
     "reactionRule": "Use a reação como parâmetro do efeito quando o motor fornecer esse resultado.",
     "implementation": "Os IDs enemy.* são pontos de integração para ações já presentes na lógica. O HTML atual não tem animação própria para cada inimigo."
   },
-  "total": 1236,
+  "total": 1387,
   "count": {
     "basic": 2,
-    "weapon": 95,
-    "power": 132,
-    "special": 41,
-    "weapon_skill": 48,
-    "form": 45,
-    "consumable": 33,
-    "enemy": 838,
+    "weapon": 105,
+    "power": 144,
+    "special": 43,
+    "weapon_skill": 55,
+    "form": 51,
+    "consumable": 37,
+    "enemy": 948,
     "reveal": 2
   },
   "animations": [
@@ -4242,6 +4242,404 @@
       "catalogKey": "hx_carta_anjo",
       "item": "Carta: Sopro do Arcanjo",
       "animationId": "consumivel:hx_carta_anjo"
+    },
+    {
+      "id": "weapon.at_lamina.basic",
+      "category": "weapon",
+      "name": "Lâminas de Aço Ultrarresistente",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lamina",
+      "item": "Lâminas de Aço Ultrarresistente",
+      "damageType": "cut",
+      "animationId": "golpe:at_lamina"
+    },
+    {
+      "id": "weapon.at_rifle.basic",
+      "category": "weapon",
+      "name": "Rifle da Tropa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_rifle",
+      "item": "Rifle da Tropa",
+      "damageType": "projectile",
+      "animationId": "golpe:at_rifle"
+    },
+    {
+      "id": "weapon.at_arco_sasha.basic",
+      "category": "weapon",
+      "name": "Arco de Sasha",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_arco_sasha",
+      "item": "Arco de Sasha",
+      "damageType": "projectile",
+      "animationId": "golpe:at_arco_sasha"
+    },
+    {
+      "id": "weapon.at_canhao.basic",
+      "category": "weapon",
+      "name": "Canhão da Muralha",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_canhao",
+      "item": "Canhão da Muralha",
+      "damageType": "impact",
+      "animationId": "golpe:at_canhao"
+    },
+    {
+      "id": "weapon.at_canhao.bala_de_uva",
+      "category": "weapon_skill",
+      "name": "Bala de Uva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_canhao",
+      "item": "Canhão da Muralha",
+      "damageType": "projectile",
+      "animationId": "habilidade:at_canhao"
+    },
+    {
+      "id": "weapon.at_escopeta_kenny.basic",
+      "category": "weapon",
+      "name": "Escopetas de Kenny",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_escopeta_kenny",
+      "item": "Escopetas de Kenny",
+      "damageType": "projectile",
+      "animationId": "golpe:at_escopeta_kenny"
+    },
+    {
+      "id": "weapon.at_escopeta_kenny.rajada_a_queima_roupa",
+      "category": "weapon_skill",
+      "name": "Rajada à Queima-Roupa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_escopeta_kenny",
+      "item": "Escopetas de Kenny",
+      "damageType": "projectile",
+      "animationId": "habilidade:at_escopeta_kenny"
+    },
+    {
+      "id": "weapon.at_lamina_mikasa.basic",
+      "category": "weapon",
+      "name": "Lâminas de Mikasa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lamina_mikasa",
+      "item": "Lâminas de Mikasa",
+      "damageType": "cut",
+      "animationId": "golpe:at_lamina_mikasa"
+    },
+    {
+      "id": "weapon.at_lamina_mikasa.corte_na_nuca",
+      "category": "weapon_skill",
+      "name": "Corte na Nuca",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lamina_mikasa",
+      "item": "Lâminas de Mikasa",
+      "damageType": "cut",
+      "animationId": "habilidade:at_lamina_mikasa"
+    },
+    {
+      "id": "weapon.at_lamina_levi.basic",
+      "category": "weapon",
+      "name": "Lâminas do Capitão Levi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lamina_levi",
+      "item": "Lâminas do Capitão Levi",
+      "damageType": "cut",
+      "animationId": "golpe:at_lamina_levi"
+    },
+    {
+      "id": "weapon.at_lamina_levi.corte_giratorio",
+      "category": "weapon_skill",
+      "name": "Corte Giratório",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lamina_levi",
+      "item": "Lâminas do Capitão Levi",
+      "damageType": "cut",
+      "animationId": "habilidade:at_lamina_levi"
+    },
+    {
+      "id": "weapon.at_lanca_trovao.basic",
+      "category": "weapon",
+      "name": "Lança-Trovão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lanca_trovao",
+      "item": "Lança-Trovão",
+      "damageType": "fire",
+      "animationId": "golpe:at_lanca_trovao"
+    },
+    {
+      "id": "weapon.at_lanca_trovao.lanca_trovao",
+      "category": "weapon_skill",
+      "name": "Lança-Trovão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_lanca_trovao",
+      "item": "Lança-Trovão",
+      "damageType": "fire",
+      "animationId": "habilidade:at_lanca_trovao"
+    },
+    {
+      "id": "weapon.at_anti_pessoal.basic",
+      "category": "weapon",
+      "name": "Equipamento Anti-Pessoal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_anti_pessoal",
+      "item": "Equipamento Anti-Pessoal",
+      "damageType": "projectile",
+      "animationId": "golpe:at_anti_pessoal"
+    },
+    {
+      "id": "weapon.at_anti_pessoal.disparo_em_voo",
+      "category": "weapon_skill",
+      "name": "Disparo em Voo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_anti_pessoal",
+      "item": "Equipamento Anti-Pessoal",
+      "damageType": "projectile",
+      "animationId": "habilidade:at_anti_pessoal"
+    },
+    {
+      "id": "weapon.at_martelo.basic",
+      "category": "weapon",
+      "name": "Martelo de Cristal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_martelo",
+      "item": "Martelo de Cristal",
+      "damageType": "impact",
+      "animationId": "golpe:at_martelo"
+    },
+    {
+      "id": "weapon.at_martelo.lanca_de_cristal",
+      "category": "weapon_skill",
+      "name": "Lança de Cristal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_martelo",
+      "item": "Martelo de Cristal",
+      "damageType": "cut",
+      "animationId": "habilidade:at_martelo"
+    },
+    {
+      "id": "power.at_giro.ataque_giratorio",
+      "category": "power",
+      "name": "Ataque Giratório",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_giro",
+      "item": "Ataque Giratório",
+      "damageType": "cut",
+      "animationId": "habilidade:at_giro"
+    },
+    {
+      "id": "power.at_sinalizador.disparo_de_sinalizador",
+      "category": "power",
+      "name": "Disparo de Sinalizador",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_sinalizador",
+      "item": "Sinalizador de Fumaça",
+      "damageType": "fire",
+      "animationId": "habilidade:at_sinalizador"
+    },
+    {
+      "id": "technique.at_sinalizador.sinal_vermelho",
+      "category": "special",
+      "name": "Sinal Vermelho",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_sinalizador",
+      "item": "Sinalizador de Fumaça",
+      "animationId": "especial:at_sinalizador"
+    },
+    {
+      "id": "power.at_plano_armin.plano_arriscado",
+      "category": "power",
+      "name": "Plano Arriscado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_plano_armin",
+      "item": "Plano de Armin",
+      "damageType": "fire",
+      "animationId": "habilidade:at_plano_armin"
+    },
+    {
+      "id": "power.at_titan_carroca.canhao_nas_costas",
+      "category": "power",
+      "name": "Canhão nas Costas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_carroca",
+      "item": "Titã Carroça",
+      "damageType": "projectile",
+      "animationId": "habilidade:at_titan_carroca"
+    },
+    {
+      "id": "power.at_titan_mandibula.mordida_da_mandibula",
+      "category": "power",
+      "name": "Mordida da Mandíbula",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_mandibula",
+      "item": "Titã Mandíbula",
+      "damageType": "cut",
+      "animationId": "habilidade:at_titan_mandibula"
+    },
+    {
+      "id": "power.at_soro.onda_de_calor",
+      "category": "power",
+      "name": "Onda de Calor",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_soro",
+      "item": "Soro da Família Reiss",
+      "damageType": "fire",
+      "animationId": "habilidade:at_soro"
+    },
+    {
+      "id": "technique.at_soro.vapor_escaldante",
+      "category": "special",
+      "name": "Vapor Escaldante",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_soro",
+      "item": "Soro da Família Reiss",
+      "animationId": "especial:at_soro"
+    },
+    {
+      "id": "power.at_titan_ataque.soco_titanico",
+      "category": "power",
+      "name": "Soco Titânico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_ataque",
+      "item": "Titã de Ataque",
+      "damageType": "impact",
+      "animationId": "habilidade:at_titan_ataque"
+    },
+    {
+      "id": "form.at_titan_ataque.tita_de_ataque",
+      "category": "form",
+      "name": "Titã de Ataque",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_ataque",
+      "item": "Titã de Ataque",
+      "animationId": "forma:tita-de-ataque"
+    },
+    {
+      "id": "power.at_titan_femea.chute_cristalizado",
+      "category": "power",
+      "name": "Chute Cristalizado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_femea",
+      "item": "Titã Fêmea",
+      "damageType": "impact",
+      "animationId": "habilidade:at_titan_femea"
+    },
+    {
+      "id": "form.at_titan_femea.tita_femea",
+      "category": "form",
+      "name": "Titã Fêmea",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_femea",
+      "item": "Titã Fêmea",
+      "animationId": "forma:tita-femea"
+    },
+    {
+      "id": "power.at_titan_blindado.investida_blindada",
+      "category": "power",
+      "name": "Investida Blindada",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_blindado",
+      "item": "Titã Blindado",
+      "damageType": "impact",
+      "animationId": "habilidade:at_titan_blindado"
+    },
+    {
+      "id": "form.at_titan_blindado.tita_blindado",
+      "category": "form",
+      "name": "Titã Blindado",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_blindado",
+      "item": "Titã Blindado",
+      "animationId": "forma:tita-blindado"
+    },
+    {
+      "id": "power.at_titan_colossal.explosao_de_vapor",
+      "category": "power",
+      "name": "Explosão de Vapor",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_colossal",
+      "item": "Titã Colossal",
+      "damageType": "fire",
+      "animationId": "habilidade:at_titan_colossal"
+    },
+    {
+      "id": "form.at_titan_colossal.tita_colossal",
+      "category": "form",
+      "name": "Titã Colossal",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_colossal",
+      "item": "Titã Colossal",
+      "animationId": "forma:tita-colossal"
+    },
+    {
+      "id": "power.at_titan_bestial.arremesso_de_pedras",
+      "category": "power",
+      "name": "Arremesso de Pedras",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_bestial",
+      "item": "Titã Bestial",
+      "damageType": "projectile",
+      "animationId": "habilidade:at_titan_bestial"
+    },
+    {
+      "id": "form.at_titan_bestial.tita_bestial",
+      "category": "form",
+      "name": "Titã Bestial",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_bestial",
+      "item": "Titã Bestial",
+      "animationId": "forma:tita-bestial"
+    },
+    {
+      "id": "power.at_titan_fundador.o_estrondo",
+      "category": "power",
+      "name": "O Estrondo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_fundador",
+      "item": "Titã Fundador",
+      "damageType": "impact",
+      "animationId": "habilidade:at_titan_fundador"
+    },
+    {
+      "id": "form.at_titan_fundador.tita_fundador",
+      "category": "form",
+      "name": "Titã Fundador",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_fundador",
+      "item": "Titã Fundador",
+      "animationId": "forma:tita-fundador"
+    },
+    {
+      "id": "consumable.at_batata.use",
+      "category": "consumable",
+      "name": "Batata da Sasha",
+      "trigger": "Consumível usado",
+      "catalogKey": "at_batata",
+      "item": "Batata da Sasha",
+      "animationId": "consumivel:at_batata"
+    },
+    {
+      "id": "consumable.at_cha_levi.use",
+      "category": "consumable",
+      "name": "Chá Preto do Levi",
+      "trigger": "Consumível usado",
+      "catalogKey": "at_cha_levi",
+      "item": "Chá Preto do Levi",
+      "animationId": "consumivel:at_cha_levi"
+    },
+    {
+      "id": "consumable.at_carne.use",
+      "category": "consumable",
+      "name": "Carne do Banquete",
+      "trigger": "Consumível usado",
+      "catalogKey": "at_carne",
+      "item": "Carne do Banquete",
+      "animationId": "consumivel:at_carne"
+    },
+    {
+      "id": "consumable.at_remedio_hange.use",
+      "category": "consumable",
+      "name": "Remédio Experimental de Hange",
+      "trigger": "Consumível usado",
+      "catalogKey": "at_remedio_hange",
+      "item": "Remédio Experimental de Hange",
+      "animationId": "consumivel:at_remedio_hange"
     },
     {
       "id": "enemy.one_piece.01_alvida.basic",
@@ -11388,6 +11786,996 @@
       "tower": "hunter-x-hunter",
       "floor": 50,
       "animationId": "inimigo:hunter-x-hunter:50:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.01_tita_de_3_metros.basic",
+      "category": "enemy",
+      "name": "Titã de 3 Metros · 01_tita_de_3_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.01_tita_de_3_metros.heavy",
+      "category": "enemy",
+      "name": "Titã de 3 Metros · 01_tita_de_3_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.02_tita_de_7_metros.basic",
+      "category": "enemy",
+      "name": "Titã de 7 Metros · 02_tita_de_7_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.02_tita_de_7_metros.heavy",
+      "category": "enemy",
+      "name": "Titã de 7 Metros · 02_tita_de_7_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.03_tita_anomalo.basic",
+      "category": "enemy",
+      "name": "Titã Anômalo · 03_tita_anomalo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.03_tita_anomalo.heavy",
+      "category": "enemy",
+      "name": "Titã Anômalo · 03_tita_anomalo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.04_tita_de_15_metros.basic",
+      "category": "enemy",
+      "name": "Titã de 15 Metros · 04_tita_de_15_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.04_tita_de_15_metros.heavy",
+      "category": "enemy",
+      "name": "Titã de 15 Metros · 04_tita_de_15_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.05_tita_sorridente.basic",
+      "category": "enemy",
+      "name": "Titã Sorridente · 05_tita_sorridente",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.05_tita_sorridente.special",
+      "category": "enemy",
+      "name": "Titã Sorridente · 05_tita_sorridente",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 5,
+      "animationId": "inimigo:attack-on-titan:5:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.05_tita_sorridente.heavy",
+      "category": "enemy",
+      "name": "Titã Sorridente · 05_tita_sorridente",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 5,
+      "animationId": "inimigo:attack-on-titan:5:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.06_tita_de_3_metros.basic",
+      "category": "enemy",
+      "name": "Titã de 3 Metros · 06_tita_de_3_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.06_tita_de_3_metros.heavy",
+      "category": "enemy",
+      "name": "Titã de 3 Metros · 06_tita_de_3_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.07_tita_de_7_metros.basic",
+      "category": "enemy",
+      "name": "Titã de 7 Metros · 07_tita_de_7_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.07_tita_de_7_metros.heavy",
+      "category": "enemy",
+      "name": "Titã de 7 Metros · 07_tita_de_7_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.08_tita_anomalo.basic",
+      "category": "enemy",
+      "name": "Titã Anômalo · 08_tita_anomalo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.08_tita_anomalo.heavy",
+      "category": "enemy",
+      "name": "Titã Anômalo · 08_tita_anomalo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.09_tita_de_15_metros.basic",
+      "category": "enemy",
+      "name": "Titã de 15 Metros · 09_tita_de_15_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.09_tita_de_15_metros.heavy",
+      "category": "enemy",
+      "name": "Titã de 15 Metros · 09_tita_de_15_metros",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.10_tita_colossal.basic",
+      "category": "enemy",
+      "name": "Titã Colossal · 10_tita_colossal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.10_tita_colossal.special",
+      "category": "enemy",
+      "name": "Titã Colossal · 10_tita_colossal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 10,
+      "animationId": "inimigo:attack-on-titan:10:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.10_tita_colossal.heavy",
+      "category": "enemy",
+      "name": "Titã Colossal · 10_tita_colossal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 10,
+      "animationId": "inimigo:attack-on-titan:10:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.11_tita_corredor.basic",
+      "category": "enemy",
+      "name": "Titã Corredor · 11_tita_corredor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.11_tita_corredor.heavy",
+      "category": "enemy",
+      "name": "Titã Corredor · 11_tita_corredor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.12_tita_barbudo.basic",
+      "category": "enemy",
+      "name": "Titã Barbudo · 12_tita_barbudo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.12_tita_barbudo.heavy",
+      "category": "enemy",
+      "name": "Titã Barbudo · 12_tita_barbudo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.13_tita_rastejante.basic",
+      "category": "enemy",
+      "name": "Titã Rastejante · 13_tita_rastejante",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.13_tita_rastejante.heavy",
+      "category": "enemy",
+      "name": "Titã Rastejante · 13_tita_rastejante",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.14_tita_da_floresta.basic",
+      "category": "enemy",
+      "name": "Titã da Floresta · 14_tita_da_floresta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.14_tita_da_floresta.heavy",
+      "category": "enemy",
+      "name": "Titã da Floresta · 14_tita_da_floresta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.15_tita_saltador.basic",
+      "category": "enemy",
+      "name": "Titã Saltador · 15_tita_saltador",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.15_tita_saltador.special",
+      "category": "enemy",
+      "name": "Titã Saltador · 15_tita_saltador",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 15,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.attack_on_titan.15_tita_saltador.heavy",
+      "category": "enemy",
+      "name": "Titã Saltador · 15_tita_saltador",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 15,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.16_tita_corredor.basic",
+      "category": "enemy",
+      "name": "Titã Corredor · 16_tita_corredor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.16_tita_corredor.heavy",
+      "category": "enemy",
+      "name": "Titã Corredor · 16_tita_corredor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.17_tita_barbudo.basic",
+      "category": "enemy",
+      "name": "Titã Barbudo · 17_tita_barbudo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.17_tita_barbudo.heavy",
+      "category": "enemy",
+      "name": "Titã Barbudo · 17_tita_barbudo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.18_tita_rastejante.basic",
+      "category": "enemy",
+      "name": "Titã Rastejante · 18_tita_rastejante",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.18_tita_rastejante.heavy",
+      "category": "enemy",
+      "name": "Titã Rastejante · 18_tita_rastejante",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.19_tita_da_floresta.basic",
+      "category": "enemy",
+      "name": "Titã da Floresta · 19_tita_da_floresta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.19_tita_da_floresta.heavy",
+      "category": "enemy",
+      "name": "Titã da Floresta · 19_tita_da_floresta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.20_tita_femea.basic",
+      "category": "enemy",
+      "name": "Titã Fêmea · 20_tita_femea",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.20_tita_femea.special",
+      "category": "enemy",
+      "name": "Titã Fêmea · 20_tita_femea",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 20,
+      "animationId": "inimigo:attack-on-titan:20:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.20_tita_femea.heavy",
+      "category": "enemy",
+      "name": "Titã Fêmea · 20_tita_femea",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 20,
+      "animationId": "inimigo:attack-on-titan:20:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.21_esquadrao_anti_pessoal.basic",
+      "category": "enemy",
+      "name": "Esquadrão Anti-Pessoal · 21_esquadrao_anti_pessoal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.21_esquadrao_anti_pessoal.heavy",
+      "category": "enemy",
+      "name": "Esquadrão Anti-Pessoal · 21_esquadrao_anti_pessoal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.22_policial_militar.basic",
+      "category": "enemy",
+      "name": "Policial Militar · 22_policial_militar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.22_policial_militar.heavy",
+      "category": "enemy",
+      "name": "Policial Militar · 22_policial_militar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.23_djel_sannes.basic",
+      "category": "enemy",
+      "name": "Djel Sannes · 23_djel_sannes",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.23_djel_sannes.heavy",
+      "category": "enemy",
+      "name": "Djel Sannes · 23_djel_sannes",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.24_traute_carven.basic",
+      "category": "enemy",
+      "name": "Traute Carven · 24_traute_carven",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.24_traute_carven.heavy",
+      "category": "enemy",
+      "name": "Traute Carven · 24_traute_carven",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.25_kenny_ackerman.basic",
+      "category": "enemy",
+      "name": "Kenny Ackerman · 25_kenny_ackerman",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.25_kenny_ackerman.special",
+      "category": "enemy",
+      "name": "Kenny Ackerman · 25_kenny_ackerman",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 25,
+      "animationId": "inimigo:attack-on-titan:25:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.25_kenny_ackerman.heavy",
+      "category": "enemy",
+      "name": "Kenny Ackerman · 25_kenny_ackerman",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 25,
+      "animationId": "inimigo:attack-on-titan:25:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.26_esquadrao_anti_pessoal.basic",
+      "category": "enemy",
+      "name": "Esquadrão Anti-Pessoal · 26_esquadrao_anti_pessoal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.26_esquadrao_anti_pessoal.heavy",
+      "category": "enemy",
+      "name": "Esquadrão Anti-Pessoal · 26_esquadrao_anti_pessoal",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.27_policial_militar.basic",
+      "category": "enemy",
+      "name": "Policial Militar · 27_policial_militar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.27_policial_militar.heavy",
+      "category": "enemy",
+      "name": "Policial Militar · 27_policial_militar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.28_djel_sannes.basic",
+      "category": "enemy",
+      "name": "Djel Sannes · 28_djel_sannes",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.28_djel_sannes.heavy",
+      "category": "enemy",
+      "name": "Djel Sannes · 28_djel_sannes",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.29_traute_carven.basic",
+      "category": "enemy",
+      "name": "Traute Carven · 29_traute_carven",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.29_traute_carven.heavy",
+      "category": "enemy",
+      "name": "Traute Carven · 29_traute_carven",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.30_tita_de_rod_reiss.basic",
+      "category": "enemy",
+      "name": "Titã de Rod Reiss · 30_tita_de_rod_reiss",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.30_tita_de_rod_reiss.special",
+      "category": "enemy",
+      "name": "Titã de Rod Reiss · 30_tita_de_rod_reiss",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 30,
+      "animationId": "inimigo:attack-on-titan:30:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.30_tita_de_rod_reiss.heavy",
+      "category": "enemy",
+      "name": "Titã de Rod Reiss · 30_tita_de_rod_reiss",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 30,
+      "animationId": "inimigo:attack-on-titan:30:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.31_tita_puro_de_zeke.basic",
+      "category": "enemy",
+      "name": "Titã Puro de Zeke · 31_tita_puro_de_zeke",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.31_tita_puro_de_zeke.heavy",
+      "category": "enemy",
+      "name": "Titã Puro de Zeke · 31_tita_puro_de_zeke",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.32_tita_carroca.basic",
+      "category": "enemy",
+      "name": "Titã Carroça · 32_tita_carroca",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.32_tita_carroca.heavy",
+      "category": "enemy",
+      "name": "Titã Carroça · 32_tita_carroca",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.33_tita_de_ragako.basic",
+      "category": "enemy",
+      "name": "Titã de Ragako · 33_tita_de_ragako",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.33_tita_de_ragako.heavy",
+      "category": "enemy",
+      "name": "Titã de Ragako · 33_tita_de_ragako",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.34_tita_lancado.basic",
+      "category": "enemy",
+      "name": "Titã Lançado · 34_tita_lancado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.34_tita_lancado.heavy",
+      "category": "enemy",
+      "name": "Titã Lançado · 34_tita_lancado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.35_tita_blindado.basic",
+      "category": "enemy",
+      "name": "Titã Blindado · 35_tita_blindado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.35_tita_blindado.special",
+      "category": "enemy",
+      "name": "Titã Blindado · 35_tita_blindado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 35,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.attack_on_titan.35_tita_blindado.heavy",
+      "category": "enemy",
+      "name": "Titã Blindado · 35_tita_blindado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 35,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.36_tita_puro_de_zeke.basic",
+      "category": "enemy",
+      "name": "Titã Puro de Zeke · 36_tita_puro_de_zeke",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.36_tita_puro_de_zeke.heavy",
+      "category": "enemy",
+      "name": "Titã Puro de Zeke · 36_tita_puro_de_zeke",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.37_tita_carroca.basic",
+      "category": "enemy",
+      "name": "Titã Carroça · 37_tita_carroca",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.37_tita_carroca.heavy",
+      "category": "enemy",
+      "name": "Titã Carroça · 37_tita_carroca",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.38_tita_de_ragako.basic",
+      "category": "enemy",
+      "name": "Titã de Ragako · 38_tita_de_ragako",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.38_tita_de_ragako.heavy",
+      "category": "enemy",
+      "name": "Titã de Ragako · 38_tita_de_ragako",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.39_tita_lancado.basic",
+      "category": "enemy",
+      "name": "Titã Lançado · 39_tita_lancado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.39_tita_lancado.heavy",
+      "category": "enemy",
+      "name": "Titã Lançado · 39_tita_lancado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.40_tita_bestial.basic",
+      "category": "enemy",
+      "name": "Titã Bestial · 40_tita_bestial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.40_tita_bestial.special",
+      "category": "enemy",
+      "name": "Titã Bestial · 40_tita_bestial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 40,
+      "animationId": "inimigo:attack-on-titan:40:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.40_tita_bestial.heavy",
+      "category": "enemy",
+      "name": "Titã Bestial · 40_tita_bestial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 40,
+      "animationId": "inimigo:attack-on-titan:40:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.41_soldado_de_marley.basic",
+      "category": "enemy",
+      "name": "Soldado de Marley · 41_soldado_de_marley",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.41_soldado_de_marley.heavy",
+      "category": "enemy",
+      "name": "Soldado de Marley · 41_soldado_de_marley",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.42_tita_mandibula.basic",
+      "category": "enemy",
+      "name": "Titã Mandíbula · 42_tita_mandibula",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.42_tita_mandibula.heavy",
+      "category": "enemy",
+      "name": "Titã Mandíbula · 42_tita_mandibula",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.43_tita_da_muralha.basic",
+      "category": "enemy",
+      "name": "Titã da Muralha · 43_tita_da_muralha",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.43_tita_da_muralha.heavy",
+      "category": "enemy",
+      "name": "Titã da Muralha · 43_tita_da_muralha",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 43,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.44_yelena.basic",
+      "category": "enemy",
+      "name": "Yelena · 44_yelena",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.44_yelena.heavy",
+      "category": "enemy",
+      "name": "Yelena · 44_yelena",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 44,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.45_tita_martelo_de_guerra.basic",
+      "category": "enemy",
+      "name": "Titã Martelo de Guerra · 45_tita_martelo_de_guerra",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.45_tita_martelo_de_guerra.special",
+      "category": "enemy",
+      "name": "Titã Martelo de Guerra · 45_tita_martelo_de_guerra",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 45,
+      "animationId": "inimigo:attack-on-titan:45:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.45_tita_martelo_de_guerra.heavy",
+      "category": "enemy",
+      "name": "Titã Martelo de Guerra · 45_tita_martelo_de_guerra",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 45,
+      "animationId": "inimigo:attack-on-titan:45:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.46_soldado_de_marley.basic",
+      "category": "enemy",
+      "name": "Soldado de Marley · 46_soldado_de_marley",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.46_soldado_de_marley.heavy",
+      "category": "enemy",
+      "name": "Soldado de Marley · 46_soldado_de_marley",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.47_tita_mandibula.basic",
+      "category": "enemy",
+      "name": "Titã Mandíbula · 47_tita_mandibula",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.47_tita_mandibula.heavy",
+      "category": "enemy",
+      "name": "Titã Mandíbula · 47_tita_mandibula",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.48_tita_da_muralha.basic",
+      "category": "enemy",
+      "name": "Titã da Muralha · 48_tita_da_muralha",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.48_tita_da_muralha.heavy",
+      "category": "enemy",
+      "name": "Titã da Muralha · 48_tita_da_muralha",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 48,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.49_yelena.basic",
+      "category": "enemy",
+      "name": "Yelena · 49_yelena",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.49_yelena.heavy",
+      "category": "enemy",
+      "name": "Yelena · 49_yelena",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 49,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.attack_on_titan.50_tita_fundador.basic",
+      "category": "enemy",
+      "name": "Titã Fundador · 50_tita_fundador",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.attack_on_titan.50_tita_fundador.special",
+      "category": "enemy",
+      "name": "Titã Fundador · 50_tita_fundador",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 50,
+      "animationId": "inimigo:attack-on-titan:50:preparacao"
+    },
+    {
+      "id": "enemy.attack_on_titan.50_tita_fundador.heavy",
+      "category": "enemy",
+      "name": "Titã Fundador · 50_tita_fundador",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "attack-on-titan",
+      "floor": 50,
+      "animationId": "inimigo:attack-on-titan:50:pesado"
     }
   ]
 }

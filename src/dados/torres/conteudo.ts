@@ -5,6 +5,7 @@
 // drop, história e mecânica especial.
 import type { ArcoDeTorre, DefinicaoDeTorre } from "../torres.ts";
 import { esquiva, inimigo, regiao, tecnica } from "./construtores.ts";
+import { attackOnTitan } from "./attack-on-titan.ts";
 import { bleach } from "./bleach.ts";
 import { hunterXHunter } from "./hunter-x-hunter.ts";
 import { jujutsuKaisen } from "./jujutsu-kaisen.ts";
@@ -277,4 +278,5 @@ export const arcosDaTorre: readonly DefinicaoDeTorre[] = [
   { id: "jujutsu-kaisen", nome: "Torre de Jujutsu Kaisen", obra: "Jujutsu Kaisen", descricao: "Do Ventre Amaldiçoado ao Jogo do Abate: Mahito, Hanami, Toji, Kenjaku e Sukuna.", simbolo: "呪", cor: "#b18cff", arcos: jujutsuKaisen, forca: { pv: 1.14, ataque: 1.1 } },
   { id: "bleach", nome: "Torre de Bleach", obra: "Bleach", descricao: "De Karakura à Guerra Sangrenta: Menos Grande, Byakuya, Ulquiorra, Aizen e Yhwach.", simbolo: "卍", cor: "#dfe6f0", arcos: bleach, forca: { pv: 1.14, ataque: 1.1 } },
   { id: "hunter-x-hunter", nome: "Torre de Hunter × Hunter", obra: "Hunter × Hunter", descricao: "Do Exame Hunter às Formigas Quimera: Illumi, Hisoka, Chrollo, Genthru e Meruem.", simbolo: "念", cor: "#ff5fae", arcos: hunterXHunter, forca: { pv: 1.14, ataque: 1.1 } },
+  { id: "attack-on-titan", nome: "Torre de Attack on Titan", obra: "Attack on Titan", descricao: "De Trost ao Estrondo: Colossal, Titã Fêmea, Rod Reiss, Bestial e o Titã Fundador.", simbolo: "巨", cor: "#2ec4d6", arcos: attackOnTitan, forca: { pv: 1.1, ataque: 1.05 } },
 ];

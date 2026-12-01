@@ -122,7 +122,7 @@ export interface Inimigo {
 }
 
 /** Torres disponíveis. A clássica é a jornada original de 20 andares. */
-export type IdDaTorre = "classica" | "one-piece" | "naruto" | "demon-slayer" | "dragon-ball" | "jujutsu-kaisen" | "bleach" | "hunter-x-hunter";
+export type IdDaTorre = "classica" | "one-piece" | "naruto" | "demon-slayer" | "dragon-ball" | "jujutsu-kaisen" | "bleach" | "hunter-x-hunter" | "attack-on-titan";
 
 export type TipoDeSala = "combate" | "evento" | "loja" | "descanso" | "chefe";
 

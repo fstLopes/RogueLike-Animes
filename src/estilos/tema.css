@@ -163,6 +163,10 @@
   --torre-1: #e23d9a;
   --torre-2: #7ad04a;
 }
+[data-torre="attack-on-titan"] {
+  --torre-1: #2ec4d6;
+  --torre-2: #b8793a;
+}
 
 /* O atributo hidden vence o display das classes (.button, .card…). */
 [hidden] {
