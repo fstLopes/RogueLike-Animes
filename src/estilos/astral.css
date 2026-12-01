@@ -67,7 +67,8 @@ html {
   color: var(--texto-2);
 }
 
-/* Cartas das torres: mesma linguagem, acento de cada torre (--torre-1 e --torre-2). */
+/* Cartas das torres: uma cor só por carta (--torre-1 da torre), em borda, ícone,
+   retrato, chefes, "Subir" e brilho, para a paleta de cada carta ficar coerente. */
 .carta-torre,
 .carta-continuar {
   --cor-torre: var(--torre-1);
@@ -78,7 +79,7 @@ html {
   border-radius: var(--raio);
   border-top: 3px solid var(--torre-1);
   background:
-    linear-gradient(115deg, transparent 62%, color-mix(in srgb, var(--torre-2) 16%, transparent) 62.4%, transparent 78%),
+    linear-gradient(115deg, transparent 62%, color-mix(in srgb, var(--torre-1) 10%, transparent) 62.4%, transparent 78%),
     radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--torre-1) 26%, transparent), transparent 62%),
     linear-gradient(165deg, var(--painel-2), var(--painel) 72%);
 }
@@ -87,12 +88,8 @@ html {
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
-.carta-torre small {
-  color: var(--torre-2);
-  font-weight: 600;
-}
 .carta-torre .torre-simbolo {
-  border-color: var(--torre-2);
+  border-color: var(--torre-1);
   color: var(--torre-1);
   background: color-mix(in srgb, var(--torre-1) 12%, var(--noite));
 }
@@ -114,7 +111,7 @@ html {
   height: 64px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--torre-2);
+  border: 2px solid var(--torre-1);
   box-shadow:
     0 0 0 3px var(--noite),
     0 0 22px color-mix(in srgb, var(--torre-1) 45%, transparent);
@@ -128,7 +125,9 @@ html {
   text-transform: uppercase;
 }
 .carta-torre .torre-chefes span {
-  border-color: color-mix(in srgb, var(--torre-2) 40%, var(--borda));
+  border-color: color-mix(in srgb, var(--torre-1) 45%, var(--borda));
+  color: color-mix(in srgb, var(--torre-1) 55%, var(--texto));
+  background: color-mix(in srgb, var(--torre-1) 10%, var(--noite));
 }
 .torre-classica .torre-retrato {
   display: none;
