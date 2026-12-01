@@ -4,8 +4,7 @@
 .escolha-de-torre {
   display: grid;
   gap: 10px;
-  /* Cabem 5 cartas de 130px por linha (as que sobram ficam centralizadas embaixo). */
-  width: min(100%, 700px);
+  width: min(100%, 690px);
   margin: 0 auto;
 }
 /* Cartas compactas, quadradas e lado a lado: nome em cima, arte do chefe final
@@ -17,7 +16,9 @@
   gap: 10px;
 }
 .carta-torre {
-  flex: 0 1 130px;
+  /* 5 por linha (como a grade antiga), até 130px; as que sobram ficam centralizadas. */
+  flex: 0 0 calc((100% - 40px) / 5);
+  max-width: 130px;
   min-width: 0;
   --rarity: var(--cor-torre, var(--ouro));
   position: relative;
@@ -92,6 +93,7 @@
   }
   .carta-torre {
     flex-basis: calc((100% - 16px) / 3);
+    max-width: none;
   }
   .carta-torre .torre-nome {
     font-size: 12px;
