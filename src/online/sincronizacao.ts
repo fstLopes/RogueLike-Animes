@@ -8,7 +8,7 @@ import {
   salvarSincronizacao,
   type MetadadosDeSincronizacao,
 } from "../salvamento/save.ts";
-import { ClienteDaApi, ConflitoDeSave, ErroDaApi, ServidorIndisponivel, type SaveRemoto } from "./api.ts";
+import { ClienteDaApi, ConflitoDeSave, ErroDaApi, ServidorIndisponivel, contasOnlineNoSite, type SaveRemoto } from "./api.ts";
 
 export type StatusDaSincronizacao =
   | { tipo: "local" }
@@ -31,6 +31,8 @@ export class Sincronizador {
   usuario: string | null = null;
   status: StatusDaSincronizacao = { tipo: "local" };
   servidorDisponivel = false;
+  /** Falso no site estático (GitHub Pages): o jogo só salva neste aparelho. */
+  readonly contasOnline = contasOnlineNoSite();
   private meta: MetadadosDeSincronizacao = carregarSincronizacao();
   private relogio: ReturnType<typeof setTimeout> | null = null;
   private enviando: Promise<void> | null = null;
@@ -52,6 +54,10 @@ export class Sincronizador {
 
   /** Consulta a sessão. Sem servidor, o jogo segue só com o save local. */
   async iniciar(): Promise<void> {
+    if (!this.contasOnline) {
+      this.definir({ tipo: "local" });
+      return;
+    }
     try {
       const sessao = await this.api.sessao();
       this.servidorDisponivel = true;

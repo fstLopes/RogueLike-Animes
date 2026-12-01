@@ -448,6 +448,7 @@ export class Aplicacao {
       status: this.sincronizador.status,
       usuario: this.sincronizador.usuario,
       servidorDisponivel: this.sincronizador.servidorDisponivel,
+      contasOnline: this.sincronizador.contasOnline,
       modoDeAnimacao: this.modoDeAnimacao,
       modoSalvo: this.preferencias.animacoes,
       aviso: this.ui.aviso,

@@ -45,6 +45,15 @@ function lerSaveRemoto(valor: unknown): SaveRemoto | null {
   return { revisao: o.revisao, dados: o.dados, atualizadoEm: String(o.atualizado_em ?? "") };
 }
 
+/**
+ * O site publicado no GitHub Pages é só estático: lá não existe a API PHP, então nem
+ * vale tentar. Com VITE_API_URL definido, a API vale em qualquer endereço.
+ */
+export function contasOnlineNoSite(endereco: string = globalThis.location?.hostname ?? ""): boolean {
+  if (import.meta.env?.VITE_API_URL) return true;
+  return !endereco.endsWith(".github.io");
+}
+
 export class ClienteDaApi {
   private csrf: string | null = null;
   constructor(
