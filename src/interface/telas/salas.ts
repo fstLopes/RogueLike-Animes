@@ -171,7 +171,6 @@ function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
     (chefeFinal ? `<img class="torre-retrato" src="${esc(chefeFinal)}" alt="" width="96" height="96" loading="lazy" decoding="async">` : "") +
       `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>` +
       `<strong>${esc(t.nome)}</strong>` +
-      `<small>${t.total} andares · ${t.regioes.length} ${t.regioes.length === 4 ? "regiões" : "arcos"} · nível até ${t.nivelMaximo}</small>` +
       `<p>${esc(t.descricao)}</p>` +
       `<span class="torre-chefes" aria-label="Chefes">${chefes.map((c) => `<span>${esc(c)}</span>`).join("")}</span>` +
       `<span class="torre-subir" aria-hidden="true">Subir ›</span>`,
