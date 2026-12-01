@@ -3,6 +3,17 @@
 Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
 rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
 
+## Jogue localmente
+
+Na raiz do projeto, instale as dependências e inicie o servidor de desenvolvimento.
+
+```bash
+npm install
+npm run dev
+```
+
+Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requisitos](#requisitos) para ver as versões e dependências.
+
 ## Novidades da v2.5 · regras de combate
 
 - **Melhoria de armas e poderes:** cada nível soma 25% do dano base do golpe, até +4
