@@ -1,0 +1,149 @@
+/* Movimento das cartas e das barras de progresso.
+   - Hover: a carta sobe um pouco e ganha borda e brilho na cor dela (raridade,
+     sala ou torre).
+   - Corredor: uma faixa de luz atravessa as cartas do índice e as barras de
+     progresso, em loop.
+   O movimento só liga com o modo de animação "completas" (data-animacoes no
+   <html>, posto por src/interface/app.ts). Sem escolha do jogador, o modo segue
+   o prefers-reduced-motion do sistema. Em "reduzidas" fica só a troca de cor
+   da borda; em "desligadas" também. */
+
+/* ---- Cor de cada carta ---- */
+.card,
+.loot,
+.carta-indice {
+  --cor-card: var(--rarity, var(--ouro));
+}
+.carta-rota {
+  --cor-card: var(--cor-sala, var(--rarity));
+}
+.carta-torre,
+.carta-continuar {
+  --cor-card: var(--cor-torre, var(--ouro));
+}
+
+/* ---- Hover ---- */
+button.card,
+.loot.inspect-card,
+button.carta-indice {
+  transition:
+    transform var(--duracao-hover) var(--curva-hover),
+    box-shadow var(--duracao-hover) var(--curva-hover),
+    border-color var(--duracao-hover) var(--curva-hover);
+}
+button.card:not(:disabled):focus-visible,
+.loot.inspect-card:focus-within,
+button.carta-indice:focus-visible {
+  border-color: var(--cor-card);
+  box-shadow:
+    0 0 0 1px var(--cor-card),
+    0 12px 30px -8px color-mix(in srgb, var(--cor-card) 50%, transparent);
+}
+@media (hover: hover) {
+  button.card:not(:disabled):hover,
+  .loot.inspect-card:hover,
+  button.carta-indice:hover {
+    border-color: var(--cor-card);
+    box-shadow:
+      0 0 0 1px var(--cor-card),
+      0 12px 30px -8px color-mix(in srgb, var(--cor-card) 50%, transparent);
+  }
+}
+/* Sem movimento, a carta não sobe (inclui o translate antigo das torres). */
+:root:not([data-animacoes="completas"]) :is(button.card, .loot.inspect-card, button.carta-indice) {
+  transform: none !important;
+}
+:root[data-animacoes="completas"] {
+  & button.card:not(:disabled):focus-visible,
+  & .loot.inspect-card:focus-within,
+  & button.carta-indice:focus-visible {
+    transform: translateY(var(--elevacao-hover));
+  }
+  @media (hover: hover) {
+    & button.card:not(:disabled):hover,
+    & .loot.inspect-card:hover,
+    & button.carta-indice:hover {
+      transform: translateY(var(--elevacao-hover));
+    }
+  }
+  & button.card:not(:disabled):active,
+  & button.carta-indice:active {
+    transform: translateY(calc(var(--elevacao-hover) / 2));
+  }
+}
+
+/* ---- Corredor de luz ---- */
+:root[data-animacoes="completas"] {
+  & .carta-indice {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  & .carta-indice::after,
+  & .mastery i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--cor-corredor) 28%, transparent) 44%,
+      color-mix(in srgb, var(--corredor-luz) 34%, transparent) 50%,
+      color-mix(in srgb, var(--cor-corredor) 28%, transparent) 56%,
+      transparent 70%
+    );
+    mix-blend-mode: screen;
+    transform: translateX(-100%);
+    animation: corredor var(--corredor-duracao) var(--corredor-atraso, 0s) infinite;
+  }
+  & .carta-indice {
+    --cor-corredor: var(--rarity, var(--ouro));
+  }
+  & .carta-indice::after {
+    z-index: 1;
+  }
+  /* Itens que faltam: a luz passa mais fraca. */
+  & .carta-indice.faltando::after {
+    opacity: 0.45;
+  }
+  & .mastery i {
+    --cor-corredor: var(--corredor-luz);
+    position: relative;
+    overflow: hidden;
+  }
+  /* Atraso por posição: a luz corre pela grade em onda, não em todas juntas. */
+  & .grade-indice > :nth-child(8n + 2),
+  & .indice-obras > :nth-child(4n + 2) .mastery i {
+    --corredor-atraso: 0.15s;
+  }
+  & .grade-indice > :nth-child(8n + 3),
+  & .indice-obras > :nth-child(4n + 3) .mastery i {
+    --corredor-atraso: 0.3s;
+  }
+  & .grade-indice > :nth-child(8n + 4),
+  & .indice-obras > :nth-child(4n + 4) .mastery i {
+    --corredor-atraso: 0.45s;
+  }
+  & .grade-indice > :nth-child(8n + 5) {
+    --corredor-atraso: 0.6s;
+  }
+  & .grade-indice > :nth-child(8n + 6) {
+    --corredor-atraso: 0.75s;
+  }
+  & .grade-indice > :nth-child(8n + 7) {
+    --corredor-atraso: 0.9s;
+  }
+  & .grade-indice > :nth-child(8n) {
+    --corredor-atraso: 1.05s;
+  }
+}
+@keyframes corredor {
+  0% {
+    transform: translateX(-100%);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+  }
+  55%,
+  100% {
+    transform: translateX(100%);
+  }
+}

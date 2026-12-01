@@ -9,6 +9,7 @@ import "./estilos/formas.css";
 import "./estilos/conta.css";
 import "./estilos/torres.css";
 import "./estilos/astral.css";
+import "./estilos/movimento.css";
 import { Aplicacao } from "./interface/app.ts";
 
 function exigir<T extends HTMLElement>(seletor: string): T {

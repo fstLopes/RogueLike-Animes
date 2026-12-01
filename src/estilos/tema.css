@@ -112,6 +112,13 @@
   --corte-diagonal: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
   --duracao-rapida: 0.15s;
 
+  /* Movimento das cartas e barras (src/estilos/movimento.css) */
+  --duracao-hover: 0.22s;
+  --curva-hover: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --elevacao-hover: -4px;
+  --corredor-duracao: 3.2s;
+  --corredor-luz: #fff4dc;
+
   /* Nomes antigos usados por módulos de efeitos e conta */
   --ink: var(--texto);
   --muted: var(--texto-2);
