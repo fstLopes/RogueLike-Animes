@@ -3,6 +3,7 @@
 import { arsenalDemonSlayer } from "./demon-slayer.ts";
 import { montarArsenal, type ArsenalMontado } from "./definicao.ts";
 import { arsenalDragonBall } from "./dragon-ball.ts";
+import { arsenalJujutsuKaisen } from "./jujutsu-kaisen.ts";
 import { arsenalNaruto } from "./naruto.ts";
 import { arsenalOnePiece } from "./one-piece.ts";
 
@@ -11,6 +12,7 @@ const partes: ArsenalMontado[] = [
   montarArsenal("Naruto", arsenalNaruto),
   montarArsenal("Demon Slayer", arsenalDemonSlayer),
   montarArsenal("Dragon Ball", arsenalDragonBall),
+  montarArsenal("Jujutsu Kaisen", arsenalJujutsuKaisen),
 ];
 
 export const itensDoArsenal = partes.flatMap((p) => p.itens);

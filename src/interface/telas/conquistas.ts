@@ -1,6 +1,8 @@
 // Conquistas: derivadas só da coleção do save (itens obtidos em qualquer
 // jornada), então não mudam o formato do save e valem para saves antigos.
+import { lesmaDeId } from "../../dados/arsenal/definicao.ts";
 import { catalogo, raridades } from "../../dados/catalogo.ts";
+import { obrasDasTorres } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { botao, esc } from "../html.ts";
 
@@ -23,8 +25,6 @@ interface Regra {
   meta?: number;
 }
 
-const OBRAS_DAS_TORRES = ["One Piece", "Naruto", "Demon Slayer", "Dragon Ball"] as const;
-
 const REGRAS: readonly Regra[] = [
   { id: "primeiro-item", nome: "Primeiro tesouro", descricao: "Obtenha seu primeiro item.", conta: () => true, meta: 1 },
   { id: "colecionador", nome: "Colecionador", descricao: "Obtenha 25 itens diferentes.", conta: () => true, meta: 25 },
@@ -43,9 +43,9 @@ const REGRAS: readonly Regra[] = [
     conta: (c) => catalogo[c]?.raridade === 4,
     meta: 1,
   },
-  ...OBRAS_DAS_TORRES.map(
+  ...obrasDasTorres.map(
     (obra): Regra => ({
-      id: "mestre-" + obra.toLowerCase().replace(/\s+/g, "-"),
+      id: "mestre-" + lesmaDeId(obra),
       nome: `Mestre de ${obra}`,
       descricao: `Obtenha todos os itens de ${obra}.`,
       conta: (c) => catalogo[c]?.obra === obra,

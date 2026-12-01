@@ -15,16 +15,16 @@
     "reactionRule": "Use a reação como parâmetro do efeito quando o motor fornecer esse resultado.",
     "implementation": "Os IDs enemy.* são pontos de integração para ações já presentes na lógica. O HTML atual não tem animação própria para cada inimigo."
   },
-  "total": 779,
+  "total": 932,
   "count": {
     "basic": 2,
-    "weapon": 65,
-    "power": 96,
-    "special": 27,
-    "weapon_skill": 32,
-    "form": 34,
-    "consumable": 21,
-    "enemy": 500,
+    "weapon": 75,
+    "power": 108,
+    "special": 32,
+    "weapon_skill": 38,
+    "form": 36,
+    "consumable": 25,
+    "enemy": 614,
     "reveal": 2
   },
   "animations": [
@@ -3089,6 +3089,385 @@
       "catalogKey": "db_agua_ultra",
       "item": "Água Ultra Divina",
       "animationId": "consumivel:db_agua_ultra"
+    },
+    {
+      "id": "weapon.jk_faca.basic",
+      "category": "weapon",
+      "name": "Faca Amaldiçoada",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_faca",
+      "item": "Faca Amaldiçoada",
+      "damageType": "cut",
+      "animationId": "golpe:jk_faca"
+    },
+    {
+      "id": "weapon.jk_martelo.basic",
+      "category": "weapon",
+      "name": "Martelo e Pregos de Nobara",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_martelo",
+      "item": "Martelo e Pregos de Nobara",
+      "damageType": "projectile",
+      "animationId": "golpe:jk_martelo"
+    },
+    {
+      "id": "weapon.jk_revolver.basic",
+      "category": "weapon",
+      "name": "Revólver de Mai",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_revolver",
+      "item": "Revólver de Mai",
+      "damageType": "projectile",
+      "animationId": "golpe:jk_revolver"
+    },
+    {
+      "id": "weapon.jk_vassoura.basic",
+      "category": "weapon",
+      "name": "Vassoura de Momo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_vassoura",
+      "item": "Vassoura de Momo",
+      "damageType": "energy",
+      "animationId": "golpe:jk_vassoura"
+    },
+    {
+      "id": "weapon.jk_vassoura.rajada_de_vento",
+      "category": "weapon_skill",
+      "name": "Rajada de Vento",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_vassoura",
+      "item": "Vassoura de Momo",
+      "damageType": "cut",
+      "animationId": "habilidade:jk_vassoura"
+    },
+    {
+      "id": "weapon.jk_katana_miwa.basic",
+      "category": "weapon",
+      "name": "Katana de Kasumi Miwa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_katana_miwa",
+      "item": "Katana de Kasumi Miwa",
+      "damageType": "cut",
+      "animationId": "golpe:jk_katana_miwa"
+    },
+    {
+      "id": "weapon.jk_katana_miwa.nova_sombra_saque_rapido",
+      "category": "weapon_skill",
+      "name": "Nova Sombra: Saque Rápido",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_katana_miwa",
+      "item": "Katana de Kasumi Miwa",
+      "damageType": "cut",
+      "animationId": "habilidade:jk_katana_miwa"
+    },
+    {
+      "id": "weapon.jk_cutelo_nanami.basic",
+      "category": "weapon",
+      "name": "Cutelo de Nanami",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_cutelo_nanami",
+      "item": "Cutelo de Nanami",
+      "damageType": "impact",
+      "animationId": "golpe:jk_cutelo_nanami"
+    },
+    {
+      "id": "weapon.jk_cutelo_nanami.proporcao_7_3",
+      "category": "weapon_skill",
+      "name": "Proporção 7:3",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_cutelo_nanami",
+      "item": "Cutelo de Nanami",
+      "damageType": "cut",
+      "animationId": "habilidade:jk_cutelo_nanami"
+    },
+    {
+      "id": "weapon.jk_espada_okkotsu.basic",
+      "category": "weapon",
+      "name": "Katana de Yuta",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_espada_okkotsu",
+      "item": "Katana de Yuta",
+      "damageType": "cut",
+      "animationId": "golpe:jk_espada_okkotsu"
+    },
+    {
+      "id": "weapon.jk_espada_okkotsu.energia_de_rika",
+      "category": "weapon_skill",
+      "name": "Energia de Rika",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_espada_okkotsu",
+      "item": "Katana de Yuta",
+      "damageType": "energy",
+      "animationId": "habilidade:jk_espada_okkotsu"
+    },
+    {
+      "id": "weapon.jk_corrente.basic",
+      "category": "weapon",
+      "name": "Corrente dos Mil Metros",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_corrente",
+      "item": "Corrente dos Mil Metros",
+      "damageType": "impact",
+      "animationId": "golpe:jk_corrente"
+    },
+    {
+      "id": "weapon.jk_lanca.basic",
+      "category": "weapon",
+      "name": "Lança Invertida do Céu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_lanca",
+      "item": "Lança Invertida do Céu",
+      "damageType": "cut",
+      "animationId": "golpe:jk_lanca"
+    },
+    {
+      "id": "weapon.jk_lanca.anular_tecnica",
+      "category": "weapon_skill",
+      "name": "Anular Técnica",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_lanca",
+      "item": "Lança Invertida do Céu",
+      "damageType": "cut",
+      "animationId": "habilidade:jk_lanca"
+    },
+    {
+      "id": "weapon.jk_espada_exterminio.basic",
+      "category": "weapon",
+      "name": "Espada de Extermínio",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_espada_exterminio",
+      "item": "Espada de Extermínio",
+      "damageType": "energy",
+      "animationId": "golpe:jk_espada_exterminio"
+    },
+    {
+      "id": "weapon.jk_espada_exterminio.roda_da_adaptacao",
+      "category": "weapon_skill",
+      "name": "Roda da Adaptação",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_espada_exterminio",
+      "item": "Espada de Extermínio",
+      "damageType": "energy",
+      "animationId": "habilidade:jk_espada_exterminio"
+    },
+    {
+      "id": "power.jk_divergente.punho_divergente",
+      "category": "power",
+      "name": "Punho Divergente",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_divergente",
+      "item": "Punho Divergente",
+      "damageType": "impact",
+      "animationId": "habilidade:jk_divergente"
+    },
+    {
+      "id": "power.jk_caes.caes_divinos",
+      "category": "power",
+      "name": "Cães Divinos",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_caes",
+      "item": "Dez Sombras: Cães Divinos",
+      "damageType": "shadow",
+      "animationId": "habilidade:jk_caes"
+    },
+    {
+      "id": "power.jk_ressonancia.ressonancia",
+      "category": "power",
+      "name": "Ressonância",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_ressonancia",
+      "item": "Ressonância",
+      "damageType": "shadow",
+      "animationId": "habilidade:jk_ressonancia"
+    },
+    {
+      "id": "power.jk_fala.exploda",
+      "category": "power",
+      "name": "Exploda!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_fala",
+      "item": "Fala Amaldiçoada",
+      "damageType": "energy",
+      "animationId": "habilidade:jk_fala"
+    },
+    {
+      "id": "technique.jk_fala.nao_se_mexa",
+      "category": "special",
+      "name": "Não se mexa!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_fala",
+      "item": "Fala Amaldiçoada",
+      "animationId": "especial:jk_fala"
+    },
+    {
+      "id": "power.jk_boogie.palmas_trocadas",
+      "category": "power",
+      "name": "Palmas Trocadas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_boogie",
+      "item": "Boogie Woogie",
+      "damageType": "impact",
+      "animationId": "habilidade:jk_boogie"
+    },
+    {
+      "id": "technique.jk_boogie.boogie_woogie",
+      "category": "special",
+      "name": "Boogie Woogie",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_boogie",
+      "item": "Boogie Woogie",
+      "animationId": "especial:jk_boogie"
+    },
+    {
+      "id": "power.jk_sangue.convergencia_perfurante",
+      "category": "power",
+      "name": "Convergência Perfurante",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_sangue",
+      "item": "Manipulação de Sangue",
+      "damageType": "projectile",
+      "animationId": "habilidade:jk_sangue"
+    },
+    {
+      "id": "power.jk_transfiguracao.toque_da_alma",
+      "category": "power",
+      "name": "Toque da Alma",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_transfiguracao",
+      "item": "Transfiguração Ociosa",
+      "damageType": "shadow",
+      "animationId": "habilidade:jk_transfiguracao"
+    },
+    {
+      "id": "power.jk_flores.campo_de_flores",
+      "category": "power",
+      "name": "Campo de Flores",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_flores",
+      "item": "Botões de Hanami",
+      "damageType": "shadow",
+      "animationId": "habilidade:jk_flores"
+    },
+    {
+      "id": "technique.jk_flores.raizes",
+      "category": "special",
+      "name": "Raízes",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_flores",
+      "item": "Botões de Hanami",
+      "animationId": "especial:jk_flores"
+    },
+    {
+      "id": "power.jk_vulcao.meteoro_maximo",
+      "category": "power",
+      "name": "Meteoro Máximo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_vulcao",
+      "item": "Vulcão de Jogo",
+      "damageType": "fire",
+      "animationId": "habilidade:jk_vulcao"
+    },
+    {
+      "id": "power.jk_manipulacao.uzumaki",
+      "category": "power",
+      "name": "Uzumaki",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_manipulacao",
+      "item": "Manipulação de Maldições",
+      "damageType": "shadow",
+      "animationId": "habilidade:jk_manipulacao"
+    },
+    {
+      "id": "power.jk_ilimitado.vazio_roxo",
+      "category": "power",
+      "name": "Vazio Roxo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_ilimitado",
+      "item": "Técnica Ilimitada",
+      "damageType": "energy",
+      "animationId": "habilidade:jk_ilimitado"
+    },
+    {
+      "id": "technique.jk_ilimitado.infinito",
+      "category": "special",
+      "name": "Infinito",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_ilimitado",
+      "item": "Técnica Ilimitada",
+      "animationId": "especial:jk_ilimitado"
+    },
+    {
+      "id": "power.jk_santuario.desmantelar",
+      "category": "power",
+      "name": "Desmantelar",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_santuario",
+      "item": "Santuário Malevolente",
+      "damageType": "cut",
+      "animationId": "habilidade:jk_santuario"
+    },
+    {
+      "id": "technique.jk_santuario.abrir",
+      "category": "special",
+      "name": "Abrir",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jk_santuario",
+      "item": "Santuário Malevolente",
+      "animationId": "especial:jk_santuario"
+    },
+    {
+      "id": "form.jk_dedo_sukuna.receptaculo_de_sukuna",
+      "category": "form",
+      "name": "Receptáculo de Sukuna",
+      "trigger": "Forma ativada",
+      "catalogKey": "jk_dedo_sukuna",
+      "item": "Dedo de Sukuna",
+      "animationId": "forma:receptaculo-de-sukuna"
+    },
+    {
+      "id": "form.jk_dedo_sukuna.rei_das_maldicoes",
+      "category": "form",
+      "name": "Rei das Maldições",
+      "trigger": "Forma ativada",
+      "catalogKey": "jk_dedo_sukuna",
+      "item": "Dedo de Sukuna",
+      "animationId": "forma:rei-das-maldicoes"
+    },
+    {
+      "id": "consumable.jk_onigiri.use",
+      "category": "consumable",
+      "name": "Onigiri de Salmão",
+      "trigger": "Consumível usado",
+      "catalogKey": "jk_onigiri",
+      "item": "Onigiri de Salmão",
+      "animationId": "consumivel:jk_onigiri"
+    },
+    {
+      "id": "consumable.jk_cafe.use",
+      "category": "consumable",
+      "name": "Café de Nanami",
+      "trigger": "Consumível usado",
+      "catalogKey": "jk_cafe",
+      "item": "Café de Nanami",
+      "animationId": "consumivel:jk_cafe"
+    },
+    {
+      "id": "consumable.jk_kikufuku.use",
+      "category": "consumable",
+      "name": "Kikufuku de Gojo",
+      "trigger": "Consumível usado",
+      "catalogKey": "jk_kikufuku",
+      "item": "Kikufuku de Gojo",
+      "animationId": "consumivel:jk_kikufuku"
+    },
+    {
+      "id": "consumable.jk_shoko.use",
+      "category": "consumable",
+      "name": "Cura de Shoko",
+      "trigger": "Consumível usado",
+      "catalogKey": "jk_shoko",
+      "item": "Cura de Shoko",
+      "animationId": "consumivel:jk_shoko"
     },
     {
       "id": "enemy.one_piece.01_alvida.basic",
@@ -7193,6 +7572,1032 @@
       "tower": "dragon-ball",
       "floor": 50,
       "animationId": "inimigo:dragon-ball:50:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.01_maldicao_de_grau_4.basic",
+      "category": "enemy",
+      "name": "Maldição de Grau 4 · 01_maldicao_de_grau_4",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.01_maldicao_de_grau_4.heavy",
+      "category": "enemy",
+      "name": "Maldição de Grau 4 · 01_maldicao_de_grau_4",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.02_maldicao_de_sugisawa.basic",
+      "category": "enemy",
+      "name": "Maldição de Sugisawa · 02_maldicao_de_sugisawa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.02_maldicao_de_sugisawa.heavy",
+      "category": "enemy",
+      "name": "Maldição de Sugisawa · 02_maldicao_de_sugisawa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.03_maldicao_do_dedo.basic",
+      "category": "enemy",
+      "name": "Maldição do Dedo · 03_maldicao_do_dedo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.03_maldicao_do_dedo.heavy",
+      "category": "enemy",
+      "name": "Maldição do Dedo · 03_maldicao_do_dedo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.04_junpei_yoshino.basic",
+      "category": "enemy",
+      "name": "Junpei Yoshino · 04_junpei_yoshino",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.04_junpei_yoshino.heavy",
+      "category": "enemy",
+      "name": "Junpei Yoshino · 04_junpei_yoshino",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.05_utero_amaldicoado.basic",
+      "category": "enemy",
+      "name": "Útero Amaldiçoado · 05_utero_amaldicoado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.05_utero_amaldicoado.special",
+      "category": "enemy",
+      "name": "Útero Amaldiçoado · 05_utero_amaldicoado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 5,
+      "animationId": "inimigo:jujutsu-kaisen:5:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.05_utero_amaldicoado.heavy",
+      "category": "enemy",
+      "name": "Útero Amaldiçoado · 05_utero_amaldicoado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 5,
+      "animationId": "inimigo:jujutsu-kaisen:5:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.06_maldicao_de_grau_4.basic",
+      "category": "enemy",
+      "name": "Maldição de Grau 4 · 06_maldicao_de_grau_4",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.06_maldicao_de_grau_4.heavy",
+      "category": "enemy",
+      "name": "Maldição de Grau 4 · 06_maldicao_de_grau_4",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.07_maldicao_de_sugisawa.basic",
+      "category": "enemy",
+      "name": "Maldição de Sugisawa · 07_maldicao_de_sugisawa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.07_maldicao_de_sugisawa.heavy",
+      "category": "enemy",
+      "name": "Maldição de Sugisawa · 07_maldicao_de_sugisawa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.08_maldicao_do_dedo.basic",
+      "category": "enemy",
+      "name": "Maldição do Dedo · 08_maldicao_do_dedo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.08_maldicao_do_dedo.heavy",
+      "category": "enemy",
+      "name": "Maldição do Dedo · 08_maldicao_do_dedo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.09_junpei_yoshino.basic",
+      "category": "enemy",
+      "name": "Junpei Yoshino · 09_junpei_yoshino",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.09_junpei_yoshino.heavy",
+      "category": "enemy",
+      "name": "Junpei Yoshino · 09_junpei_yoshino",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.10_mahito.basic",
+      "category": "enemy",
+      "name": "Mahito · 10_mahito",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.10_mahito.special",
+      "category": "enemy",
+      "name": "Mahito · 10_mahito",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 10,
+      "animationId": "inimigo:jujutsu-kaisen:10:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.10_mahito.heavy",
+      "category": "enemy",
+      "name": "Mahito · 10_mahito",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 10,
+      "animationId": "inimigo:jujutsu-kaisen:10:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.11_mai_zen_in.basic",
+      "category": "enemy",
+      "name": "Mai Zen'in · 11_mai_zen_in",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.11_mai_zen_in.heavy",
+      "category": "enemy",
+      "name": "Mai Zen'in · 11_mai_zen_in",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.12_momo_nishimiya.basic",
+      "category": "enemy",
+      "name": "Momo Nishimiya · 12_momo_nishimiya",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.12_momo_nishimiya.heavy",
+      "category": "enemy",
+      "name": "Momo Nishimiya · 12_momo_nishimiya",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.13_noritoshi_kamo.basic",
+      "category": "enemy",
+      "name": "Noritoshi Kamo · 13_noritoshi_kamo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.13_noritoshi_kamo.heavy",
+      "category": "enemy",
+      "name": "Noritoshi Kamo · 13_noritoshi_kamo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.14_mechamaru.basic",
+      "category": "enemy",
+      "name": "Mechamaru · 14_mechamaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.14_mechamaru.heavy",
+      "category": "enemy",
+      "name": "Mechamaru · 14_mechamaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.15_aoi_todo.basic",
+      "category": "enemy",
+      "name": "Aoi Todo · 15_aoi_todo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.15_aoi_todo.special",
+      "category": "enemy",
+      "name": "Aoi Todo · 15_aoi_todo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 15,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.15_aoi_todo.heavy",
+      "category": "enemy",
+      "name": "Aoi Todo · 15_aoi_todo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 15,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.16_mai_zen_in.basic",
+      "category": "enemy",
+      "name": "Mai Zen'in · 16_mai_zen_in",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.16_mai_zen_in.heavy",
+      "category": "enemy",
+      "name": "Mai Zen'in · 16_mai_zen_in",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.17_momo_nishimiya.basic",
+      "category": "enemy",
+      "name": "Momo Nishimiya · 17_momo_nishimiya",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.17_momo_nishimiya.heavy",
+      "category": "enemy",
+      "name": "Momo Nishimiya · 17_momo_nishimiya",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.18_noritoshi_kamo.basic",
+      "category": "enemy",
+      "name": "Noritoshi Kamo · 18_noritoshi_kamo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.18_noritoshi_kamo.heavy",
+      "category": "enemy",
+      "name": "Noritoshi Kamo · 18_noritoshi_kamo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.19_mechamaru.basic",
+      "category": "enemy",
+      "name": "Mechamaru · 19_mechamaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.19_mechamaru.heavy",
+      "category": "enemy",
+      "name": "Mechamaru · 19_mechamaru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.20_hanami.basic",
+      "category": "enemy",
+      "name": "Hanami · 20_hanami",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.20_hanami.special",
+      "category": "enemy",
+      "name": "Hanami · 20_hanami",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 20,
+      "animationId": "inimigo:jujutsu-kaisen:20:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.20_hanami.heavy",
+      "category": "enemy",
+      "name": "Hanami · 20_hanami",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 20,
+      "animationId": "inimigo:jujutsu-kaisen:20:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.21_bayer_do_grupo_q.basic",
+      "category": "enemy",
+      "name": "Bayer do Grupo Q · 21_bayer_do_grupo_q",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.21_bayer_do_grupo_q.heavy",
+      "category": "enemy",
+      "name": "Bayer do Grupo Q · 21_bayer_do_grupo_q",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.22_kokun.basic",
+      "category": "enemy",
+      "name": "Kokun · 22_kokun",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.22_kokun.heavy",
+      "category": "enemy",
+      "name": "Kokun · 22_kokun",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.23_dragao_arco_iris.basic",
+      "category": "enemy",
+      "name": "Dragão Arco-Íris · 23_dragao_arco_iris",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.23_dragao_arco_iris.heavy",
+      "category": "enemy",
+      "name": "Dragão Arco-Íris · 23_dragao_arco_iris",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.24_assassino_da_recompensa.basic",
+      "category": "enemy",
+      "name": "Assassino da Recompensa · 24_assassino_da_recompensa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.24_assassino_da_recompensa.heavy",
+      "category": "enemy",
+      "name": "Assassino da Recompensa · 24_assassino_da_recompensa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.25_suguru_geto.basic",
+      "category": "enemy",
+      "name": "Suguru Geto · 25_suguru_geto",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.25_suguru_geto.special",
+      "category": "enemy",
+      "name": "Suguru Geto · 25_suguru_geto",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 25,
+      "animationId": "inimigo:jujutsu-kaisen:25:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.25_suguru_geto.heavy",
+      "category": "enemy",
+      "name": "Suguru Geto · 25_suguru_geto",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 25,
+      "animationId": "inimigo:jujutsu-kaisen:25:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.26_bayer_do_grupo_q.basic",
+      "category": "enemy",
+      "name": "Bayer do Grupo Q · 26_bayer_do_grupo_q",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.26_bayer_do_grupo_q.heavy",
+      "category": "enemy",
+      "name": "Bayer do Grupo Q · 26_bayer_do_grupo_q",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.27_kokun.basic",
+      "category": "enemy",
+      "name": "Kokun · 27_kokun",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.27_kokun.heavy",
+      "category": "enemy",
+      "name": "Kokun · 27_kokun",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.28_dragao_arco_iris.basic",
+      "category": "enemy",
+      "name": "Dragão Arco-Íris · 28_dragao_arco_iris",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.28_dragao_arco_iris.heavy",
+      "category": "enemy",
+      "name": "Dragão Arco-Íris · 28_dragao_arco_iris",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.29_assassino_da_recompensa.basic",
+      "category": "enemy",
+      "name": "Assassino da Recompensa · 29_assassino_da_recompensa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.29_assassino_da_recompensa.heavy",
+      "category": "enemy",
+      "name": "Assassino da Recompensa · 29_assassino_da_recompensa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.30_toji_fushiguro.basic",
+      "category": "enemy",
+      "name": "Toji Fushiguro · 30_toji_fushiguro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.30_toji_fushiguro.special",
+      "category": "enemy",
+      "name": "Toji Fushiguro · 30_toji_fushiguro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 30,
+      "animationId": "inimigo:jujutsu-kaisen:30:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.30_toji_fushiguro.heavy",
+      "category": "enemy",
+      "name": "Toji Fushiguro · 30_toji_fushiguro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 30,
+      "animationId": "inimigo:jujutsu-kaisen:30:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.31_haruta_shigemo.basic",
+      "category": "enemy",
+      "name": "Haruta Shigemo · 31_haruta_shigemo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.31_haruta_shigemo.heavy",
+      "category": "enemy",
+      "name": "Haruta Shigemo · 31_haruta_shigemo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.32_dagon.basic",
+      "category": "enemy",
+      "name": "Dagon · 32_dagon",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.32_dagon.heavy",
+      "category": "enemy",
+      "name": "Dagon · 32_dagon",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.33_choso.basic",
+      "category": "enemy",
+      "name": "Choso · 33_choso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.33_choso.heavy",
+      "category": "enemy",
+      "name": "Choso · 33_choso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.34_jogo.basic",
+      "category": "enemy",
+      "name": "Jogo · 34_jogo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.34_jogo.heavy",
+      "category": "enemy",
+      "name": "Jogo · 34_jogo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.35_mahoraga.basic",
+      "category": "enemy",
+      "name": "Mahoraga · 35_mahoraga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.35_mahoraga.special",
+      "category": "enemy",
+      "name": "Mahoraga · 35_mahoraga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 35,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.35_mahoraga.heavy",
+      "category": "enemy",
+      "name": "Mahoraga · 35_mahoraga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 35,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.36_haruta_shigemo.basic",
+      "category": "enemy",
+      "name": "Haruta Shigemo · 36_haruta_shigemo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.36_haruta_shigemo.heavy",
+      "category": "enemy",
+      "name": "Haruta Shigemo · 36_haruta_shigemo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.37_dagon.basic",
+      "category": "enemy",
+      "name": "Dagon · 37_dagon",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.37_dagon.heavy",
+      "category": "enemy",
+      "name": "Dagon · 37_dagon",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.38_choso.basic",
+      "category": "enemy",
+      "name": "Choso · 38_choso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.38_choso.heavy",
+      "category": "enemy",
+      "name": "Choso · 38_choso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.39_jogo.basic",
+      "category": "enemy",
+      "name": "Jogo · 39_jogo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.39_jogo.heavy",
+      "category": "enemy",
+      "name": "Jogo · 39_jogo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.40_kenjaku.basic",
+      "category": "enemy",
+      "name": "Kenjaku · 40_kenjaku",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.40_kenjaku.special",
+      "category": "enemy",
+      "name": "Kenjaku · 40_kenjaku",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 40,
+      "animationId": "inimigo:jujutsu-kaisen:40:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.40_kenjaku.heavy",
+      "category": "enemy",
+      "name": "Kenjaku · 40_kenjaku",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 40,
+      "animationId": "inimigo:jujutsu-kaisen:40:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.41_reggie_star.basic",
+      "category": "enemy",
+      "name": "Reggie Star · 41_reggie_star",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.41_reggie_star.heavy",
+      "category": "enemy",
+      "name": "Reggie Star · 41_reggie_star",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.42_hajime_kashimo.basic",
+      "category": "enemy",
+      "name": "Hajime Kashimo · 42_hajime_kashimo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.42_hajime_kashimo.heavy",
+      "category": "enemy",
+      "name": "Hajime Kashimo · 42_hajime_kashimo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.43_hiromi_higuruma.basic",
+      "category": "enemy",
+      "name": "Hiromi Higuruma · 43_hiromi_higuruma",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.43_hiromi_higuruma.special",
+      "category": "enemy",
+      "name": "Hiromi Higuruma · 43_hiromi_higuruma",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 43,
+      "animationId": "inimigo:jujutsu-kaisen:43:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.43_hiromi_higuruma.heavy",
+      "category": "enemy",
+      "name": "Hiromi Higuruma · 43_hiromi_higuruma",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 43,
+      "animationId": "inimigo:jujutsu-kaisen:43:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.44_takako_uro.basic",
+      "category": "enemy",
+      "name": "Takako Uro · 44_takako_uro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.44_takako_uro.special",
+      "category": "enemy",
+      "name": "Takako Uro · 44_takako_uro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 44,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.44_takako_uro.heavy",
+      "category": "enemy",
+      "name": "Takako Uro · 44_takako_uro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 44,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.45_yorozu.basic",
+      "category": "enemy",
+      "name": "Yorozu · 45_yorozu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.45_yorozu.special",
+      "category": "enemy",
+      "name": "Yorozu · 45_yorozu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 45,
+      "animationId": "inimigo:jujutsu-kaisen:45:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.45_yorozu.heavy",
+      "category": "enemy",
+      "name": "Yorozu · 45_yorozu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 45,
+      "animationId": "inimigo:jujutsu-kaisen:45:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.46_reggie_star.basic",
+      "category": "enemy",
+      "name": "Reggie Star · 46_reggie_star",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.46_reggie_star.heavy",
+      "category": "enemy",
+      "name": "Reggie Star · 46_reggie_star",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.47_hajime_kashimo.basic",
+      "category": "enemy",
+      "name": "Hajime Kashimo · 47_hajime_kashimo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.47_hajime_kashimo.heavy",
+      "category": "enemy",
+      "name": "Hajime Kashimo · 47_hajime_kashimo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.48_hiromi_higuruma.basic",
+      "category": "enemy",
+      "name": "Hiromi Higuruma · 48_hiromi_higuruma",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.48_hiromi_higuruma.special",
+      "category": "enemy",
+      "name": "Hiromi Higuruma · 48_hiromi_higuruma",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 48,
+      "animationId": "inimigo:jujutsu-kaisen:48:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.48_hiromi_higuruma.heavy",
+      "category": "enemy",
+      "name": "Hiromi Higuruma · 48_hiromi_higuruma",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 48,
+      "animationId": "inimigo:jujutsu-kaisen:48:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.49_takako_uro.basic",
+      "category": "enemy",
+      "name": "Takako Uro · 49_takako_uro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.49_takako_uro.special",
+      "category": "enemy",
+      "name": "Takako Uro · 49_takako_uro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 49,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.49_takako_uro.heavy",
+      "category": "enemy",
+      "name": "Takako Uro · 49_takako_uro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 49,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.50_ryomen_sukuna.basic",
+      "category": "enemy",
+      "name": "Ryomen Sukuna · 50_ryomen_sukuna",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.50_ryomen_sukuna.special",
+      "category": "enemy",
+      "name": "Ryomen Sukuna · 50_ryomen_sukuna",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 50,
+      "animationId": "inimigo:jujutsu-kaisen:50:preparacao"
+    },
+    {
+      "id": "enemy.jujutsu_kaisen.50_ryomen_sukuna.heavy",
+      "category": "enemy",
+      "name": "Ryomen Sukuna · 50_ryomen_sukuna",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "jujutsu-kaisen",
+      "floor": 50,
+      "animationId": "inimigo:jujutsu-kaisen:50:pesado"
     }
   ]
 }

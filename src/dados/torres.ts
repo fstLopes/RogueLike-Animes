@@ -249,7 +249,11 @@ export const torres: Readonly<Record<IdDaTorre, Torre>> = {
   ...(Object.fromEntries(arcosDaTorre.map((d) => [d.id, montarTorre(d)])) as Record<Exclude<IdDaTorre, "classica">, Torre>),
 };
 
-export const idsDasTorres: readonly IdDaTorre[] = ["classica", "one-piece", "naruto", "demon-slayer", "dragon-ball"];
+/** Torre clássica primeiro e, depois, as torres de anime na ordem de src/dados/torres/conteudo.ts. */
+export const idsDasTorres: readonly IdDaTorre[] = ["classica", ...arcosDaTorre.map((d) => d.id)];
+
+/** Obras que têm torre própria (destaque no índice e conquistas de mestre). */
+export const obrasDasTorres: readonly string[] = arcosDaTorre.map((d) => d.obra);
 
 export function ehIdDeTorre(valor: unknown): valor is IdDaTorre {
   return typeof valor === "string" && (idsDasTorres as readonly string[]).includes(valor);

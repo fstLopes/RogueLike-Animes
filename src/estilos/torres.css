@@ -4,18 +4,21 @@
 .escolha-de-torre {
   display: grid;
   gap: 10px;
-  width: min(100%, 690px);
+  /* Cabem 5 cartas de 130px por linha (as que sobram ficam centralizadas embaixo). */
+  width: min(100%, 700px);
   margin: 0 auto;
 }
 /* Cartas compactas, quadradas e lado a lado: nome em cima, arte do chefe final
    no meio e a faixa "Subir" na cor da torre embaixo. */
 .torres-anime {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 130px));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
 }
 .carta-torre {
+  flex: 0 1 130px;
+  min-width: 0;
   --rarity: var(--cor-torre, var(--ouro));
   position: relative;
   overflow: hidden;
@@ -83,15 +86,12 @@
   color: #1a1206;
   text-shadow: 0 1px 0 #ffffff55;
 }
-@media (max-width: 900px) {
-  .torres-anime {
-    grid-template-columns: repeat(3, minmax(0, 130px));
-  }
-}
 @media (max-width: 520px) {
   .torres-anime {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
+  }
+  .carta-torre {
+    flex-basis: calc((100% - 16px) / 3);
   }
   .carta-torre .torre-nome {
     font-size: 12px;
@@ -219,6 +219,28 @@
 .arena.t-glicinia::before { box-shadow: 0 0 0 3px #ffe0f4, 0 0 26px 6px #ff8fd088, 0 0 90px 30px #ff8fd022; }
 .arena.t-chuva::before,
 .arena.t-guerra-ninja::before { box-shadow: 0 0 0 3px #f0e0ff, 0 0 26px 6px #c9a8ff88, 0 0 90px 30px #c9a8ff22; }
+
+/* ---- Cenários: Jujutsu Kaisen ---- */
+.arena.t-escola {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #9d6bff30, transparent 46%), repeating-linear-gradient(90deg, transparent 0 58px, #ffffff06 59px 62px), linear-gradient(150deg, #161a2e, #1e2038 55%, #241a34);
+}
+.arena.t-kyoto {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff9ab830, transparent 48%), linear-gradient(150deg, #10221c, #1a2a26 55%, #261a2e);
+}
+.arena.t-inventario {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #9fe8ff2e, transparent 46%), linear-gradient(150deg, #0e2232, #16303e 55%, #1e2236);
+}
+.arena.t-shibuya {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(90deg, transparent 0 30px, #ff3b5c0a 31px 33px), radial-gradient(ellipse at 78% 24%, #ff3b5c2e, transparent 46%), linear-gradient(150deg, #12101e, #1c1426 55%, #26141e);
+}
+.arena.t-abate {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff3b5c3a, transparent 50%), linear-gradient(150deg, #2a0f18, #34121e 55%, #1c1226);
+}
+.arena.t-escola::before,
+.arena.t-inventario::before { box-shadow: 0 0 0 3px #e6dcff, 0 0 26px 6px #9d6bff88, 0 0 90px 30px #9d6bff22; }
+.arena.t-kyoto::before { box-shadow: 0 0 0 3px #ffe0ea, 0 0 26px 6px #ff9ab888, 0 0 90px 30px #ff9ab822; }
+.arena.t-shibuya::before,
+.arena.t-abate::before { box-shadow: 0 0 0 3px #ffd0d8, 0 0 26px 6px #ff3b5c88, 0 0 90px 30px #ff3b5c22; }
 
 /* ---- Ícones de item gerados ---- */
 .item-art.icone-expansao {

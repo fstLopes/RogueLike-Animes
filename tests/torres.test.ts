@@ -16,8 +16,8 @@ import { comandoEsperto } from "./ajudantes/jogador-esperto.ts";
 const torresDeAnime = idsDasTorres.filter((id) => id !== "classica");
 
 describe("estrutura das torres", () => {
-  test("quatro torres de anime com 50 andares e cinco arcos", () => {
-    assert.deepEqual(torresDeAnime, ["one-piece", "naruto", "demon-slayer", "dragon-ball"]);
+  test("torres de anime com 50 andares e cinco arcos", () => {
+    assert.deepEqual(torresDeAnime, ["one-piece", "naruto", "demon-slayer", "dragon-ball", "jujutsu-kaisen"]);
     for (const id of torresDeAnime) {
       const torre = torres[id];
       assert.equal(torre.total, 50);

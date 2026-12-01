@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { itensDoArsenal } from "../src/dados/arsenal/index.ts";
 import { catalogo } from "../src/dados/catalogo.ts";
 import { iconeIlustradoDoItem, retratoDoAndar } from "../src/dados/icones-ilustrados.ts";
-import { torres } from "../src/dados/torres.ts";
+import { idsDasTorres, torres } from "../src/dados/torres.ts";
 
 const PUBLICO = new URL("../public/", import.meta.url);
 const existe = (caminho: string) => existsSync(new URL(caminho.replace(/^\.\//, ""), PUBLICO));
@@ -20,7 +20,7 @@ const manifesto = JSON.parse(readFileSync(new URL("icones/manifesto.json", PUBLI
 
 test("cada ícone do manifesto existe e pertence ao item certo do catálogo", () => {
   const itens = Object.values(manifesto.itens);
-  assert.equal(itens.length, 221);
+  assert.equal(itens.length, 261);
   for (const m of itens) {
     const item = catalogo[m.chave];
     assert.ok(item, m.chave);
@@ -37,7 +37,7 @@ test("todo item das torres de anime tem ícone ilustrado", () => {
 });
 
 test("retratos: o inimigo do andar é o do manifesto e o arquivo existe", () => {
-  assert.equal(manifesto.inimigos.length, 120);
+  assert.equal(manifesto.inimigos.length, 150);
   for (const m of manifesto.inimigos) {
     assert.ok(existe("icones/" + m.arquivo), m.arquivo);
     for (const andar of m.andares) {
@@ -45,7 +45,7 @@ test("retratos: o inimigo do andar é o do manifesto e o arquivo existe", () => 
       assert.equal(retratoDoAndar(m.torre, andar), "./icones/" + m.arquivo, `${m.torre} ${andar}`);
     }
   }
-  for (const torre of ["one-piece", "naruto", "demon-slayer", "dragon-ball"] as const) {
+  for (const torre of idsDasTorres.filter((id) => id !== "classica")) {
     for (const andar of torres[torre].andares) assert.ok(existe(retratoDoAndar(torre, andar.numero)!), `${torre} ${andar.numero}`);
   }
 });
