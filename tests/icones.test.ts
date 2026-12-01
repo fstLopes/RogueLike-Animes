@@ -20,7 +20,7 @@ const manifesto = JSON.parse(readFileSync(new URL("icones/manifesto.json", PUBLI
 
 test("cada ícone do manifesto existe e pertence ao item certo do catálogo", () => {
   const itens = Object.values(manifesto.itens);
-  assert.equal(itens.length, 301);
+  assert.equal(itens.length, 341);
   for (const m of itens) {
     const item = catalogo[m.chave];
     assert.ok(item, m.chave);
@@ -37,7 +37,7 @@ test("todo item das torres de anime tem ícone ilustrado", () => {
 });
 
 test("retratos: o inimigo do andar é o do manifesto e o arquivo existe", () => {
-  assert.equal(manifesto.inimigos.length, 180);
+  assert.equal(manifesto.inimigos.length, 210);
   for (const m of manifesto.inimigos) {
     assert.ok(existe("icones/" + m.arquivo), m.arquivo);
     for (const andar of m.andares) {

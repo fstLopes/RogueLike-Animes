@@ -15,16 +15,16 @@
     "reactionRule": "Use a reação como parâmetro do efeito quando o motor fornecer esse resultado.",
     "implementation": "Os IDs enemy.* são pontos de integração para ações já presentes na lógica. O HTML atual não tem animação própria para cada inimigo."
   },
-  "total": 1084,
+  "total": 1236,
   "count": {
     "basic": 2,
-    "weapon": 85,
-    "power": 120,
-    "special": 36,
-    "weapon_skill": 42,
-    "form": 42,
-    "consumable": 29,
-    "enemy": 726,
+    "weapon": 95,
+    "power": 132,
+    "special": 41,
+    "weapon_skill": 48,
+    "form": 45,
+    "consumable": 33,
+    "enemy": 838,
     "reveal": 2
   },
   "animations": [
@@ -3854,6 +3854,394 @@
       "catalogKey": "bl_shun_shun",
       "item": "Shun Shun Rikka",
       "animationId": "consumivel:bl_shun_shun"
+    },
+    {
+      "id": "weapon.hx_vara_pesca.basic",
+      "category": "weapon",
+      "name": "Vara de Pesca do Gon",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_vara_pesca",
+      "item": "Vara de Pesca do Gon",
+      "damageType": "impact",
+      "animationId": "golpe:hx_vara_pesca"
+    },
+    {
+      "id": "weapon.hx_bokken.basic",
+      "category": "weapon",
+      "name": "Bokken de Kurapika",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_bokken",
+      "item": "Bokken de Kurapika",
+      "damageType": "impact",
+      "animationId": "golpe:hx_bokken"
+    },
+    {
+      "id": "weapon.hx_katana_nobunaga.basic",
+      "category": "weapon",
+      "name": "Katana de Nobunaga",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_katana_nobunaga",
+      "item": "Katana de Nobunaga",
+      "damageType": "cut",
+      "animationId": "golpe:hx_katana_nobunaga"
+    },
+    {
+      "id": "weapon.hx_ioio.basic",
+      "category": "weapon",
+      "name": "Ioiôs de Killua",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_ioio",
+      "item": "Ioiôs de Killua",
+      "damageType": "impact",
+      "animationId": "golpe:hx_ioio"
+    },
+    {
+      "id": "weapon.hx_ioio.ioios_de_50_kg",
+      "category": "weapon_skill",
+      "name": "Ioiôs de 50 kg",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_ioio",
+      "item": "Ioiôs de Killua",
+      "damageType": "impact",
+      "animationId": "habilidade:hx_ioio"
+    },
+    {
+      "id": "weapon.hx_cartas.basic",
+      "category": "weapon",
+      "name": "Cartas de Hisoka",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_cartas",
+      "item": "Cartas de Hisoka",
+      "damageType": "cut",
+      "animationId": "golpe:hx_cartas"
+    },
+    {
+      "id": "weapon.hx_cartas.corte_de_cartas",
+      "category": "weapon_skill",
+      "name": "Corte de Cartas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_cartas",
+      "item": "Cartas de Hisoka",
+      "damageType": "cut",
+      "animationId": "habilidade:hx_cartas"
+    },
+    {
+      "id": "weapon.hx_agulhas.basic",
+      "category": "weapon",
+      "name": "Agulhas de Illumi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_agulhas",
+      "item": "Agulhas de Illumi",
+      "damageType": "projectile",
+      "animationId": "golpe:hx_agulhas"
+    },
+    {
+      "id": "weapon.hx_agulhas.agulha_de_controle",
+      "category": "weapon_skill",
+      "name": "Agulha de Controle",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_agulhas",
+      "item": "Agulhas de Illumi",
+      "damageType": "shadow",
+      "animationId": "habilidade:hx_agulhas"
+    },
+    {
+      "id": "weapon.hx_correntes.basic",
+      "category": "weapon",
+      "name": "Correntes de Kurapika",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_correntes",
+      "item": "Correntes de Kurapika",
+      "damageType": "impact",
+      "animationId": "golpe:hx_correntes"
+    },
+    {
+      "id": "weapon.hx_correntes.corrente_do_juizo",
+      "category": "weapon_skill",
+      "name": "Corrente do Juízo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_correntes",
+      "item": "Correntes de Kurapika",
+      "damageType": "shadow",
+      "animationId": "habilidade:hx_correntes"
+    },
+    {
+      "id": "weapon.hx_guarda_chuva.basic",
+      "category": "weapon",
+      "name": "Guarda-chuva de Feitan",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_guarda_chuva",
+      "item": "Guarda-chuva de Feitan",
+      "damageType": "cut",
+      "animationId": "golpe:hx_guarda_chuva"
+    },
+    {
+      "id": "weapon.hx_guarda_chuva.sol_nascente",
+      "category": "weapon_skill",
+      "name": "Sol Nascente",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_guarda_chuva",
+      "item": "Guarda-chuva de Feitan",
+      "damageType": "fire",
+      "animationId": "habilidade:hx_guarda_chuva"
+    },
+    {
+      "id": "weapon.hx_facas_benz.basic",
+      "category": "weapon",
+      "name": "Facas de Benz",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_facas_benz",
+      "item": "Facas de Benz",
+      "damageType": "cut",
+      "animationId": "golpe:hx_facas_benz"
+    },
+    {
+      "id": "weapon.hx_cauda.basic",
+      "category": "weapon",
+      "name": "Cauda do Rei",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_cauda",
+      "item": "Cauda do Rei",
+      "damageType": "impact",
+      "animationId": "golpe:hx_cauda"
+    },
+    {
+      "id": "weapon.hx_cauda.golpe_do_rei",
+      "category": "weapon_skill",
+      "name": "Golpe do Rei",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_cauda",
+      "item": "Cauda do Rei",
+      "damageType": "impact",
+      "animationId": "habilidade:hx_cauda"
+    },
+    {
+      "id": "power.hx_eletricidade.choque",
+      "category": "power",
+      "name": "Choque",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_eletricidade",
+      "item": "Transmutação Elétrica",
+      "damageType": "energy",
+      "animationId": "habilidade:hx_eletricidade"
+    },
+    {
+      "id": "power.hx_hatsu.bola_de_nen",
+      "category": "power",
+      "name": "Bola de Nen",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_hatsu",
+      "item": "Emissão de Nen",
+      "damageType": "energy",
+      "animationId": "habilidade:hx_hatsu"
+    },
+    {
+      "id": "power.hx_jajanken.pedra",
+      "category": "power",
+      "name": "Pedra!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_jajanken",
+      "item": "Jajanken",
+      "damageType": "impact",
+      "animationId": "habilidade:hx_jajanken"
+    },
+    {
+      "id": "power.hx_doppel.garra_de_tigre_dupla",
+      "category": "power",
+      "name": "Garra de Tigre Dupla",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_doppel",
+      "item": "Duplo de Kastro",
+      "damageType": "cut",
+      "animationId": "habilidade:hx_doppel"
+    },
+    {
+      "id": "technique.hx_doppel.duplo",
+      "category": "special",
+      "name": "Duplo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_doppel",
+      "item": "Duplo de Kastro",
+      "animationId": "especial:hx_doppel"
+    },
+    {
+      "id": "power.hx_queimada.queimada_de_nen",
+      "category": "power",
+      "name": "Queimada de Nen",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_queimada",
+      "item": "Queimada de Razor",
+      "damageType": "energy",
+      "animationId": "habilidade:hx_queimada"
+    },
+    {
+      "id": "power.hx_godspeed.grito_trovejante",
+      "category": "power",
+      "name": "Grito Trovejante",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_godspeed",
+      "item": "Godspeed",
+      "damageType": "energy",
+      "animationId": "habilidade:hx_godspeed"
+    },
+    {
+      "id": "technique.hx_godspeed.velocidade_do_raio",
+      "category": "special",
+      "name": "Velocidade do Raio",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_godspeed",
+      "item": "Godspeed",
+      "animationId": "especial:hx_godspeed"
+    },
+    {
+      "id": "power.hx_bungee.bungee_gum",
+      "category": "power",
+      "name": "Bungee Gum",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_bungee",
+      "item": "Bungee Gum",
+      "damageType": "impact",
+      "animationId": "habilidade:hx_bungee"
+    },
+    {
+      "id": "technique.hx_bungee.textura_surpresa",
+      "category": "special",
+      "name": "Textura Surpresa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_bungee",
+      "item": "Bungee Gum",
+      "animationId": "especial:hx_bungee"
+    },
+    {
+      "id": "power.hx_big_bang.big_bang_impact",
+      "category": "power",
+      "name": "Big Bang Impact",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_big_bang",
+      "item": "Big Bang Impact",
+      "damageType": "impact",
+      "animationId": "habilidade:hx_big_bang"
+    },
+    {
+      "id": "power.hx_little_flower.little_flower",
+      "category": "power",
+      "name": "Little Flower",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_little_flower",
+      "item": "Little Flower",
+      "damageType": "fire",
+      "animationId": "habilidade:hx_little_flower"
+    },
+    {
+      "id": "power.hx_skill_hunter.tomo_do_ladrao",
+      "category": "power",
+      "name": "Tomo do Ladrão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_skill_hunter",
+      "item": "Ladrão Habilidoso",
+      "damageType": "shadow",
+      "animationId": "habilidade:hx_skill_hunter"
+    },
+    {
+      "id": "technique.hx_skill_hunter.roubar_tecnica",
+      "category": "special",
+      "name": "Roubar Técnica",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_skill_hunter",
+      "item": "Ladrão Habilidoso",
+      "animationId": "especial:hx_skill_hunter"
+    },
+    {
+      "id": "power.hx_terpsichora.garra_de_pitou",
+      "category": "power",
+      "name": "Garra de Pitou",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_terpsichora",
+      "item": "Terpsichora",
+      "damageType": "cut",
+      "animationId": "habilidade:hx_terpsichora"
+    },
+    {
+      "id": "form.hx_terpsichora.terpsichora",
+      "category": "form",
+      "name": "Terpsichora",
+      "trigger": "Forma ativada",
+      "catalogKey": "hx_terpsichora",
+      "item": "Terpsichora",
+      "animationId": "forma:terpsichora"
+    },
+    {
+      "id": "power.hx_hyakushiki.palma_da_quinta_mao",
+      "category": "power",
+      "name": "Palma da Quinta Mão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_hyakushiki",
+      "item": "Cem Tipos de Kannon",
+      "damageType": "impact",
+      "animationId": "habilidade:hx_hyakushiki"
+    },
+    {
+      "id": "technique.hx_hyakushiki.bodhisattva",
+      "category": "special",
+      "name": "Bodhisattva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "hx_hyakushiki",
+      "item": "Cem Tipos de Kannon",
+      "animationId": "especial:hx_hyakushiki"
+    },
+    {
+      "id": "form.hx_olhos_escarlates.emperor_time",
+      "category": "form",
+      "name": "Emperor Time",
+      "trigger": "Forma ativada",
+      "catalogKey": "hx_olhos_escarlates",
+      "item": "Olhos Escarlates",
+      "animationId": "forma:emperor-time"
+    },
+    {
+      "id": "form.hx_gon_adulto.gon_adulto",
+      "category": "form",
+      "name": "Gon Adulto",
+      "trigger": "Forma ativada",
+      "catalogKey": "hx_gon_adulto",
+      "item": "Promessa de Gon",
+      "animationId": "forma:gon-adulto"
+    },
+    {
+      "id": "consumable.hx_chocorobot.use",
+      "category": "consumable",
+      "name": "Chocorobô",
+      "trigger": "Consumível usado",
+      "catalogKey": "hx_chocorobot",
+      "item": "Chocorobô",
+      "animationId": "consumivel:hx_chocorobot"
+    },
+    {
+      "id": "consumable.hx_suco_tonpa.use",
+      "category": "consumable",
+      "name": "Suco do Tonpa",
+      "trigger": "Consumível usado",
+      "catalogKey": "hx_suco_tonpa",
+      "item": "Suco do Tonpa",
+      "animationId": "consumivel:hx_suco_tonpa"
+    },
+    {
+      "id": "consumable.hx_ovo.use",
+      "category": "consumable",
+      "name": "Ovo da Montanha Split",
+      "trigger": "Consumível usado",
+      "catalogKey": "hx_ovo",
+      "item": "Ovo da Montanha Split",
+      "animationId": "consumivel:hx_ovo"
+    },
+    {
+      "id": "consumable.hx_carta_anjo.use",
+      "category": "consumable",
+      "name": "Carta: Sopro do Arcanjo",
+      "trigger": "Consumível usado",
+      "catalogKey": "hx_carta_anjo",
+      "item": "Carta: Sopro do Arcanjo",
+      "animationId": "consumivel:hx_carta_anjo"
     },
     {
       "id": "enemy.one_piece.01_alvida.basic",
@@ -9992,6 +10380,1014 @@
       "tower": "bleach",
       "floor": 50,
       "animationId": "inimigo:bleach:50:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.01_macaco_impostor.basic",
+      "category": "enemy",
+      "name": "Macaco Impostor · 01_macaco_impostor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.01_macaco_impostor.heavy",
+      "category": "enemy",
+      "name": "Macaco Impostor · 01_macaco_impostor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.02_tonpa.basic",
+      "category": "enemy",
+      "name": "Tonpa · 02_tonpa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.02_tonpa.heavy",
+      "category": "enemy",
+      "name": "Tonpa · 02_tonpa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.03_geretta.basic",
+      "category": "enemy",
+      "name": "Geretta · 03_geretta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.03_geretta.heavy",
+      "category": "enemy",
+      "name": "Geretta · 03_geretta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.04_bodoro.basic",
+      "category": "enemy",
+      "name": "Bodoro · 04_bodoro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.04_bodoro.heavy",
+      "category": "enemy",
+      "name": "Bodoro · 04_bodoro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.05_hanzo.basic",
+      "category": "enemy",
+      "name": "Hanzo · 05_hanzo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.05_hanzo.special",
+      "category": "enemy",
+      "name": "Hanzo · 05_hanzo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 5,
+      "animationId": "inimigo:hunter-x-hunter:5:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.05_hanzo.heavy",
+      "category": "enemy",
+      "name": "Hanzo · 05_hanzo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 5,
+      "animationId": "inimigo:hunter-x-hunter:5:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.06_macaco_impostor.basic",
+      "category": "enemy",
+      "name": "Macaco Impostor · 06_macaco_impostor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.06_macaco_impostor.heavy",
+      "category": "enemy",
+      "name": "Macaco Impostor · 06_macaco_impostor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.07_tonpa.basic",
+      "category": "enemy",
+      "name": "Tonpa · 07_tonpa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.07_tonpa.heavy",
+      "category": "enemy",
+      "name": "Tonpa · 07_tonpa",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.08_geretta.basic",
+      "category": "enemy",
+      "name": "Geretta · 08_geretta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.08_geretta.heavy",
+      "category": "enemy",
+      "name": "Geretta · 08_geretta",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.09_bodoro.basic",
+      "category": "enemy",
+      "name": "Bodoro · 09_bodoro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.09_bodoro.heavy",
+      "category": "enemy",
+      "name": "Bodoro · 09_bodoro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.10_illumi_zoldyck.basic",
+      "category": "enemy",
+      "name": "Illumi Zoldyck · 10_illumi_zoldyck",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.10_illumi_zoldyck.special",
+      "category": "enemy",
+      "name": "Illumi Zoldyck · 10_illumi_zoldyck",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 10,
+      "animationId": "inimigo:hunter-x-hunter:10:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.10_illumi_zoldyck.heavy",
+      "category": "enemy",
+      "name": "Illumi Zoldyck · 10_illumi_zoldyck",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 10,
+      "animationId": "inimigo:hunter-x-hunter:10:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.11_lutador_do_200_andar.basic",
+      "category": "enemy",
+      "name": "Lutador do 200º Andar · 11_lutador_do_200_andar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.11_lutador_do_200_andar.heavy",
+      "category": "enemy",
+      "name": "Lutador do 200º Andar · 11_lutador_do_200_andar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.12_gido.basic",
+      "category": "enemy",
+      "name": "Gido · 12_gido",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.12_gido.heavy",
+      "category": "enemy",
+      "name": "Gido · 12_gido",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.13_riehlvelt.basic",
+      "category": "enemy",
+      "name": "Riehlvelt · 13_riehlvelt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.13_riehlvelt.heavy",
+      "category": "enemy",
+      "name": "Riehlvelt · 13_riehlvelt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.14_sadaso.basic",
+      "category": "enemy",
+      "name": "Sadaso · 14_sadaso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.14_sadaso.heavy",
+      "category": "enemy",
+      "name": "Sadaso · 14_sadaso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.15_kastro.basic",
+      "category": "enemy",
+      "name": "Kastro · 15_kastro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.15_kastro.special",
+      "category": "enemy",
+      "name": "Kastro · 15_kastro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 15,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.15_kastro.heavy",
+      "category": "enemy",
+      "name": "Kastro · 15_kastro",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 15,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.16_lutador_do_200_andar.basic",
+      "category": "enemy",
+      "name": "Lutador do 200º Andar · 16_lutador_do_200_andar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.16_lutador_do_200_andar.heavy",
+      "category": "enemy",
+      "name": "Lutador do 200º Andar · 16_lutador_do_200_andar",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.17_gido.basic",
+      "category": "enemy",
+      "name": "Gido · 17_gido",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.17_gido.heavy",
+      "category": "enemy",
+      "name": "Gido · 17_gido",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.18_riehlvelt.basic",
+      "category": "enemy",
+      "name": "Riehlvelt · 18_riehlvelt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.18_riehlvelt.heavy",
+      "category": "enemy",
+      "name": "Riehlvelt · 18_riehlvelt",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.19_sadaso.basic",
+      "category": "enemy",
+      "name": "Sadaso · 19_sadaso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.19_sadaso.heavy",
+      "category": "enemy",
+      "name": "Sadaso · 19_sadaso",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.20_hisoka.basic",
+      "category": "enemy",
+      "name": "Hisoka · 20_hisoka",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.20_hisoka.special",
+      "category": "enemy",
+      "name": "Hisoka · 20_hisoka",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 20,
+      "animationId": "inimigo:hunter-x-hunter:20:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.20_hisoka.heavy",
+      "category": "enemy",
+      "name": "Hisoka · 20_hisoka",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 20,
+      "animationId": "inimigo:hunter-x-hunter:20:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.21_nobunaga.basic",
+      "category": "enemy",
+      "name": "Nobunaga · 21_nobunaga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.21_nobunaga.heavy",
+      "category": "enemy",
+      "name": "Nobunaga · 21_nobunaga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.22_phinks.basic",
+      "category": "enemy",
+      "name": "Phinks · 22_phinks",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.22_phinks.heavy",
+      "category": "enemy",
+      "name": "Phinks · 22_phinks",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.23_franklin.basic",
+      "category": "enemy",
+      "name": "Franklin · 23_franklin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.23_franklin.heavy",
+      "category": "enemy",
+      "name": "Franklin · 23_franklin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.24_feitan.basic",
+      "category": "enemy",
+      "name": "Feitan · 24_feitan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.24_feitan.heavy",
+      "category": "enemy",
+      "name": "Feitan · 24_feitan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.25_uvogin.basic",
+      "category": "enemy",
+      "name": "Uvogin · 25_uvogin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.25_uvogin.special",
+      "category": "enemy",
+      "name": "Uvogin · 25_uvogin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 25,
+      "animationId": "inimigo:hunter-x-hunter:25:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.25_uvogin.heavy",
+      "category": "enemy",
+      "name": "Uvogin · 25_uvogin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 25,
+      "animationId": "inimigo:hunter-x-hunter:25:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.26_nobunaga.basic",
+      "category": "enemy",
+      "name": "Nobunaga · 26_nobunaga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.26_nobunaga.heavy",
+      "category": "enemy",
+      "name": "Nobunaga · 26_nobunaga",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.27_phinks.basic",
+      "category": "enemy",
+      "name": "Phinks · 27_phinks",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.27_phinks.heavy",
+      "category": "enemy",
+      "name": "Phinks · 27_phinks",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.28_franklin.basic",
+      "category": "enemy",
+      "name": "Franklin · 28_franklin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.28_franklin.heavy",
+      "category": "enemy",
+      "name": "Franklin · 28_franklin",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.29_feitan.basic",
+      "category": "enemy",
+      "name": "Feitan · 29_feitan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.29_feitan.heavy",
+      "category": "enemy",
+      "name": "Feitan · 29_feitan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.30_chrollo_lucilfer.basic",
+      "category": "enemy",
+      "name": "Chrollo Lucilfer · 30_chrollo_lucilfer",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.30_chrollo_lucilfer.special",
+      "category": "enemy",
+      "name": "Chrollo Lucilfer · 30_chrollo_lucilfer",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 30,
+      "animationId": "inimigo:hunter-x-hunter:30:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.30_chrollo_lucilfer.heavy",
+      "category": "enemy",
+      "name": "Chrollo Lucilfer · 30_chrollo_lucilfer",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 30,
+      "animationId": "inimigo:hunter-x-hunter:30:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.31_bara.basic",
+      "category": "enemy",
+      "name": "Bara · 31_bara",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.31_bara.heavy",
+      "category": "enemy",
+      "name": "Bara · 31_bara",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.32_sub.basic",
+      "category": "enemy",
+      "name": "Sub · 32_sub",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.32_sub.heavy",
+      "category": "enemy",
+      "name": "Sub · 32_sub",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.33_bopobo.basic",
+      "category": "enemy",
+      "name": "Bopobo · 33_bopobo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.33_bopobo.heavy",
+      "category": "enemy",
+      "name": "Bopobo · 33_bopobo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.34_pirata_de_greed_island.basic",
+      "category": "enemy",
+      "name": "Pirata de Greed Island · 34_pirata_de_greed_island",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.34_pirata_de_greed_island.heavy",
+      "category": "enemy",
+      "name": "Pirata de Greed Island · 34_pirata_de_greed_island",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.35_razor.basic",
+      "category": "enemy",
+      "name": "Razor · 35_razor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.35_razor.special",
+      "category": "enemy",
+      "name": "Razor · 35_razor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 35,
+      "animationId": "inimigo:hunter-x-hunter:35:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.35_razor.heavy",
+      "category": "enemy",
+      "name": "Razor · 35_razor",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 35,
+      "animationId": "inimigo:hunter-x-hunter:35:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.36_bara.basic",
+      "category": "enemy",
+      "name": "Bara · 36_bara",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.36_bara.heavy",
+      "category": "enemy",
+      "name": "Bara · 36_bara",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.37_sub.basic",
+      "category": "enemy",
+      "name": "Sub · 37_sub",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.37_sub.heavy",
+      "category": "enemy",
+      "name": "Sub · 37_sub",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.38_bopobo.basic",
+      "category": "enemy",
+      "name": "Bopobo · 38_bopobo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.38_bopobo.heavy",
+      "category": "enemy",
+      "name": "Bopobo · 38_bopobo",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.39_pirata_de_greed_island.basic",
+      "category": "enemy",
+      "name": "Pirata de Greed Island · 39_pirata_de_greed_island",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.39_pirata_de_greed_island.heavy",
+      "category": "enemy",
+      "name": "Pirata de Greed Island · 39_pirata_de_greed_island",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.40_genthru.basic",
+      "category": "enemy",
+      "name": "Genthru · 40_genthru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.40_genthru.special",
+      "category": "enemy",
+      "name": "Genthru · 40_genthru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 40,
+      "animationId": "inimigo:hunter-x-hunter:40:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.40_genthru.heavy",
+      "category": "enemy",
+      "name": "Genthru · 40_genthru",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 40,
+      "animationId": "inimigo:hunter-x-hunter:40:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.41_cheetu.basic",
+      "category": "enemy",
+      "name": "Cheetu · 41_cheetu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.41_cheetu.special",
+      "category": "enemy",
+      "name": "Cheetu · 41_cheetu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 41,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.41_cheetu.heavy",
+      "category": "enemy",
+      "name": "Cheetu · 41_cheetu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.42_zazan.basic",
+      "category": "enemy",
+      "name": "Zazan · 42_zazan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.42_zazan.heavy",
+      "category": "enemy",
+      "name": "Zazan · 42_zazan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.43_shaiapouf.basic",
+      "category": "enemy",
+      "name": "Shaiapouf · 43_shaiapouf",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.43_shaiapouf.heavy",
+      "category": "enemy",
+      "name": "Shaiapouf · 43_shaiapouf",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 43,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.44_menthuthuyoupi.basic",
+      "category": "enemy",
+      "name": "Menthuthuyoupi · 44_menthuthuyoupi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.44_menthuthuyoupi.heavy",
+      "category": "enemy",
+      "name": "Menthuthuyoupi · 44_menthuthuyoupi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 44,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.45_neferpitou.basic",
+      "category": "enemy",
+      "name": "Neferpitou · 45_neferpitou",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.45_neferpitou.special",
+      "category": "enemy",
+      "name": "Neferpitou · 45_neferpitou",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 45,
+      "animationId": "inimigo:hunter-x-hunter:45:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.45_neferpitou.heavy",
+      "category": "enemy",
+      "name": "Neferpitou · 45_neferpitou",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 45,
+      "animationId": "inimigo:hunter-x-hunter:45:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.46_cheetu.basic",
+      "category": "enemy",
+      "name": "Cheetu · 46_cheetu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.46_cheetu.special",
+      "category": "enemy",
+      "name": "Cheetu · 46_cheetu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 46,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.46_cheetu.heavy",
+      "category": "enemy",
+      "name": "Cheetu · 46_cheetu",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.47_zazan.basic",
+      "category": "enemy",
+      "name": "Zazan · 47_zazan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.47_zazan.heavy",
+      "category": "enemy",
+      "name": "Zazan · 47_zazan",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.48_shaiapouf.basic",
+      "category": "enemy",
+      "name": "Shaiapouf · 48_shaiapouf",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.48_shaiapouf.heavy",
+      "category": "enemy",
+      "name": "Shaiapouf · 48_shaiapouf",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 48,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.49_menthuthuyoupi.basic",
+      "category": "enemy",
+      "name": "Menthuthuyoupi · 49_menthuthuyoupi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.49_menthuthuyoupi.heavy",
+      "category": "enemy",
+      "name": "Menthuthuyoupi · 49_menthuthuyoupi",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 49,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.50_meruem.basic",
+      "category": "enemy",
+      "name": "Meruem · 50_meruem",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.50_meruem.special",
+      "category": "enemy",
+      "name": "Meruem · 50_meruem",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 50,
+      "animationId": "inimigo:hunter-x-hunter:50:preparacao"
+    },
+    {
+      "id": "enemy.hunter_x_hunter.50_meruem.heavy",
+      "category": "enemy",
+      "name": "Meruem · 50_meruem",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "hunter-x-hunter",
+      "floor": 50,
+      "animationId": "inimigo:hunter-x-hunter:50:pesado"
     }
   ]
 }
