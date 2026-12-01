@@ -504,14 +504,6 @@ button.carta-indice:focus-visible {
   color: var(--texto-2);
   letter-spacing: 0.2em;
 }
-.acoes-menu {
-  display: flex;
-  justify-content: center;
-}
-.botao-indice b {
-  margin-left: 6px;
-  color: var(--ouro);
-}
 .indice-itens .bag-tab[aria-pressed="true"] {
   border-color: var(--ouro);
   color: var(--ouro);

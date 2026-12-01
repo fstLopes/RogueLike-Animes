@@ -29,6 +29,16 @@ html {
 }
 
 /* ---------- Tela de título ---------- */
+/* Na tela inicial, logo, "Continuar" e cartas ficam direto sobre o fundo da página, sem painel. */
+.stage[data-tela="titulo"] {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.tela-final.titulo {
+  background: none;
+}
 .titulo .logo-cena {
   display: none;
 }

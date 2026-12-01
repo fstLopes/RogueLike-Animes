@@ -2,7 +2,6 @@ import { tiposDeSala } from "../../dados/andares.ts";
 import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
 import { NOMES_DE_SALA, iconeDeSala, type TipoVisualDeSala } from "../icones-de-sala.ts";
 import { catalogo, nomesDosSlots, raridades } from "../../dados/catalogo.ts";
-import { itensDoArsenal } from "../../dados/arsenal/index.ts";
 import { andarDaTorre, idsDasTorres, rotasDaPartida, salasDoAndar as salasPrevistas, torreDe, torres } from "../../dados/torres.ts";
 import type { EstadoDaPartida, ItemDoInventario, TipoDeSala } from "../../dominio/tipos.ts";
 import { dadosDoItem, danoDaMelhoria, precoNaLoja } from "../../motor/consultas.ts";
@@ -212,14 +211,6 @@ export function telaDoMenu(estado: EstadoDaPartida): string {
     `<div class="escolha-de-torre" role="group" aria-label="${continuar ? "Começar uma jornada nova" : "Escolha a torre"}">` +
     (continuar ? `<span class="eyebrow centro">Ou comece uma jornada nova</span>` : "") +
     `<div class="torres-anime">${[...deAnime, "classica" as const].map(cartaDaTorre).join("")}</div></div>` +
-    `<div class="acoes-menu">${botao(
-      "abrir-indice",
-      null,
-      `<span aria-hidden="true">▦</span> Índice de itens <b>${estado.colecao.filter((c) => catalogo[c]).length}/${Object.keys(catalogo).length}</b>`,
-      "button secundario grande botao-indice",
-    )}</div>` +
-    `<ul class="fatos-titulo"><li><strong>${idsDasTorres.length}</strong> torres</li><li><strong>${deAnime.length * 50 + torres.classica.total}</strong> andares</li><li><strong>${Object.keys(catalogo).length}</strong> itens</li><li><strong>${itensDoArsenal.length}</strong> novos nas torres de anime</li></ul>` +
-    `<p class="help centro">Você começa sem equipamento. No modo Normal, vida e energia são restauradas antes de cada luta. Nas torres de anime, os itens daquele anime aparecem com mais frequência.</p>` +
     `</section>`
   );
 }
