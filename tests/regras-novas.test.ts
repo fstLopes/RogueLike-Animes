@@ -161,5 +161,12 @@ describe("mochila e índice (interface)", () => {
     assert.equal((html.match(/carta-indice obtido/g) ?? []).length, 2);
     assert.equal((html.match(/carta-indice faltando/g) ?? []).length, Object.keys(catalogo).length - 2);
     assert.match(html, /2 de \d+ itens obtidos/);
+    assert.match(html, /role="progressbar"[^>]*aria-valuenow="2"/);
+    assert.ok(!html.match(/carta-indice faltando[^]*?<\/article>/)![0].includes("background-position"), "item faltando não mostra a arte");
+  });
+  test("Super Saiyajin usa o ícone da aura dourada, não o olho roxo do Haki", async () => {
+    const { recorteDoIcone } = await import("../src/dados/arte.ts");
+    assert.deepEqual(recorteDoIcone("super"), { folha: "base", quadro: 12 });
+    assert.notDeepEqual(recorteDoIcone("super"), recorteDoIcone("haki"));
   });
 });
