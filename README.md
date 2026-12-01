@@ -3,6 +3,19 @@
 Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
 rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
 
+## Novidades da v2.5 · regras de combate
+
+- **Melhoria de armas e poderes:** cada nível soma 25% do dano base do golpe, até +4
+  (+100%). Armaduras seguem com +2 de defesa por nível, sem limite.
+- **Defender** também cura 10% da vida máxima.
+- **Vida e energia pela defesa:** a defesa dos itens equipados agora conta junto com a dos
+  pontos (cada 2 de defesa = +10 de vida e +3 de energia máximas).
+- **5 passivas** equipadas ao mesmo tempo.
+- **Energia do golpe pela raridade da arma:** Comum 2, Rara 3, Épica 4, Lendária 5, Mítica 6.
+- **Transformar:** imune ao inimigo naquele turno e cura 30% da vida máxima.
+- Inimigos das torres de 50 andares reajustados para compensar as curas.
+- Os filtros do índice de itens não afetam mais a mochila.
+
 ## Novidades da v2.4 · identidade "Eclipse Astral"
 
 - **Marca nova:** símbolo da torre dentro do eclipse, logo horizontal (cabeçalho),

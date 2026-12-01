@@ -12,6 +12,23 @@ export interface Regras {
   formasSimultaneas: number;
   /** Chance de crítico e de esquiva dos itens (Haki da Observação, Byakugan…). */
   criticoEEsquiva: boolean;
+  /** Quantas passivas podem ficar equipadas ao mesmo tempo. */
+  espacosDePassiva: number;
+  /**
+   * Melhoria de armas e poderes: fração do dano base por nível (0 = regra original,
+   * +2 de dano fixo por nível, sem limite) e o nível máximo.
+   */
+  melhoriaPorNivel: number;
+  melhoriaMaxima: number;
+  /** A defesa dos itens também conta como pontos de defesa para vida e energia máximas. */
+  defesaDosItensDaVida: boolean;
+  /** Fração da vida máxima recuperada ao defender. */
+  curaAoDefender: number;
+  /** Energia a mais que um golpe de arma recupera por nível de raridade (Comum = 0). */
+  energiaPorRaridade: number;
+  /** Ao se transformar: fica imune ao inimigo naquele turno e recupera esta fração da vida. */
+  imuneAoTransformar: boolean;
+  curaAoTransformar: number;
 }
 
 export const REGRAS_ATUAIS: Readonly<Regras> = {
@@ -20,6 +37,14 @@ export const REGRAS_ATUAIS: Readonly<Regras> = {
   espacosDePoder: 3,
   formasSimultaneas: 2,
   criticoEEsquiva: true,
+  espacosDePassiva: 5,
+  melhoriaPorNivel: 0.25,
+  melhoriaMaxima: 4,
+  defesaDosItensDaVida: true,
+  curaAoDefender: 0.1,
+  energiaPorRaridade: 1,
+  imuneAoTransformar: true,
+  curaAoTransformar: 0.3,
 };
 
 export const REGRAS_ORIGINAIS: Readonly<Regras> = {
@@ -28,6 +53,14 @@ export const REGRAS_ORIGINAIS: Readonly<Regras> = {
   espacosDePoder: 1,
   formasSimultaneas: 1,
   criticoEEsquiva: false,
+  espacosDePassiva: 3,
+  melhoriaPorNivel: 0,
+  melhoriaMaxima: Number.POSITIVE_INFINITY,
+  defesaDosItensDaVida: false,
+  curaAoDefender: 0,
+  energiaPorRaridade: 0,
+  imuneAoTransformar: false,
+  curaAoTransformar: 0,
 };
 
 let atuais: Readonly<Regras> = REGRAS_ATUAIS;

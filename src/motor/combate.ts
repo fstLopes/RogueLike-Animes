@@ -28,8 +28,7 @@ import {
   maestria,
   podeUsar,
   regeneracaoPorTurno,
-  todosEquipados,
-} from "./consultas.ts";
+  todosEquipados, danoDaMelhoria, energiaDoGolpe } from "./consultas.ts";
 import { MULTIPLICADOR_DO_CRITICO, regras } from "./regras.ts";
 
 /** Poder que invoca a sombra do último inimigo derrotado (Solo Leveling). */
@@ -92,6 +91,19 @@ interface AcaoInterna extends AcaoDeCombate {
   executar: (estado: EstadoDaPartida, eventos: EventoDoTurno[]) => void;
 }
 
+/** Recupera uma fração da vida máxima (defender, transformar). */
+function curarFracao(estado: EstadoDaPartida, fracao: number, eventos: EventoDoTurno[]): void {
+  const batalha = estado.batalha;
+  if (!batalha || fracao <= 0) return;
+  const maximo = atributos(estado).pv;
+  const antes = batalha.pv;
+  batalha.pv = Math.min(maximo, batalha.pv + Math.round(maximo * fracao));
+  if (batalha.pv > antes) {
+    eventos.push({ tipo: "cura", pv: batalha.pv - antes, energia: 0 });
+    anotar(estado, "Você recuperou " + (batalha.pv - antes) + " de vida.");
+  }
+}
+
 function recarregar(estado: EstadoDaPartida, valor: number, eventos: EventoDoTurno[]): void {
   const batalha = estado.batalha;
   if (!batalha) return;
@@ -115,7 +127,7 @@ function golpear(estado: EstadoDaPartida, base: number, tipo: TipoDeDano, item: 
   let dano = base + atributos(estado).atk + bonusDasFormas(estado, "atk");
   if (item) {
     const e = efeitos(item);
-    dano += maestria(item) * 2 + item.melhoria * 2;
+    dano += maestria(item) * 2 + danoDaMelhoria(item, base);
     if (e.sequencia) {
       dano += batalha.combo * 2;
       batalha.combo = Math.min(3, batalha.combo + 1);
@@ -159,13 +171,20 @@ function acoesInternas(estado: EstadoDaPartida): AcaoInterna[] {
       id: "defender",
       animacaoId: "basico:defender",
       nome: "Defender",
-      detalhe: "Metade do dano · +" + ENERGIA_DA_DEFESA + " energia",
+      detalhe:
+        "Metade do dano · +" +
+        ENERGIA_DA_DEFESA +
+        " energia" +
+        (regras().curaAoDefender ? " · cura " + Math.round(regras().curaAoDefender * 100) + "% da vida" : ""),
       categoria: "basico",
       custo: 0,
       desativada: false,
       itemId: null,
       defende: true,
-      executar: (e, ev) => recarregar(e, ENERGIA_DA_DEFESA, ev),
+      executar: (e, ev) => {
+        recarregar(e, ENERGIA_DA_DEFESA, ev);
+        curarFracao(e, regras().curaAoDefender, ev);
+      },
     },
   ];
 
@@ -179,15 +198,16 @@ function acoesInternas(estado: EstadoDaPartida): AcaoInterna[] {
         id: "golpe:" + id,
         animacaoId: golpe.id,
         nome: dados.nome,
-        detalhe: golpe.dano + " de dano base",
+        detalhe: golpe.dano + " de dano base · +" + energiaDoGolpe(item) + " energia",
         categoria: "golpe",
         custo: 0,
         desativada: false,
         itemId: id,
         defende: false,
         executar: (est, ev) => {
-          golpear(est, golpe.dano, golpe.tipo, itemPorId(est, id) ?? null, ev);
-          recarregar(est, ENERGIA_DO_GOLPE, ev);
+          const atual = itemPorId(est, id) ?? null;
+          golpear(est, golpe.dano, golpe.tipo, atual, ev);
+          recarregar(est, atual ? energiaDoGolpe(atual) : ENERGIA_DO_GOLPE, ev);
         },
       });
     }
@@ -278,7 +298,13 @@ function acaoDeForma(estado: EstadoDaPartida, item: ItemDoInventario, forma: For
     id: "forma:" + id + ":" + forma.id,
     animacaoId: forma.id,
     nome: forma.nome,
-    detalhe: forma.custo + " energia · " + duracaoDaForma(estado) + " turnos de ação após ativar",
+    detalhe:
+      forma.custo +
+      " energia · " +
+      duracaoDaForma(estado) +
+      " turnos de ação após ativar" +
+      (regras().imuneAoTransformar ? " · imune no turno" : "") +
+      (regras().curaAoTransformar ? " · cura " + Math.round(regras().curaAoTransformar * 100) + "% da vida" : ""),
     categoria: "forma",
     custo: forma.custo,
     desativada: !!batalha && motivoDeFormaBloqueada(batalha, id) !== "",
@@ -296,6 +322,7 @@ function acaoDeForma(estado: EstadoDaPartida, item: ItemDoInventario, forma: For
       ev.push({ tipo: "formaAtivada", formaId: forma.id, turnos });
       ganharMaestria(est, itemPorId(est, id), ev);
       anotar(est, forma.nome + " ativado.");
+      curarFracao(est, regras().curaAoTransformar, ev);
     },
   };
 }
@@ -412,6 +439,10 @@ export function aplicarTurno(estado: EstadoDaPartida, acaoId: string, aleatorio:
     anotar(estado, "Você evitou a ação inimiga.");
     eventos.push({ tipo: "acaoInimigaEvitada", especialId: batalha.veu, intencao: proxima.tipo });
     batalha.veu = null;
+  } else if (proxima.dano && acao.categoria === "forma" && regras().imuneAoTransformar) {
+    eventos.push({ tipo: "acaoInimiga", animacaoId: animacaoDaIntencao(estado, proxima), intencao: proxima.tipo, danoBase: proxima.dano });
+    anotar(estado, "Imune durante a transformação: nenhum dano.");
+    eventos.push({ tipo: "danoNoJogador", valor: 0, bloqueado: false, absorvido: 0, pvRestante: batalha.pv, imune: true });
   } else if (proxima.dano && sorteDeEsquiva(estado, aleatorio)) {
     eventos.push({ tipo: "acaoInimiga", animacaoId: animacaoDaIntencao(estado, proxima), intencao: proxima.tipo, danoBase: proxima.dano });
     anotar(estado, "Você esquivou do ataque.");

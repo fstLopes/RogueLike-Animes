@@ -74,6 +74,10 @@ function mostrarResultadoDoJogador(c: Cena, eventos: EventoDoTurno[], estadoFina
 function mostrarDanoRecebido(c: Cena, eventos: EventoDoTurno[]): void {
   const dano = primeiro(eventos, "danoNoJogador");
   if (!dano) return;
+  if (dano.imune) {
+    void numero(c, c.heroiCentro, "IMUNE", "esquiva");
+    return;
+  }
   if (dano.esquivou) {
     void numero(c, c.heroiCentro, "ESQUIVOU", "esquiva");
     void c.d.animar(

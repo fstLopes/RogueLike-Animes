@@ -23,12 +23,19 @@ describe("dano", () => {
     assert.equal(estado.batalha!.energia, 10, "o estado original não muda");
   });
 
-  test("golpe de arma soma maestria e melhoria (2 por nível) e recupera 2 de energia", () => {
+  test("golpe de arma soma maestria e melhoria (25% do dano base por nível) e recupera energia pela raridade", () => {
     const estado = cenario({ itens: [{ chave: "wado", xp: 7, melhoria: 1 }] });
     estado.batalha!.energia = 5;
     const r = resolverTurno(estado, "golpe:" + idDoItem(estado, "wado"), rng);
-    assert.equal(eventosDo(r.eventos, "danoNoInimigo")[0]?.valor, 19 + 2 * 2 + 1 * 2);
-    assert.equal(r.estado.batalha!.energia, 7);
+    // Wado: 19 de dano base, maestria 2 (+4), melhoria +1 (25% de 19 = 5). Rara: 2 + 1 de energia.
+    assert.equal(eventosDo(r.eventos, "danoNoInimigo")[0]?.valor, 19 + 2 * 2 + 5);
+    assert.equal(r.estado.batalha!.energia, 5 + 3);
+  });
+
+  test("a melhoria de armas para em +4 (100% do dano base)", () => {
+    const estado = cenario({ itens: [{ chave: "wado", melhoria: 6 }] });
+    const r = resolverTurno(estado, "golpe:" + idDoItem(estado, "wado"), rng);
+    assert.equal(eventosDo(r.eventos, "danoNoInimigo")[0]?.valor, 19 + 19);
   });
 
   test("armas de sequência acumulam +2 por acerto até +6", () => {

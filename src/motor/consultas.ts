@@ -6,11 +6,12 @@ import { CRITICO_MAXIMO, ESQUIVA_MAXIMA, regras } from "./regras.ts";
 export const SLOTS_DE_ARMADURA: readonly SlotEquipavel[] = ["cabeca", "tronco", "calca", "pes"];
 export const SLOTS_COM_MAESTRIA: readonly string[] = ["arma", "poder", "passiva"];
 export const XP_MAXIMO_DO_ITEM = 15;
+/** Passivas das regras originais (as atuais vêm de regras().espacosDePassiva). */
 export const LIMITE_DE_PASSIVAS = 3;
 
 /** Espaços de cada slot: passivas 3, poderes 3 (1 nas regras originais), o resto 1. */
 export function espacosDoSlot(slot: SlotEquipavel): number {
-  return slot === "passiva" ? LIMITE_DE_PASSIVAS : slot === "poder" ? regras().espacosDePoder : 1;
+  return slot === "passiva" ? regras().espacosDePassiva : slot === "poder" ? regras().espacosDePoder : 1;
 }
 
 export function dadosDoItem(item: ItemDoInventario): Item {
@@ -53,11 +54,9 @@ export function podeUsar(estado: EstadoDaPartida, item: ItemDoInventario): boole
 
 export function atributos(estado: EstadoDaPartida): Atributos {
   const nivel = estado.nivel;
-  // Cada ponto gasto em defesa também dá vida e energia máximas.
-  const pontosDeDefesa = Math.floor(estado.bonus.def / 2);
   const s: Atributos = {
-    pv: 100 + (nivel - 1) * 9 + pontosDeDefesa * regras().pvPorPontoDeDefesa,
-    energia: 20 + (nivel - 1) * 2 + pontosDeDefesa * regras().energiaPorPontoDeDefesa,
+    pv: 100 + (nivel - 1) * 9,
+    energia: 20 + (nivel - 1) * 2,
     atk: nivel - 1 + estado.bonus.atk,
     def: estado.bonus.def,
     res: estado.bonus.res,
@@ -69,7 +68,29 @@ export function atributos(estado: EstadoDaPartida): Atributos {
     s.res += e.res ?? 0;
     if ((SLOTS_DE_ARMADURA as readonly string[]).includes(item.slot)) s.def += item.melhoria * 2;
   }
+  // Cada ponto de defesa (2 de defesa) dá vida e energia máximas. Nas regras atuais
+  // conta a defesa dos itens também; antes, só os pontos de atributo.
+  const pontosDeDefesa = Math.floor((regras().defesaDosItensDaVida ? s.def : estado.bonus.def) / 2);
+  s.pv += pontosDeDefesa * regras().pvPorPontoDeDefesa;
+  s.energia += pontosDeDefesa * regras().energiaPorPontoDeDefesa;
   return s;
+}
+
+/** Níveis de melhoria que contam (as regras atuais param em +4). */
+export function melhoriaEfetiva(item: ItemDoInventario): number {
+  return Math.min(item.melhoria, regras().melhoriaMaxima);
+}
+
+/** Dano extra da melhoria num golpe de `base` de dano: 25% da base por nível (antes, +2 por nível). */
+export function danoDaMelhoria(item: ItemDoInventario, base: number): number {
+  const nivel = melhoriaEfetiva(item);
+  const fracao = regras().melhoriaPorNivel;
+  return fracao > 0 ? Math.round(base * fracao * nivel) : nivel * 2;
+}
+
+/** Energia que o golpe da arma recupera: 2, +1 por nível de raridade nas regras atuais. */
+export function energiaDoGolpe(item: ItemDoInventario): number {
+  return 2 + definicao(item.chave).raridade * regras().energiaPorRaridade;
 }
 
 /** Turnos de ação de uma forma depois de ativada: 3 + 1 a cada 20 de Resistência, até 6. */

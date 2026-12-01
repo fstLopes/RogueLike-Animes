@@ -131,7 +131,7 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
   const equipados: EstadoDaPartida["equipados"] = {};
   for (const [slot, valorDoSlot] of Object.entries(objeto(o.equipados, "equipados"))) {
     if (!(SLOTS_EQUIPAVEIS as readonly string[]).includes(slot)) throw new SaveInvalido("slot de equipamento desconhecido.");
-    const idsDoSlot = lista(valorDoSlot, "equipados." + slot, slot === "passiva" || slot === "poder" ? 3 : 1).map((id) => inteiro(id, "equipados." + slot, 1));
+    const idsDoSlot = lista(valorDoSlot, "equipados." + slot, slot === "passiva" ? 5 : slot === "poder" ? 3 : 1).map((id) => inteiro(id, "equipados." + slot, 1));
     for (const id of idsDoSlot) {
       const item = itens.find((i) => i.id === id);
       if (!item || item.slot !== slot) throw new SaveInvalido(`equipados.${slot} aponta para item inválido.`);
