@@ -19,6 +19,7 @@ export interface DadosDaConta {
   status: StatusDaSincronizacao;
   usuario: string | null;
   servidorDisponivel: boolean;
+  contasOnline: boolean;
   modoDeAnimacao: ModoDeAnimacao;
   modoSalvo: ModoDeAnimacao | null;
   aviso: string | null;
@@ -32,10 +33,11 @@ export function telaDaConta(d: DadosDaConta): string {
       `<p>Conectado como <strong>${esc(d.usuario)}</strong>.</p>` +
       `<p class="status-save ${classe}">${esc(rotulo)}</p>` +
       `<div class="row-start">${botao("sincronizar", null, "Sincronizar agora")}${botao("sair-da-conta", null, "Sair da conta")}</div>`;
+  } else if (!d.contasOnline) {
+    conta = "";
   } else if (!d.servidorDisponivel) {
     conta =
-      `<p class="help">O servidor da conta não respondeu. O jogo continua salvando neste aparelho. ` +
-      `Para jogar online, rode a API (veja o README) e recarregue a página.</p>` +
+      `<p class="help">O servidor da conta não respondeu. O jogo continua salvando neste aparelho.</p>` +
       `<div class="row-start">${botao("tentar-servidor", null, "Tentar de novo")}</div>`;
   } else {
     conta =
@@ -77,8 +79,8 @@ export function telaDaConta(d: DadosDaConta): string {
     `<div class="bag-body painel-conta">` +
     (d.aviso ? `<p class="aviso" role="alert">${esc(d.aviso)}</p>` : "") +
     conflito +
-    `<section><h3>Conta online</h3>${conta}</section>` +
-    `<section><h3>Arquivo de save</h3><p class="help">Exporte para guardar uma cópia ou levar para outro navegador. ` +
+    (conta ? `<section><h3>Conta online</h3>${conta}</section>` : "") +
+    `<section><h3>Arquivo de save</h3><p class="help">${d.contasOnline ? "" : "Seu progresso fica salvo neste navegador. "}Exporte para guardar uma cópia ou levar para outro navegador. ` +
     `A importação aceita saves desta versão e o save do jogo original.</p>` +
     `<div class="row-start">${botao("exportar", null, "Exportar save (.json)", "button", d.estado.tela === "titulo")}` +
     `<label class="button arquivo">Importar save<input type="file" accept="application/json,.json" data-importar hidden></label></div></section>` +

@@ -208,7 +208,7 @@ export function telaDoMenu(estado: EstadoDaPartida): string {
     `<section class="tela-final titulo" aria-labelledby="titulo-final">` +
     `<div class="final-cena logo-cena" aria-hidden="true"><div class="linhas-velocidade"></div><span class="halo-titulo"></span></div>` +
     `<div class="final-texto"><h2 id="titulo-final" class="logo-titulo" tabindex="-1"><img src="./marca/logo-vertical.svg" alt="" width="320" height="292"><span class="sr-only">Torre do Eclipse</span></h2>` +
-    `<p>Escolha uma torre. Cada anime tem a sua: 50 andares em 5 arcos, com um chefe a cada 10.</p></div>` +
+    `</div>` +
     (continuar ? `<div class="escolha-de-torre">${cartaDeContinuar(estado)}</div>` : "") +
     `<div class="escolha-de-torre" role="group" aria-label="${continuar ? "Começar uma jornada nova" : "Escolha a torre"}">` +
     (continuar ? `<span class="eyebrow centro">Ou comece uma jornada nova</span>` : "") +

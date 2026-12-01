@@ -136,7 +136,7 @@
   --torre-2: #8e7cff;
 }
 [data-torre="one-piece"] {
-  --torre-1: #2b8fe0;
+  --torre-1: #e5483b;
   --torre-2: #d98a4e;
 }
 [data-torre="naruto"] {
@@ -144,12 +144,17 @@
   --torre-2: #3fb26c;
 }
 [data-torre="demon-slayer"] {
-  --torre-1: #5b5ff0;
+  --torre-1: #2fbf8a;
   --torre-2: #e0304a;
 }
 [data-torre="dragon-ball"] {
   --torre-1: #2f6bff;
   --torre-2: #ffc531;
+}
+
+/* O atributo hidden vence o display das classes (.button, .card…). */
+[hidden] {
+  display: none !important;
 }
 
 *,

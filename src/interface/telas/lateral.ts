@@ -68,10 +68,12 @@ export function painelLateral(estado: EstadoDaPartida, status: StatusDaSincroniz
       `<div class="atributo moedas"><small>Moedas</small><strong>${estado.moedas}</strong></div>` +
       `</div>${chancesDoHeroi(estado)}</section>`;
   }
-  html +=
-    `<section class="panel pad" aria-label="Torre"><div class="hud-titulo"><h3>${esc(comecou ? torreDe(estado).nome : "Torre")}</h3><span class="tag">${comecou ? `Andar ${estado.andar} de ${torreDe(estado).total}` : `${torreDe(estado).total} andares`}</span></div>` +
-    trilhaDaTorre(estado) +
-    `</section>`;
+  // No menu ainda não há torre escolhida: a trilha só aparece durante a jornada.
+  if (comecou)
+    html +=
+      `<section class="panel pad" aria-label="Torre"><div class="hud-titulo"><h3>${esc(torreDe(estado).nome)}</h3><span class="tag">Andar ${estado.andar} de ${torreDe(estado).total}</span></div>` +
+      trilhaDaTorre(estado) +
+      `</section>`;
   const { rotulo, classe } = descreverStatus(status, usuario);
   html +=
     `<section class="panel pad conta-resumo" aria-label="Save"><div class="hud-titulo" style="margin:0 0 8px"><h3>Save</h3>${usuario ? `<span class="tag">${esc(usuario)}</span>` : ""}</div>` +
