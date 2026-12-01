@@ -37,7 +37,29 @@ html {
   overflow: visible;
 }
 .tela-final.titulo {
+  gap: 14px;
+  padding: 4px 0 24px;
   background: none;
+}
+/* Tela inicial centralizada na página: uma coluna vazia à esquerda do mesmo tamanho da do
+   save, à direita, para o palco ficar no meio. Em telas menores, uma coluna só (save embaixo). */
+@media (min-width: 1200px) {
+  .layout:has(> .stage[data-tela="titulo"]) {
+    grid-template-columns: 260px minmax(0, 1fr) 260px;
+  }
+  .layout:has(> .stage[data-tela="titulo"]) > .stage {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .layout:has(> .stage[data-tela="titulo"]) > .side {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 1199px) {
+  .layout:has(> .stage[data-tela="titulo"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .titulo .logo-cena {
   display: none;
@@ -55,9 +77,9 @@ html {
   z-index: -1;
   left: 50%;
   top: 0;
-  width: min(80vw, 380px);
+  width: min(64vw, 250px);
   aspect-ratio: 1;
-  translate: -50% -12%;
+  translate: -50% -10%;
   border-radius: 50%;
   background: var(--halo-eclipse);
   opacity: 0.5;
@@ -66,7 +88,7 @@ html {
 }
 .logo-titulo img {
   display: block;
-  width: min(72vw, 320px);
+  width: min(52vw, 190px);
   height: auto;
   margin: 0 auto;
   filter: drop-shadow(0 10px 40px #8e7cff40);

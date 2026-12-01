@@ -4,16 +4,16 @@
 .escolha-de-torre {
   display: grid;
   gap: 10px;
-  width: min(100%, 980px);
+  width: min(100%, 690px);
   margin: 0 auto;
 }
 /* Cartas compactas, quadradas e lado a lado: nome em cima, arte do chefe final
    no meio e a faixa "Subir" na cor da torre embaixo. */
 .torres-anime {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 156px));
+  grid-template-columns: repeat(5, minmax(0, 130px));
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 .carta-torre {
   --rarity: var(--cor-torre, var(--ouro));
@@ -35,9 +35,9 @@
 .carta-torre .torre-nome {
   display: grid;
   place-items: center;
-  min-height: 48px;
-  padding: 8px 8px 6px;
-  font: 400 15px/1.05 var(--fonte-titulo);
+  min-height: 40px;
+  padding: 6px 6px 4px;
+  font: 400 13px/1.05 var(--fonte-titulo);
   letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--cor-torre);
@@ -46,7 +46,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  margin: 0 10px;
+  margin: 0 8px;
   border-radius: calc(var(--raio) - 4px);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--cor-torre) 40%, var(--borda));
@@ -63,13 +63,13 @@
   width: 64%;
   height: auto;
   aspect-ratio: 1;
-  font-size: 60px;
+  font-size: 48px;
 }
 .carta-torre .torre-subir {
   position: static;
-  margin-top: 10px;
-  padding: 8px 6px;
-  font: 400 15px/1 var(--fonte-titulo);
+  margin-top: 8px;
+  padding: 7px 6px;
+  font: 400 13px/1 var(--fonte-titulo);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
@@ -85,13 +85,16 @@
 }
 @media (max-width: 900px) {
   .torres-anime {
-    grid-template-columns: repeat(3, minmax(0, 156px));
+    grid-template-columns: repeat(3, minmax(0, 130px));
   }
 }
 @media (max-width: 520px) {
   .torres-anime {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .carta-torre .torre-nome {
+    font-size: 12px;
   }
 }
 
@@ -228,8 +231,8 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 10px 14px;
   text-align: left;
   border-color: var(--cor-torre);
   background:
@@ -254,7 +257,7 @@
   text-transform: uppercase;
 }
 .carta-continuar strong {
-  font: 800 22px/1.05 var(--fonte-titulo);
+  font: 800 18px/1.05 var(--fonte-titulo);
   color: var(--texto);
 }
 .carta-continuar .continuar-texto > span {
