@@ -7,6 +7,7 @@ import { basicos, consumiveis, golpeGenerico, golpesDeArma, habilidades } from "
 import { acoesInimigas, ativacaoDeEspeciais, evasivas } from "./inimigos.ts";
 import type { Cena } from "./cena.ts";
 import { acoesDaExpansao, inimigosDaExpansao } from "./expansao.ts";
+import { acoesDoArsenalAnimadas, evasivasDoArsenal, formasDoArsenalAnimadas, inimigosDasTorres } from "./arsenal.ts";
 
 export const registroDeAcoes: Readonly<Record<string, AnimacaoDeGolpe>> = {
   ...basicos,
@@ -15,11 +16,12 @@ export const registroDeAcoes: Readonly<Record<string, AnimacaoDeGolpe>> = {
   ...ativacaoDeEspeciais,
   ...consumiveis,
   ...acoesDaExpansao,
+  ...acoesDoArsenalAnimadas,
 };
 
-export const registroDeFormas: Readonly<Record<string, AnimacaoDeForma>> = animacoesDeForma;
-export const registroInimigo: Readonly<Record<string, AnimacaoInimiga>> = { ...acoesInimigas, ...inimigosDaExpansao };
-export const registroDeEvasivas: Readonly<Record<string, (c: Cena) => Promise<void>>> = evasivas;
+export const registroDeFormas: Readonly<Record<string, AnimacaoDeForma>> = { ...animacoesDeForma, ...formasDoArsenalAnimadas };
+export const registroInimigo: Readonly<Record<string, AnimacaoInimiga>> = { ...acoesInimigas, ...inimigosDaExpansao, ...inimigosDasTorres };
+export const registroDeEvasivas: Readonly<Record<string, (c: Cena) => Promise<void>>> = { ...evasivas, ...evasivasDoArsenal };
 
 export function animacaoDaAcao(id: string): AnimacaoDeGolpe {
   return registroDeAcoes[id] ?? golpeGenerico;

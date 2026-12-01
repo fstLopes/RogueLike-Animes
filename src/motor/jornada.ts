@@ -1,8 +1,7 @@
 // Fluxo da jornada: salas, rotas, eventos, loja, descanso e o despachante de comandos.
-import { TOTAL_DE_ANDARES, rotas } from "../dados/andares.ts";
 import { catalogo } from "../dados/catalogo.ts";
-import { inimigoDoAndar } from "../dados/inimigos.ts";
-import type { Aleatorio, Comando, EstadoDaPartida, EventoDoTurno, ResultadoDoTurno, TipoDeSala } from "../dominio/tipos.ts";
+import { andarDaTorre, inimigoDaPartida, rotasDaPartida, torreDe } from "../dados/torres.ts";
+import type { Aleatorio, Comando, EstadoDaPartida, EventoDoTurno, IdDaTorre, ResultadoDoTurno, TipoDeSala } from "../dominio/tipos.ts";
 import { aplicarTurno } from "./combate.ts";
 import { atributos, dadosDoItem, itemPorId, precoNaLoja } from "./consultas.ts";
 import { alternarEquipamento, equiparMelhores } from "./equipamentos.ts";
@@ -11,8 +10,9 @@ import { distribuirPonto, podeMelhorar, podeTreinar } from "./progressao.ts";
 import { MAESTRIA_DO_TREINO, MOEDAS_DO_DESCANSO, MOEDAS_DO_EVENTO, sortearOferta } from "./recompensas.ts";
 import { anotar } from "./registro.ts";
 
-export function estadoInicial(): EstadoDaPartida {
+export function estadoInicial(torre: IdDaTorre = "classica"): EstadoDaPartida {
   return {
+    torre,
     tela: "titulo",
     andar: 1,
     nivel: 1,
@@ -42,7 +42,7 @@ export function entrarNaSala(estado: EstadoDaPartida, tipo: TipoDeSala, aleatori
     estado.batalha = {
       pv: s.pv,
       energia: s.energia,
-      pvInimigo: inimigoDoAndar(estado.andar).pv,
+      pvInimigo: inimigoDaPartida(estado).pv,
       turno: 1,
       pratica: {},
       primeiroGolpe: true,
@@ -53,28 +53,28 @@ export function entrarNaSala(estado: EstadoDaPartida, tipo: TipoDeSala, aleatori
       especiaisUsados: [],
       veu: null,
     };
-    anotar(estado, "Andar " + estado.andar + " · " + inimigoDoAndar(estado.andar).nome);
+    anotar(estado, "Andar " + estado.andar + " · " + inimigoDaPartida(estado).nome);
   }
   if (tipo === "loja") estado.sala.itens = sortearOferta(estado, estado.andar, aleatorio);
   if (tipo === "evento") {
     const itens = sortearOferta(estado, estado.andar, aleatorio);
-    // No 2º andar o evento sempre oferece a fruta do Leopardo, se ela ainda não saiu.
-    if (estado.andar === 2 && !estado.obtidos.includes("leopard") && !itens.includes("leopard")) itens[0] = "leopard";
-    const treino = estado.andar === 12 ? "resp_agua" : estado.andar === 17 ? "db_kame" : null;
+    // Alguns andares têm um treino: o evento sempre oferece aquele item, se ele ainda não saiu
+    // (na torre clássica, a fruta do Leopardo no 2º andar, Respiração da Água e Kamehameha).
+    const treino = andarDaTorre(estado).treino;
     if (treino && !estado.obtidos.includes(treino) && !itens.includes(treino)) itens[0] = treino;
     estado.sala.itens = itens;
   }
 }
 
-export function novaPartida(aleatorio: Aleatorio): EstadoDaPartida {
-  const estado = estadoInicial();
+export function novaPartida(aleatorio: Aleatorio, torre: IdDaTorre = "classica"): EstadoDaPartida {
+  const estado = estadoInicial(torre);
   estado.tela = "combate";
   entrarNaSala(estado, "combate", aleatorio);
   return estado;
 }
 
 function concluirSala(estado: EstadoDaPartida): void {
-  estado.tela = estado.andar === TOTAL_DE_ANDARES ? "vitoria" : "rota";
+  estado.tela = estado.andar >= torreDe(estado).total ? "vitoria" : "rota";
 }
 
 function pegar(estado: EstadoDaPartida, chave: string): boolean {
@@ -88,14 +88,15 @@ function pegar(estado: EstadoDaPartida, chave: string): boolean {
 export function aplicarComando(estado: EstadoDaPartida, comando: Comando, aleatorio: Aleatorio, eventos: EventoDoTurno[]): string | null {
   switch (comando.tipo) {
     case "iniciar": {
-      Object.assign(estado, novaPartida(aleatorio));
+      Object.assign(estado, novaPartida(aleatorio, comando.torre ?? "classica"));
       return null;
     }
     case "turno":
       return aplicarTurno(estado, comando.acaoId, aleatorio, eventos);
     case "rota": {
-      const vitoriaAntiga = estado.tela === "vitoria" && estado.andar === 10;
-      if ((!vitoriaAntiga && estado.tela !== "rota") || !rotas[estado.andar]?.includes(comando.destino)) return "Rota indisponível.";
+      // Saves da v1 terminavam no andar 10: a vitória antiga pode seguir para o andar 11.
+      const vitoriaAntiga = estado.tela === "vitoria" && estado.torre === "classica" && estado.andar === 10;
+      if ((!vitoriaAntiga && estado.tela !== "rota") || !rotasDaPartida(estado).includes(comando.destino)) return "Rota indisponível.";
       estado.andar += 1;
       entrarNaSala(estado, comando.destino, aleatorio);
       return null;

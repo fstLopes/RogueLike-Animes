@@ -5,6 +5,9 @@
 // save guarda o id da forma ativa; esta tabela é a ponte entre os dois nomes.
 import { catalogo } from "../dados/catalogo.ts";
 import { inimigos } from "../dados/inimigos.ts";
+import { torres } from "../dados/torres.ts";
+import { animacaoDaIntencao, intencao } from "../motor/combate.ts";
+import { estadoInicial } from "../motor/jornada.ts";
 
 export type DestinoDoId =
   | { tipo: "acao"; id: string }
@@ -50,6 +53,21 @@ function montarTabela(): Map<string, DestinoDoId> {
   t.set("enemy.zabuza.mist", { tipo: "inimigo", id: "inimigo:nevoa" });
   t.set("enemy.kokushibo.charge", { tipo: "inimigo", id: "inimigo:15:preparacao" });
   t.set("enemy.vegeta.charge", { tipo: "inimigo", id: "inimigo:20:preparacao" });
+  // Inimigos das torres de anime: enemy.<torre>.<andar>.<ação>, lidos do próprio motor.
+  for (const torre of Object.values(torres)) {
+    if (torre.id === "classica") continue;
+    const estado = estadoInicial(torre.id);
+    for (const andar of torre.andares) {
+      estado.andar = andar.numero;
+      const base = `enemy.${lesma(torre.id)}.${String(andar.numero).padStart(2, "0")}_${lesma(andar.inimigo.nome)}`;
+      const nomes = ["basic", "special", "heavy"];
+      for (let turno = 1; turno <= 3; turno++) {
+        const i = intencao(estado, turno);
+        const acao = turno === 2 && i.tipo === "ataque" ? null : nomes[turno - 1];
+        if (acao) t.set(`${base}.${acao}`, { tipo: "inimigo", id: animacaoDaIntencao(estado, i) });
+      }
+    }
+  }
   t.set("loot.legendary.reveal", { tipo: "revelacao", id: "revelacao:lendaria" });
   t.set("loot.mythic.reveal", { tipo: "revelacao", id: "revelacao:mitica" });
   return t;

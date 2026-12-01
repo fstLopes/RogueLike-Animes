@@ -1,30 +1,52 @@
-import { TOTAL_DE_ANDARES, regioes } from "../../dados/andares.ts";
+import { torreDe } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { atributos } from "../../motor/consultas.ts";
 import { descreverStatus, type StatusDaSincronizacao } from "../../online/sincronizacao.ts";
 import { esc, medidor } from "../html.ts";
 
-/** Trilha dos dez andares: concluídos (✓), atual (dourado) e chefes (losango ♛). */
+/**
+ * Trilha da torre: concluídos (✓), atual (dourado) e chefes (losango ♛).
+ * Na torre clássica mostra as quatro regiões abertas; nas torres de 50 andares
+ * abre só o arco atual (10 andares) e resume os outros numa linha.
+ */
 function trilhaDaTorre(estado: EstadoDaPartida): string {
+  const torre = torreDe(estado);
   const comecou = estado.tela !== "titulo";
   const venceu = estado.tela === "vitoria";
-  const regiao = (inicio: number, nome: string) => {
-    const andares = Array.from({ length: 5 }, (_, i) => {
+  const concluido = (andar: number) => comecou && (andar < estado.andar || (venceu && andar === estado.andar));
+  const linha = (inicio: number, fim: number) =>
+    Array.from({ length: fim - inicio + 1 }, (_, i) => {
       const andar = inicio + i;
-      const chefe = andar % 5 === 0;
-      const concluido = comecou && (andar < estado.andar || (venceu && andar === estado.andar));
-      const atual = comecou && !concluido && andar === estado.andar;
-      const estadoTexto = concluido ? "concluído" : atual ? "andar atual" : "a seguir";
-      const classes = ["trilha-andar", chefe ? "chefe" : "", concluido ? "concluido" : "", atual ? "atual" : ""].filter(Boolean).join(" ");
-      const marca = concluido ? "✓" : chefe ? "♛" : String(andar);
+      const chefe = torre.andares[andar - 1]?.chefe ?? false;
+      const feito = concluido(andar);
+      const atual = comecou && !feito && andar === estado.andar;
+      const estadoTexto = feito ? "concluído" : atual ? "andar atual" : "a seguir";
+      const classes = ["trilha-andar", chefe ? "chefe" : "", feito ? "concluido" : "", atual ? "atual" : ""].filter(Boolean).join(" ");
+      const marca = feito ? "✓" : chefe ? "♛" : String(andar);
       return (
         `<li class="${classes}" aria-label="Andar ${andar}${chefe ? ", chefe" : ""}, ${estadoTexto}"${atual ? ' aria-current="step"' : ""}>` +
         `<span class="no"><span>${marca}</span></span><span aria-hidden="true">${andar}</span></li>`
       );
     }).join("");
-    return `<li class="trilha-regiao"><small>${nome}</small><ol class="trilha-andares">${andares}</ol></li>`;
-  };
-  return `<ol class="trilha" aria-label="Progresso na torre">${regioes.map(r => regiao(r.inicio, r.nome)).join("")}</ol>`;
+  const porRegiao = torre.total / torre.regioes.length;
+  const regiaoAtual = Math.min(torre.regioes.length - 1, Math.floor((Math.max(1, estado.andar) - 1) / porRegiao));
+  const regioes = torre.regioes.map((r, indice) => {
+    const inicio = indice * porRegiao + 1;
+    const fim = inicio + porRegiao - 1;
+    const aberta = porRegiao <= 5 || indice === regiaoAtual;
+    if (aberta) {
+      const linhas = [];
+      for (let a = inicio; a <= fim; a += 5) linhas.push(`<ol class="trilha-andares">${linha(a, Math.min(fim, a + 4))}</ol>`);
+      return `<li class="trilha-regiao"><small>${esc(r.nome)} · ${inicio}–${fim}</small>${linhas.join("")}</li>`;
+    }
+    const chefe = torre.andares[fim - 1]?.inimigo.nome ?? "";
+    const feito = concluido(fim);
+    return (
+      `<li class="trilha-regiao compacta${feito ? " concluida" : ""}"><small>${esc(r.nome)}</small>` +
+      `<span class="trilha-resumo"${feito ? ' aria-label="Arco concluído"' : ""}>${feito ? "✓" : "♛ " + esc(chefe)}</span></li>`
+    );
+  });
+  return `<ol class="trilha" aria-label="Progresso na ${esc(torre.nome)}">${regioes.join("")}</ol>`;
 }
 
 export function painelLateral(estado: EstadoDaPartida, status: StatusDaSincronizacao, usuario: string | null): string {
@@ -37,7 +59,7 @@ export function painelLateral(estado: EstadoDaPartida, status: StatusDaSincroniz
       `<section class="panel pad hud-personagem" aria-label="Personagem"><div class="hud-titulo" style="margin:0"><h3>Personagem</h3><span class="nivel">Nível ${estado.nivel}</span></div>` +
       medidor("Vida", lutando ? estado.batalha!.pv : s.pv, s.pv, "", "heroi") +
       medidor("Energia", lutando ? estado.batalha!.energia : s.energia, s.energia, "energy", "energia") +
-      medidor(estado.nivel >= 10 ? "XP · nível máximo" : "XP para o próximo nível", Math.min(3, estado.xp), 3, "exp") +
+      medidor(estado.nivel >= torreDe(estado).nivelMaximo ? "XP · nível máximo" : "XP para o próximo nível", Math.min(torreDe(estado).xpParaSubir(estado.nivel), estado.xp), torreDe(estado).xpParaSubir(estado.nivel), "exp") +
       `<div class="atributos">` +
       `<div class="atributo"><small>Ataque</small><strong>${s.atk}</strong></div>` +
       `<div class="atributo"><small>Defesa</small><strong>${s.def}</strong></div>` +
@@ -46,7 +68,7 @@ export function painelLateral(estado: EstadoDaPartida, status: StatusDaSincroniz
       `</div></section>`;
   }
   html +=
-    `<section class="panel pad" aria-label="Torre"><div class="hud-titulo"><h3>Torre</h3><span class="tag">${comecou ? `Andar ${estado.andar} de ${TOTAL_DE_ANDARES}` : `${TOTAL_DE_ANDARES} andares`}</span></div>` +
+    `<section class="panel pad" aria-label="Torre"><div class="hud-titulo"><h3>${esc(comecou ? torreDe(estado).nome : "Torre")}</h3><span class="tag">${comecou ? `Andar ${estado.andar} de ${torreDe(estado).total}` : `${torreDe(estado).total} andares`}</span></div>` +
     trilhaDaTorre(estado) +
     `</section>`;
   const { rotulo, classe } = descreverStatus(status, usuario);

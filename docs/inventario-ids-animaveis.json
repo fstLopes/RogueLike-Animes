@@ -1,6 +1,6 @@
 {
   "project": "Torre do Eclipse",
-  "source": "Torre do Eclipse v2.1",
+  "source": "Torre do Eclipse v2.2 (torres de anime)",
   "purpose": "Registro proposto para associar fichas e efeitos aos eventos do jogo.",
   "conventions": {
     "identity": "IDs estáveis derivados do catálogo, independentes do ID do item na partida.",
@@ -15,16 +15,16 @@
     "reactionRule": "Use a reação como parâmetro do efeito quando o motor fornecer esse resultado.",
     "implementation": "Os IDs enemy.* são pontos de integração para ações já presentes na lógica. O HTML atual não tem animação própria para cada inimigo."
   },
-  "total": 130,
+  "total": 779,
   "count": {
     "basic": 2,
-    "weapon": 21,
-    "power": 32,
-    "special": 4,
-    "weapon_skill": 7,
-    "form": 14,
-    "consumable": 4,
-    "enemy": 44,
+    "weapon": 65,
+    "power": 96,
+    "special": 27,
+    "weapon_skill": 32,
+    "form": 34,
+    "consumable": 21,
+    "enemy": 500,
     "reveal": 2
   },
   "animations": [
@@ -1219,6 +1219,5980 @@
       "trigger": "Intenção inimiga resolvida",
       "engineId": "inimigo:20:preparacao",
       "floor": 20
+    },
+    {
+      "id": "weapon.op_shigure.basic",
+      "category": "weapon",
+      "name": "Shigure",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_shigure",
+      "item": "Shigure",
+      "damageType": "cut",
+      "animationId": "golpe:op_shigure"
+    },
+    {
+      "id": "weapon.op_shigure.corte_da_chuva",
+      "category": "weapon_skill",
+      "name": "Corte da Chuva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_shigure",
+      "item": "Shigure",
+      "damageType": "cut",
+      "animationId": "habilidade:op_shigure"
+    },
+    {
+      "id": "weapon.op_kitetsu.basic",
+      "category": "weapon",
+      "name": "Sandai Kitetsu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_kitetsu",
+      "item": "Sandai Kitetsu",
+      "damageType": "cut",
+      "animationId": "golpe:op_kitetsu"
+    },
+    {
+      "id": "weapon.op_shusui.basic",
+      "category": "weapon",
+      "name": "Shusui",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_shusui",
+      "item": "Shusui",
+      "damageType": "cut",
+      "animationId": "golpe:op_shusui"
+    },
+    {
+      "id": "weapon.op_shusui.oni_giri",
+      "category": "weapon_skill",
+      "name": "Santoryu: Oni Giri",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_shusui",
+      "item": "Shusui",
+      "damageType": "cut",
+      "animationId": "habilidade:op_shusui"
+    },
+    {
+      "id": "weapon.op_enma.basic",
+      "category": "weapon",
+      "name": "Enma",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_enma",
+      "item": "Enma",
+      "damageType": "cut",
+      "animationId": "golpe:op_enma"
+    },
+    {
+      "id": "weapon.op_enma.asura",
+      "category": "weapon_skill",
+      "name": "Kyutoryu: Asura",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_enma",
+      "item": "Enma",
+      "damageType": "cut",
+      "animationId": "habilidade:op_enma"
+    },
+    {
+      "id": "form.op_enma.asura",
+      "category": "form",
+      "name": "Asura",
+      "trigger": "Forma ativada",
+      "catalogKey": "op_enma",
+      "item": "Enma",
+      "animationId": "forma:asura"
+    },
+    {
+      "id": "weapon.op_yoru.basic",
+      "category": "weapon",
+      "name": "Yoru",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_yoru",
+      "item": "Yoru",
+      "damageType": "cut",
+      "animationId": "golpe:op_yoru"
+    },
+    {
+      "id": "weapon.op_yoru.corte_supremo",
+      "category": "weapon_skill",
+      "name": "Corte Supremo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_yoru",
+      "item": "Yoru",
+      "damageType": "cut",
+      "animationId": "habilidade:op_yoru"
+    },
+    {
+      "id": "weapon.op_clima.basic",
+      "category": "weapon",
+      "name": "Clima-Tact",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_clima",
+      "item": "Clima-Tact",
+      "damageType": "energy",
+      "animationId": "golpe:op_clima"
+    },
+    {
+      "id": "weapon.op_clima.thunder_lance_tempo",
+      "category": "weapon_skill",
+      "name": "Thunder Lance Tempo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_clima",
+      "item": "Clima-Tact",
+      "damageType": "energy",
+      "animationId": "habilidade:op_clima"
+    },
+    {
+      "id": "weapon.op_kabuto.basic",
+      "category": "weapon",
+      "name": "Kabuto",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_kabuto",
+      "item": "Kabuto",
+      "damageType": "projectile",
+      "animationId": "golpe:op_kabuto"
+    },
+    {
+      "id": "weapon.op_kabuto.estrela_de_fogo",
+      "category": "weapon_skill",
+      "name": "Estrela de Fogo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_kabuto",
+      "item": "Kabuto",
+      "damageType": "fire",
+      "animationId": "habilidade:op_kabuto"
+    },
+    {
+      "id": "weapon.op_jitte.basic",
+      "category": "weapon",
+      "name": "Jitte de Kairoseki",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_jitte",
+      "item": "Jitte de Kairoseki",
+      "damageType": "impact",
+      "animationId": "golpe:op_jitte"
+    },
+    {
+      "id": "weapon.op_bisento.basic",
+      "category": "weapon",
+      "name": "Bisento do Barba Branca",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_bisento",
+      "item": "Bisento do Barba Branca",
+      "damageType": "cut",
+      "animationId": "golpe:op_bisento"
+    },
+    {
+      "id": "weapon.op_kanabo.basic",
+      "category": "weapon",
+      "name": "Hassaikai",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_kanabo",
+      "item": "Hassaikai",
+      "damageType": "impact",
+      "animationId": "golpe:op_kanabo"
+    },
+    {
+      "id": "weapon.op_kanabo.raimei_hakke",
+      "category": "weapon_skill",
+      "name": "Raimei Hakke",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_kanabo",
+      "item": "Hassaikai",
+      "damageType": "impact",
+      "animationId": "habilidade:op_kanabo"
+    },
+    {
+      "id": "weapon.op_kiribachi.basic",
+      "category": "weapon",
+      "name": "Kiribachi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_kiribachi",
+      "item": "Kiribachi",
+      "damageType": "cut",
+      "animationId": "golpe:op_kiribachi"
+    },
+    {
+      "id": "weapon.op_garras_kuro.basic",
+      "category": "weapon",
+      "name": "Garras do Gato",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_garras_kuro",
+      "item": "Garras do Gato",
+      "damageType": "cut",
+      "animationId": "golpe:op_garras_kuro"
+    },
+    {
+      "id": "weapon.op_espada_king.basic",
+      "category": "weapon",
+      "name": "Espada de Lunaria",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_espada_king",
+      "item": "Espada de Lunaria",
+      "damageType": "fire",
+      "animationId": "golpe:op_espada_king"
+    },
+    {
+      "id": "weapon.op_espada_king.corte_em_chamas",
+      "category": "weapon_skill",
+      "name": "Corte em Chamas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_espada_king",
+      "item": "Espada de Lunaria",
+      "damageType": "fire",
+      "animationId": "habilidade:op_espada_king"
+    },
+    {
+      "id": "power.op_gura.kabutowari",
+      "category": "power",
+      "name": "Kabutowari",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_gura",
+      "item": "Gura Gura no Mi",
+      "damageType": "impact",
+      "animationId": "habilidade:op_gura"
+    },
+    {
+      "id": "power.op_yami.kurouzu",
+      "category": "power",
+      "name": "Kurouzu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_yami",
+      "item": "Yami Yami no Mi",
+      "damageType": "shadow",
+      "animationId": "habilidade:op_yami"
+    },
+    {
+      "id": "technique.op_yami.buraku_horu",
+      "category": "special",
+      "name": "Buraku Hōru",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_yami",
+      "item": "Yami Yami no Mi",
+      "animationId": "especial:op_yami"
+    },
+    {
+      "id": "power.op_suna.sables",
+      "category": "power",
+      "name": "Sables",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_suna",
+      "item": "Suna Suna no Mi",
+      "damageType": "energy",
+      "animationId": "habilidade:op_suna"
+    },
+    {
+      "id": "technique.op_suna.corpo_de_areia",
+      "category": "special",
+      "name": "Corpo de Areia",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_suna",
+      "item": "Suna Suna no Mi",
+      "animationId": "especial:op_suna"
+    },
+    {
+      "id": "power.op_magu.dai_funka",
+      "category": "power",
+      "name": "Dai Funka",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_magu",
+      "item": "Magu Magu no Mi",
+      "damageType": "fire",
+      "animationId": "habilidade:op_magu"
+    },
+    {
+      "id": "power.op_pika.yasakani_no_magatama",
+      "category": "power",
+      "name": "Yasakani no Magatama",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_pika",
+      "item": "Pika Pika no Mi",
+      "damageType": "energy",
+      "animationId": "habilidade:op_pika"
+    },
+    {
+      "id": "technique.op_pika.velocidade_da_luz",
+      "category": "special",
+      "name": "Velocidade da Luz",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_pika",
+      "item": "Pika Pika no Mi",
+      "animationId": "especial:op_pika"
+    },
+    {
+      "id": "power.op_doku.hydra",
+      "category": "power",
+      "name": "Hydra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_doku",
+      "item": "Doku Doku no Mi",
+      "damageType": "shadow",
+      "animationId": "habilidade:op_doku"
+    },
+    {
+      "id": "power.op_ito.overheat",
+      "category": "power",
+      "name": "Overheat",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_ito",
+      "item": "Ito Ito no Mi",
+      "damageType": "cut",
+      "animationId": "habilidade:op_ito"
+    },
+    {
+      "id": "power.op_ope.gamma_knife",
+      "category": "power",
+      "name": "Gamma Knife",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_ope",
+      "item": "Ope Ope no Mi",
+      "damageType": "cut",
+      "animationId": "habilidade:op_ope"
+    },
+    {
+      "id": "technique.op_ope.shambles",
+      "category": "special",
+      "name": "Shambles",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_ope",
+      "item": "Ope Ope no Mi",
+      "animationId": "especial:op_ope"
+    },
+    {
+      "id": "power.op_moku.white_blow",
+      "category": "power",
+      "name": "White Blow",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_moku",
+      "item": "Moku Moku no Mi",
+      "damageType": "impact",
+      "animationId": "habilidade:op_moku"
+    },
+    {
+      "id": "technique.op_moku.corpo_de_fumaca",
+      "category": "special",
+      "name": "Corpo de Fumaça",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_moku",
+      "item": "Moku Moku no Mi",
+      "animationId": "especial:op_moku"
+    },
+    {
+      "id": "power.op_bari.barrier_crash",
+      "category": "power",
+      "name": "Barrier Crash",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_bari",
+      "item": "Bari Bari no Mi",
+      "damageType": "impact",
+      "animationId": "habilidade:op_bari"
+    },
+    {
+      "id": "technique.op_bari.barreira",
+      "category": "special",
+      "name": "Barreira",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_bari",
+      "item": "Bari Bari no Mi",
+      "animationId": "especial:op_bari"
+    },
+    {
+      "id": "power.op_hana.clutch",
+      "category": "power",
+      "name": "Clutch",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_hana",
+      "item": "Hana Hana no Mi",
+      "damageType": "impact",
+      "animationId": "habilidade:op_hana"
+    },
+    {
+      "id": "power.op_supa.atomic_spa",
+      "category": "power",
+      "name": "Atomic Spa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_supa",
+      "item": "Supa Supa no Mi",
+      "damageType": "cut",
+      "animationId": "habilidade:op_supa"
+    },
+    {
+      "id": "power.op_nikyu.ursus_shock",
+      "category": "power",
+      "name": "Ursus Shock",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_nikyu",
+      "item": "Nikyu Nikyu no Mi",
+      "damageType": "impact",
+      "animationId": "habilidade:op_nikyu"
+    },
+    {
+      "id": "technique.op_nikyu.repelir",
+      "category": "special",
+      "name": "Repelir",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_nikyu",
+      "item": "Nikyu Nikyu no Mi",
+      "animationId": "especial:op_nikyu"
+    },
+    {
+      "id": "power.op_uo.bolo_breath",
+      "category": "power",
+      "name": "Bolo Breath",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_uo",
+      "item": "Uo Uo no Mi: Dragão Azul",
+      "damageType": "fire",
+      "animationId": "habilidade:op_uo"
+    },
+    {
+      "id": "power.op_diable.concasse",
+      "category": "power",
+      "name": "Concassé",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_diable",
+      "item": "Diable Jambe",
+      "damageType": "fire",
+      "animationId": "habilidade:op_diable"
+    },
+    {
+      "id": "form.op_diable.ifrit_jambe",
+      "category": "form",
+      "name": "Ifrit Jambe",
+      "trigger": "Forma ativada",
+      "catalogKey": "op_diable",
+      "item": "Diable Jambe",
+      "animationId": "forma:ifrit-jambe"
+    },
+    {
+      "id": "power.op_karate.corrente_de_mil_tijolos",
+      "category": "power",
+      "name": "Corrente de Mil Tijolos",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_karate",
+      "item": "Karatê dos Homens-Peixe",
+      "damageType": "impact",
+      "animationId": "habilidade:op_karate"
+    },
+    {
+      "id": "power.op_rokushiki.shigan",
+      "category": "power",
+      "name": "Shigan",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_rokushiki",
+      "item": "Rokushiki",
+      "damageType": "impact",
+      "animationId": "habilidade:op_rokushiki"
+    },
+    {
+      "id": "technique.op_rokushiki.soru",
+      "category": "special",
+      "name": "Soru",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_rokushiki",
+      "item": "Rokushiki",
+      "animationId": "especial:op_rokushiki"
+    },
+    {
+      "id": "power.op_nami_zeus.thunderbolt_tempo",
+      "category": "power",
+      "name": "Thunderbolt Tempo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_nami_zeus",
+      "item": "Zeus",
+      "damageType": "energy",
+      "animationId": "habilidade:op_nami_zeus"
+    },
+    {
+      "id": "technique.op_haki_rei.intimidacao_do_rei",
+      "category": "special",
+      "name": "Intimidação do Rei",
+      "trigger": "Ação resolvida",
+      "catalogKey": "op_haki_rei",
+      "item": "Haki do Rei",
+      "animationId": "especial:op_haki_rei"
+    },
+    {
+      "id": "consumable.op_tangerina.use",
+      "category": "consumable",
+      "name": "Tangerinas da Nami",
+      "trigger": "Consumível usado",
+      "catalogKey": "op_tangerina",
+      "item": "Tangerinas da Nami",
+      "animationId": "consumivel:op_tangerina"
+    },
+    {
+      "id": "consumable.op_cola.use",
+      "category": "consumable",
+      "name": "Cola do Franky",
+      "trigger": "Consumível usado",
+      "catalogKey": "op_cola",
+      "item": "Cola do Franky",
+      "animationId": "consumivel:op_cola"
+    },
+    {
+      "id": "consumable.op_carne.use",
+      "category": "consumable",
+      "name": "Carne com Osso",
+      "trigger": "Consumível usado",
+      "catalogKey": "op_carne",
+      "item": "Carne com Osso",
+      "animationId": "consumivel:op_carne"
+    },
+    {
+      "id": "consumable.op_rumble.use",
+      "category": "consumable",
+      "name": "Rumble Ball",
+      "trigger": "Consumível usado",
+      "catalogKey": "op_rumble",
+      "item": "Rumble Ball",
+      "animationId": "consumivel:op_rumble"
+    },
+    {
+      "id": "consumable.op_bento.use",
+      "category": "consumable",
+      "name": "Bentô do Sanji",
+      "trigger": "Consumível usado",
+      "catalogKey": "op_bento",
+      "item": "Bentô do Sanji",
+      "animationId": "consumivel:op_bento"
+    },
+    {
+      "id": "weapon.nt_tanto.basic",
+      "category": "weapon",
+      "name": "Tantō da ANBU",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_tanto",
+      "item": "Tantō da ANBU",
+      "damageType": "cut",
+      "animationId": "golpe:nt_tanto"
+    },
+    {
+      "id": "weapon.nt_kunai_exp.basic",
+      "category": "weapon",
+      "name": "Kunai com Selo Explosivo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kunai_exp",
+      "item": "Kunai com Selo Explosivo",
+      "damageType": "fire",
+      "animationId": "golpe:nt_kunai_exp"
+    },
+    {
+      "id": "weapon.nt_fuuma.basic",
+      "category": "weapon",
+      "name": "Fuuma Shuriken",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_fuuma",
+      "item": "Fuuma Shuriken",
+      "damageType": "projectile",
+      "animationId": "golpe:nt_fuuma"
+    },
+    {
+      "id": "weapon.nt_leque.basic",
+      "category": "weapon",
+      "name": "Leque de Temari",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_leque",
+      "item": "Leque de Temari",
+      "damageType": "energy",
+      "animationId": "golpe:nt_leque"
+    },
+    {
+      "id": "weapon.nt_leque.grande_foice_de_vento",
+      "category": "weapon_skill",
+      "name": "Grande Foice de Vento",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_leque",
+      "item": "Leque de Temari",
+      "damageType": "cut",
+      "animationId": "habilidade:nt_leque"
+    },
+    {
+      "id": "weapon.nt_marionete.basic",
+      "category": "weapon",
+      "name": "Marionete Karasu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_marionete",
+      "item": "Marionete Karasu",
+      "damageType": "projectile",
+      "animationId": "golpe:nt_marionete"
+    },
+    {
+      "id": "weapon.nt_marionete.chuva_de_agulhas",
+      "category": "weapon_skill",
+      "name": "Chuva de Agulhas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_marionete",
+      "item": "Marionete Karasu",
+      "damageType": "projectile",
+      "animationId": "habilidade:nt_marionete"
+    },
+    {
+      "id": "weapon.nt_hiramekarei.basic",
+      "category": "weapon",
+      "name": "Hiramekarei",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_hiramekarei",
+      "item": "Hiramekarei",
+      "damageType": "cut",
+      "animationId": "golpe:nt_hiramekarei"
+    },
+    {
+      "id": "weapon.nt_hiramekarei.lamina_de_chakra",
+      "category": "weapon_skill",
+      "name": "Lâmina de Chakra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_hiramekarei",
+      "item": "Hiramekarei",
+      "damageType": "cut",
+      "animationId": "habilidade:nt_hiramekarei"
+    },
+    {
+      "id": "weapon.nt_kiba.basic",
+      "category": "weapon",
+      "name": "Espadas Kiba",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kiba",
+      "item": "Espadas Kiba",
+      "damageType": "energy",
+      "animationId": "golpe:nt_kiba"
+    },
+    {
+      "id": "weapon.nt_kiba.corte_relampago",
+      "category": "weapon_skill",
+      "name": "Corte Relâmpago",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kiba",
+      "item": "Espadas Kiba",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_kiba"
+    },
+    {
+      "id": "weapon.nt_kusanagi.basic",
+      "category": "weapon",
+      "name": "Kusanagi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kusanagi",
+      "item": "Kusanagi",
+      "damageType": "cut",
+      "animationId": "golpe:nt_kusanagi"
+    },
+    {
+      "id": "weapon.nt_foice.basic",
+      "category": "weapon",
+      "name": "Foice de Hidan",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_foice",
+      "item": "Foice de Hidan",
+      "damageType": "cut",
+      "animationId": "golpe:nt_foice"
+    },
+    {
+      "id": "weapon.nt_bastao.basic",
+      "category": "weapon",
+      "name": "Bastão de Enma",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_bastao",
+      "item": "Bastão de Enma",
+      "damageType": "impact",
+      "animationId": "golpe:nt_bastao"
+    },
+    {
+      "id": "weapon.nt_bastao.rei_macaco",
+      "category": "weapon_skill",
+      "name": "Rei Macaco",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_bastao",
+      "item": "Bastão de Enma",
+      "damageType": "impact",
+      "animationId": "habilidade:nt_bastao"
+    },
+    {
+      "id": "weapon.nt_gunbai.basic",
+      "category": "weapon",
+      "name": "Gunbai de Madara",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_gunbai",
+      "item": "Gunbai de Madara",
+      "damageType": "impact",
+      "animationId": "golpe:nt_gunbai"
+    },
+    {
+      "id": "weapon.nt_gunbai.uchiha_kaenjin",
+      "category": "weapon_skill",
+      "name": "Uchiha Kaenjin",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_gunbai",
+      "item": "Gunbai de Madara",
+      "damageType": "fire",
+      "animationId": "habilidade:nt_gunbai"
+    },
+    {
+      "id": "weapon.nt_samehada.basic",
+      "category": "weapon",
+      "name": "Samehada",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_samehada",
+      "item": "Samehada",
+      "damageType": "cut",
+      "animationId": "golpe:nt_samehada"
+    },
+    {
+      "id": "weapon.nt_samehada.devorar_chakra",
+      "category": "weapon_skill",
+      "name": "Devorar Chakra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_samehada",
+      "item": "Samehada",
+      "damageType": "cut",
+      "animationId": "habilidade:nt_samehada"
+    },
+    {
+      "id": "power.nt_clones.rajada_de_clones",
+      "category": "power",
+      "name": "Rajada de Clones",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_clones",
+      "item": "Kage Bunshin",
+      "damageType": "impact",
+      "animationId": "habilidade:nt_clones"
+    },
+    {
+      "id": "technique.nt_clones.substituicao",
+      "category": "special",
+      "name": "Substituição",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_clones",
+      "item": "Kage Bunshin",
+      "animationId": "especial:nt_clones"
+    },
+    {
+      "id": "power.nt_katon.gokakyu",
+      "category": "power",
+      "name": "Gōkakyū",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_katon",
+      "item": "Katon: Bola de Fogo",
+      "damageType": "fire",
+      "animationId": "habilidade:nt_katon"
+    },
+    {
+      "id": "power.nt_futon.lamina_de_vacuo",
+      "category": "power",
+      "name": "Lâmina de Vácuo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_futon",
+      "item": "Fūton: Lâmina de Vento",
+      "damageType": "cut",
+      "animationId": "habilidade:nt_futon"
+    },
+    {
+      "id": "power.nt_rasengan.rasengan",
+      "category": "power",
+      "name": "Rasengan",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_rasengan",
+      "item": "Rasengan",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_rasengan"
+    },
+    {
+      "id": "power.nt_chidori.chidori",
+      "category": "power",
+      "name": "Chidori",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_chidori",
+      "item": "Chidori",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_chidori"
+    },
+    {
+      "id": "power.nt_suiton.suiryudan",
+      "category": "power",
+      "name": "Suiryūdan",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_suiton",
+      "item": "Suiton: Dragão de Água",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_suiton"
+    },
+    {
+      "id": "power.nt_sombra.estrangulamento_da_sombra",
+      "category": "power",
+      "name": "Estrangulamento da Sombra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_sombra",
+      "item": "Sombra Imitadora",
+      "damageType": "shadow",
+      "animationId": "habilidade:nt_sombra"
+    },
+    {
+      "id": "technique.nt_sombra.possessao_da_sombra",
+      "category": "special",
+      "name": "Possessão da Sombra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_sombra",
+      "item": "Sombra Imitadora",
+      "animationId": "especial:nt_sombra"
+    },
+    {
+      "id": "power.nt_juken.64_palmas",
+      "category": "power",
+      "name": "64 Palmas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_juken",
+      "item": "Jūken",
+      "damageType": "impact",
+      "animationId": "habilidade:nt_juken"
+    },
+    {
+      "id": "power.nt_raiton.laco_de_relampago",
+      "category": "power",
+      "name": "Laço de Relâmpago",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_raiton",
+      "item": "Armadura de Raiton",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_raiton"
+    },
+    {
+      "id": "form.nt_raiton.armadura_de_raiton",
+      "category": "form",
+      "name": "Armadura de Raiton",
+      "trigger": "Forma ativada",
+      "catalogKey": "nt_raiton",
+      "item": "Armadura de Raiton",
+      "animationId": "forma:armadura-de-raiton"
+    },
+    {
+      "id": "power.nt_selo.chidori_nagashi",
+      "category": "power",
+      "name": "Chidori Nagashi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_selo",
+      "item": "Selo Amaldiçoado",
+      "damageType": "shadow",
+      "animationId": "habilidade:nt_selo"
+    },
+    {
+      "id": "form.nt_selo.selo_nivel_2",
+      "category": "form",
+      "name": "Selo Nível 2",
+      "trigger": "Forma ativada",
+      "catalogKey": "nt_selo",
+      "item": "Selo Amaldiçoado",
+      "animationId": "forma:selo-nivel-2"
+    },
+    {
+      "id": "power.nt_areia.caixao_de_areia",
+      "category": "power",
+      "name": "Caixão de Areia",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_areia",
+      "item": "Areia de Gaara",
+      "damageType": "impact",
+      "animationId": "habilidade:nt_areia"
+    },
+    {
+      "id": "technique.nt_areia.escudo_de_areia",
+      "category": "special",
+      "name": "Escudo de Areia",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_areia",
+      "item": "Areia de Gaara",
+      "animationId": "especial:nt_areia"
+    },
+    {
+      "id": "power.nt_shikotsu.danca_da_camelia",
+      "category": "power",
+      "name": "Dança da Camélia",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_shikotsu",
+      "item": "Shikotsumyaku",
+      "damageType": "cut",
+      "animationId": "habilidade:nt_shikotsu"
+    },
+    {
+      "id": "power.nt_portoes.lotus_frontal",
+      "category": "power",
+      "name": "Lótus Frontal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_portoes",
+      "item": "Oito Portões",
+      "damageType": "impact",
+      "animationId": "habilidade:nt_portoes"
+    },
+    {
+      "id": "form.nt_portoes.sexto_portao",
+      "category": "form",
+      "name": "Sexto Portão",
+      "trigger": "Forma ativada",
+      "catalogKey": "nt_portoes",
+      "item": "Oito Portões",
+      "animationId": "forma:sexto-portao"
+    },
+    {
+      "id": "form.nt_portoes.oitavo_portao",
+      "category": "form",
+      "name": "Oitavo Portão",
+      "trigger": "Forma ativada",
+      "catalogKey": "nt_portoes",
+      "item": "Oito Portões",
+      "animationId": "forma:oitavo-portao"
+    },
+    {
+      "id": "power.nt_kirin.kirin",
+      "category": "power",
+      "name": "Kirin",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kirin",
+      "item": "Kirin",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_kirin"
+    },
+    {
+      "id": "power.nt_rasenshuriken.rasen_shuriken",
+      "category": "power",
+      "name": "Fūton: Rasen-Shuriken",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_rasenshuriken",
+      "item": "Rasen-Shuriken",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_rasenshuriken"
+    },
+    {
+      "id": "power.nt_amaterasu.chamas_negras",
+      "category": "power",
+      "name": "Chamas Negras",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_amaterasu",
+      "item": "Amaterasu",
+      "damageType": "fire",
+      "animationId": "habilidade:nt_amaterasu"
+    },
+    {
+      "id": "power.nt_mokuton.floresta_nativa",
+      "category": "power",
+      "name": "Floresta Nativa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_mokuton",
+      "item": "Mokuton",
+      "damageType": "impact",
+      "animationId": "habilidade:nt_mokuton"
+    },
+    {
+      "id": "power.nt_mangekyo.tsukuyomi",
+      "category": "power",
+      "name": "Tsukuyomi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_mangekyo",
+      "item": "Mangekyō Sharingan",
+      "damageType": "shadow",
+      "animationId": "habilidade:nt_mangekyo"
+    },
+    {
+      "id": "form.nt_mangekyo.susanoo",
+      "category": "form",
+      "name": "Susanoo",
+      "trigger": "Forma ativada",
+      "catalogKey": "nt_mangekyo",
+      "item": "Mangekyō Sharingan",
+      "animationId": "forma:susanoo"
+    },
+    {
+      "id": "power.nt_kamui.dimensao_kamui",
+      "category": "power",
+      "name": "Dimensão Kamui",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kamui",
+      "item": "Kamui",
+      "damageType": "shadow",
+      "animationId": "habilidade:nt_kamui"
+    },
+    {
+      "id": "technique.nt_kamui.intangibilidade",
+      "category": "special",
+      "name": "Intangibilidade",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_kamui",
+      "item": "Kamui",
+      "animationId": "especial:nt_kamui"
+    },
+    {
+      "id": "power.nt_rinnegan.chibaku_tensei",
+      "category": "power",
+      "name": "Chibaku Tensei",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_rinnegan",
+      "item": "Rinnegan",
+      "damageType": "energy",
+      "animationId": "habilidade:nt_rinnegan"
+    },
+    {
+      "id": "technique.nt_rinnegan.shinra_tensei",
+      "category": "special",
+      "name": "Shinra Tensei",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nt_rinnegan",
+      "item": "Rinnegan",
+      "animationId": "especial:nt_rinnegan"
+    },
+    {
+      "id": "consumable.nt_dango.use",
+      "category": "consumable",
+      "name": "Dango",
+      "trigger": "Consumível usado",
+      "catalogKey": "nt_dango",
+      "item": "Dango",
+      "animationId": "consumivel:nt_dango"
+    },
+    {
+      "id": "consumable.nt_pilula_soldado.use",
+      "category": "consumable",
+      "name": "Pílula do Soldado",
+      "trigger": "Consumível usado",
+      "catalogKey": "nt_pilula_soldado",
+      "item": "Pílula do Soldado",
+      "animationId": "consumivel:nt_pilula_soldado"
+    },
+    {
+      "id": "consumable.nt_ramen.use",
+      "category": "consumable",
+      "name": "Ramen do Ichiraku",
+      "trigger": "Consumível usado",
+      "catalogKey": "nt_ramen",
+      "item": "Ramen do Ichiraku",
+      "animationId": "consumivel:nt_ramen"
+    },
+    {
+      "id": "consumable.nt_pergaminho_cura.use",
+      "category": "consumable",
+      "name": "Pergaminho de Cura",
+      "trigger": "Consumível usado",
+      "catalogKey": "nt_pergaminho_cura",
+      "item": "Pergaminho de Cura",
+      "animationId": "consumivel:nt_pergaminho_cura"
+    },
+    {
+      "id": "consumable.nt_pilula_cores.use",
+      "category": "consumable",
+      "name": "Pílulas das Três Cores",
+      "trigger": "Consumível usado",
+      "catalogKey": "nt_pilula_cores",
+      "item": "Pílulas das Três Cores",
+      "animationId": "consumivel:nt_pilula_cores"
+    },
+    {
+      "id": "weapon.ds_espada_treino.basic",
+      "category": "weapon",
+      "name": "Nichirin de Treino",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_espada_treino",
+      "item": "Nichirin de Treino",
+      "damageType": "cut",
+      "animationId": "golpe:ds_espada_treino"
+    },
+    {
+      "id": "weapon.ds_kunai_glicinia.basic",
+      "category": "weapon",
+      "name": "Kunais de Glicínia",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_kunai_glicinia",
+      "item": "Kunais de Glicínia",
+      "damageType": "projectile",
+      "animationId": "golpe:ds_kunai_glicinia"
+    },
+    {
+      "id": "weapon.ds_espada_shinobu.basic",
+      "category": "weapon",
+      "name": "Espada-Ferrão de Shinobu",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_espada_shinobu",
+      "item": "Espada-Ferrão de Shinobu",
+      "damageType": "shadow",
+      "animationId": "golpe:ds_espada_shinobu"
+    },
+    {
+      "id": "weapon.ds_espada_shinobu.danca_do_ferrao",
+      "category": "weapon_skill",
+      "name": "Dança do Ferrão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_espada_shinobu",
+      "item": "Espada-Ferrão de Shinobu",
+      "damageType": "shadow",
+      "animationId": "habilidade:ds_espada_shinobu"
+    },
+    {
+      "id": "weapon.ds_laminas_inosuke.basic",
+      "category": "weapon",
+      "name": "Lâminas Serrilhadas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_laminas_inosuke",
+      "item": "Lâminas Serrilhadas",
+      "damageType": "cut",
+      "animationId": "golpe:ds_laminas_inosuke"
+    },
+    {
+      "id": "weapon.ds_espingarda.basic",
+      "category": "weapon",
+      "name": "Espingarda de Genya",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_espingarda",
+      "item": "Espingarda de Genya",
+      "damageType": "projectile",
+      "animationId": "golpe:ds_espingarda"
+    },
+    {
+      "id": "weapon.ds_nichirin_negra.basic",
+      "category": "weapon",
+      "name": "Nichirin Negra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_nichirin_negra",
+      "item": "Nichirin Negra",
+      "damageType": "cut",
+      "animationId": "golpe:ds_nichirin_negra"
+    },
+    {
+      "id": "form.ds_nichirin_negra.lamina_vermelha",
+      "category": "form",
+      "name": "Lâmina Vermelha",
+      "trigger": "Forma ativada",
+      "catalogKey": "ds_nichirin_negra",
+      "item": "Nichirin Negra",
+      "animationId": "forma:lamina-vermelha"
+    },
+    {
+      "id": "weapon.ds_cutelos.basic",
+      "category": "weapon",
+      "name": "Cutelos de Uzui",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_cutelos",
+      "item": "Cutelos de Uzui",
+      "damageType": "fire",
+      "animationId": "golpe:ds_cutelos"
+    },
+    {
+      "id": "weapon.ds_cutelos.estrondo",
+      "category": "weapon_skill",
+      "name": "Som: Estrondo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_cutelos",
+      "item": "Cutelos de Uzui",
+      "damageType": "fire",
+      "animationId": "habilidade:ds_cutelos"
+    },
+    {
+      "id": "weapon.ds_chicote.basic",
+      "category": "weapon",
+      "name": "Espada-Chicote de Mitsuri",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_chicote",
+      "item": "Espada-Chicote de Mitsuri",
+      "damageType": "cut",
+      "animationId": "golpe:ds_chicote"
+    },
+    {
+      "id": "weapon.ds_chicote.chicote_flexivel",
+      "category": "weapon_skill",
+      "name": "Chicote Flexível",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_chicote",
+      "item": "Espada-Chicote de Mitsuri",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_chicote"
+    },
+    {
+      "id": "weapon.ds_espada_rengoku.basic",
+      "category": "weapon",
+      "name": "Espada de Rengoku",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_espada_rengoku",
+      "item": "Espada de Rengoku",
+      "damageType": "fire",
+      "animationId": "golpe:ds_espada_rengoku"
+    },
+    {
+      "id": "weapon.ds_espada_rengoku.purgatorio",
+      "category": "weapon_skill",
+      "name": "Purgatório",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_espada_rengoku",
+      "item": "Espada de Rengoku",
+      "damageType": "fire",
+      "animationId": "habilidade:ds_espada_rengoku"
+    },
+    {
+      "id": "weapon.ds_mangual.basic",
+      "category": "weapon",
+      "name": "Mangual de Himejima",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_mangual",
+      "item": "Mangual de Himejima",
+      "damageType": "impact",
+      "animationId": "golpe:ds_mangual"
+    },
+    {
+      "id": "weapon.ds_mangual.volume_final",
+      "category": "weapon_skill",
+      "name": "Pedra: Volume Final",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_mangual",
+      "item": "Mangual de Himejima",
+      "damageType": "impact",
+      "animationId": "habilidade:ds_mangual"
+    },
+    {
+      "id": "weapon.ds_foices_gyutaro.basic",
+      "category": "weapon",
+      "name": "Foices de Sangue",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_foices_gyutaro",
+      "item": "Foices de Sangue",
+      "damageType": "shadow",
+      "animationId": "golpe:ds_foices_gyutaro"
+    },
+    {
+      "id": "weapon.ds_foices_gyutaro.foices_voadoras",
+      "category": "weapon_skill",
+      "name": "Foices Voadoras",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_foices_gyutaro",
+      "item": "Foices de Sangue",
+      "damageType": "shadow",
+      "animationId": "habilidade:ds_foices_gyutaro"
+    },
+    {
+      "id": "weapon.ds_lamina_carne.basic",
+      "category": "weapon",
+      "name": "Lâmina de Carne",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_lamina_carne",
+      "item": "Lâmina de Carne",
+      "damageType": "cut",
+      "animationId": "golpe:ds_lamina_carne"
+    },
+    {
+      "id": "weapon.ds_lamina_carne.decima_sexta_forma",
+      "category": "weapon_skill",
+      "name": "Lua: Décima Sexta Forma",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_lamina_carne",
+      "item": "Lâmina de Carne",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_lamina_carne"
+    },
+    {
+      "id": "weapon.ds_yoriichi.basic",
+      "category": "weapon",
+      "name": "Nichirin de Yoriichi",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_yoriichi",
+      "item": "Nichirin de Yoriichi",
+      "damageType": "fire",
+      "animationId": "golpe:ds_yoriichi"
+    },
+    {
+      "id": "weapon.ds_yoriichi.treze_formas",
+      "category": "weapon_skill",
+      "name": "Treze Formas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_yoriichi",
+      "item": "Nichirin de Yoriichi",
+      "damageType": "fire",
+      "animationId": "habilidade:ds_yoriichi"
+    },
+    {
+      "id": "power.ds_resp_flor.pessego_pendente",
+      "category": "power",
+      "name": "Pêssego Pendente",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_resp_flor",
+      "item": "Respiração da Flor",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_resp_flor"
+    },
+    {
+      "id": "power.ds_resp_serpente.serpente_sinuosa",
+      "category": "power",
+      "name": "Serpente Sinuosa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_resp_serpente",
+      "item": "Respiração da Serpente",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_resp_serpente"
+    },
+    {
+      "id": "power.ds_resp_amor.gato_apaixonado",
+      "category": "power",
+      "name": "Gato Apaixonado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_resp_amor",
+      "item": "Respiração do Amor",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_resp_amor"
+    },
+    {
+      "id": "power.ds_resp_som.partitura_explosiva",
+      "category": "power",
+      "name": "Partitura Explosiva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_resp_som",
+      "item": "Respiração do Som",
+      "damageType": "fire",
+      "animationId": "habilidade:ds_resp_som"
+    },
+    {
+      "id": "power.ds_arte_sono.pesadelo_forcado",
+      "category": "power",
+      "name": "Pesadelo Forçado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_sono",
+      "item": "Arte de Sangue: Sono",
+      "damageType": "shadow",
+      "animationId": "habilidade:ds_arte_sono"
+    },
+    {
+      "id": "technique.ds_arte_sono.sonho_hipnotico",
+      "category": "special",
+      "name": "Sonho Hipnótico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_sono",
+      "item": "Arte de Sangue: Sono",
+      "animationId": "especial:ds_arte_sono"
+    },
+    {
+      "id": "power.ds_arte_tambor.garras_do_tambor",
+      "category": "power",
+      "name": "Garras do Tambor",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_tambor",
+      "item": "Arte de Sangue: Tambores",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_arte_tambor"
+    },
+    {
+      "id": "technique.ds_arte_tambor.girar_o_quarto",
+      "category": "special",
+      "name": "Girar o Quarto",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_tambor",
+      "item": "Arte de Sangue: Tambores",
+      "animationId": "especial:ds_arte_tambor"
+    },
+    {
+      "id": "power.ds_arte_fios.gaiola_de_fios",
+      "category": "power",
+      "name": "Gaiola de Fios",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_fios",
+      "item": "Arte de Sangue: Fios",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_arte_fios"
+    },
+    {
+      "id": "power.ds_arte_obi.danca_das_faixas",
+      "category": "power",
+      "name": "Dança das Faixas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_obi",
+      "item": "Arte de Sangue: Faixas Obi",
+      "damageType": "cut",
+      "animationId": "habilidade:ds_arte_obi"
+    },
+    {
+      "id": "power.ds_arte_jarros.mil_agulhas",
+      "category": "power",
+      "name": "Mil Agulhas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_jarros",
+      "item": "Arte de Sangue: Jarros",
+      "damageType": "projectile",
+      "animationId": "habilidade:ds_arte_jarros"
+    },
+    {
+      "id": "power.ds_nezuko.chama_explosiva",
+      "category": "power",
+      "name": "Chama Explosiva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_nezuko",
+      "item": "Chamas Sangrentas",
+      "damageType": "fire",
+      "animationId": "habilidade:ds_nezuko"
+    },
+    {
+      "id": "form.ds_nezuko.forma_desperta",
+      "category": "form",
+      "name": "Forma Desperta",
+      "trigger": "Forma ativada",
+      "catalogKey": "ds_nezuko",
+      "item": "Chamas Sangrentas",
+      "animationId": "forma:forma-desperta"
+    },
+    {
+      "id": "power.ds_arte_gelo.lotus_congelado",
+      "category": "power",
+      "name": "Lótus Congelado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_gelo",
+      "item": "Arte de Sangue: Gelo",
+      "damageType": "energy",
+      "animationId": "habilidade:ds_arte_gelo"
+    },
+    {
+      "id": "technique.ds_arte_gelo.nevoa_gelada",
+      "category": "special",
+      "name": "Névoa Gelada",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_gelo",
+      "item": "Arte de Sangue: Gelo",
+      "animationId": "especial:ds_arte_gelo"
+    },
+    {
+      "id": "power.ds_arte_destrutiva.estrela_destrutiva",
+      "category": "power",
+      "name": "Estrela Destrutiva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_arte_destrutiva",
+      "item": "Arte de Sangue: Destruição",
+      "damageType": "impact",
+      "animationId": "habilidade:ds_arte_destrutiva"
+    },
+    {
+      "id": "power.ds_biwa.castelo_dobrado",
+      "category": "power",
+      "name": "Castelo Dobrado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_biwa",
+      "item": "Biwa de Nakime",
+      "damageType": "shadow",
+      "animationId": "habilidade:ds_biwa"
+    },
+    {
+      "id": "technique.ds_biwa.portas_do_castelo",
+      "category": "special",
+      "name": "Portas do Castelo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ds_biwa",
+      "item": "Biwa de Nakime",
+      "animationId": "especial:ds_biwa"
+    },
+    {
+      "id": "form.ds_marca.marca_do_cacador",
+      "category": "form",
+      "name": "Marca do Caçador",
+      "trigger": "Forma ativada",
+      "catalogKey": "ds_marca",
+      "item": "Marca do Caçador",
+      "animationId": "forma:marca-do-cacador"
+    },
+    {
+      "id": "consumable.ds_onigiri.use",
+      "category": "consumable",
+      "name": "Onigiri",
+      "trigger": "Consumível usado",
+      "catalogKey": "ds_onigiri",
+      "item": "Onigiri",
+      "animationId": "consumivel:ds_onigiri"
+    },
+    {
+      "id": "consumable.ds_cha.use",
+      "category": "consumable",
+      "name": "Chá de Glicínia",
+      "trigger": "Consumível usado",
+      "catalogKey": "ds_cha",
+      "item": "Chá de Glicínia",
+      "animationId": "consumivel:ds_cha"
+    },
+    {
+      "id": "consumable.ds_tempura.use",
+      "category": "consumable",
+      "name": "Tempurá de Batata-Doce",
+      "trigger": "Consumível usado",
+      "catalogKey": "ds_tempura",
+      "item": "Tempurá de Batata-Doce",
+      "animationId": "consumivel:ds_tempura"
+    },
+    {
+      "id": "consumable.ds_remedio.use",
+      "category": "consumable",
+      "name": "Remédio de Shinobu",
+      "trigger": "Consumível usado",
+      "catalogKey": "ds_remedio",
+      "item": "Remédio de Shinobu",
+      "animationId": "consumivel:ds_remedio"
+    },
+    {
+      "id": "weapon.db_rifle.basic",
+      "category": "weapon",
+      "name": "Rifle da Red Ribbon",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_rifle",
+      "item": "Rifle da Red Ribbon",
+      "damageType": "projectile",
+      "animationId": "golpe:db_rifle"
+    },
+    {
+      "id": "weapon.db_katana.basic",
+      "category": "weapon",
+      "name": "Katana do Yajirobe",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_katana",
+      "item": "Katana do Yajirobe",
+      "damageType": "cut",
+      "animationId": "golpe:db_katana"
+    },
+    {
+      "id": "weapon.db_nyoibo.basic",
+      "category": "weapon",
+      "name": "Nyoibo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_nyoibo",
+      "item": "Nyoibo",
+      "damageType": "impact",
+      "animationId": "golpe:db_nyoibo"
+    },
+    {
+      "id": "weapon.db_nyoibo.estique_nyoibo",
+      "category": "weapon_skill",
+      "name": "Estique, Nyoibo!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_nyoibo",
+      "item": "Nyoibo",
+      "damageType": "impact",
+      "animationId": "habilidade:db_nyoibo"
+    },
+    {
+      "id": "weapon.db_espada_trunks.basic",
+      "category": "weapon",
+      "name": "Espada do Trunks",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_espada_trunks",
+      "item": "Espada do Trunks",
+      "damageType": "cut",
+      "animationId": "golpe:db_espada_trunks"
+    },
+    {
+      "id": "weapon.db_espada_trunks.corte_do_futuro",
+      "category": "weapon_skill",
+      "name": "Corte do Futuro",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_espada_trunks",
+      "item": "Espada do Trunks",
+      "damageType": "cut",
+      "animationId": "habilidade:db_espada_trunks"
+    },
+    {
+      "id": "weapon.db_espada_z.basic",
+      "category": "weapon",
+      "name": "Espada Z",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_espada_z",
+      "item": "Espada Z",
+      "damageType": "cut",
+      "animationId": "golpe:db_espada_z"
+    },
+    {
+      "id": "weapon.db_espada_dabura.basic",
+      "category": "weapon",
+      "name": "Espada de Dabura",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_espada_dabura",
+      "item": "Espada de Dabura",
+      "damageType": "cut",
+      "animationId": "golpe:db_espada_dabura"
+    },
+    {
+      "id": "power.db_taiyoken.flash_solar",
+      "category": "power",
+      "name": "Flash Solar",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_taiyoken",
+      "item": "Taiyoken",
+      "damageType": "energy",
+      "animationId": "habilidade:db_taiyoken"
+    },
+    {
+      "id": "technique.db_taiyoken.taiyoken",
+      "category": "special",
+      "name": "Taiyoken",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_taiyoken",
+      "item": "Taiyoken",
+      "animationId": "especial:db_taiyoken"
+    },
+    {
+      "id": "power.db_dodonpa.dodonpa",
+      "category": "power",
+      "name": "Dodonpa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_dodonpa",
+      "item": "Dodonpa",
+      "damageType": "energy",
+      "animationId": "habilidade:db_dodonpa"
+    },
+    {
+      "id": "power.db_masenko.masenko_ha",
+      "category": "power",
+      "name": "Masenko-ha",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_masenko",
+      "item": "Masenko",
+      "damageType": "energy",
+      "animationId": "habilidade:db_masenko"
+    },
+    {
+      "id": "power.db_bakuhatsuha.bakuhatsuha",
+      "category": "power",
+      "name": "Bakuhatsuha",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_bakuhatsuha",
+      "item": "Bakuhatsuha",
+      "damageType": "energy",
+      "animationId": "habilidade:db_bakuhatsuha"
+    },
+    {
+      "id": "power.db_kaioken.punho_do_kaioh",
+      "category": "power",
+      "name": "Punho do Kaioh",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_kaioken",
+      "item": "Kaioken",
+      "damageType": "impact",
+      "animationId": "habilidade:db_kaioken"
+    },
+    {
+      "id": "form.db_kaioken.kaioken_x2",
+      "category": "form",
+      "name": "Kaioken x2",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_kaioken",
+      "item": "Kaioken",
+      "animationId": "forma:kaioken-x2"
+    },
+    {
+      "id": "form.db_kaioken.kaioken_x10",
+      "category": "form",
+      "name": "Kaioken x10",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_kaioken",
+      "item": "Kaioken",
+      "animationId": "forma:kaioken-x10"
+    },
+    {
+      "id": "form.db_kaioken.kaioken_x20",
+      "category": "form",
+      "name": "Kaioken x20",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_kaioken",
+      "item": "Kaioken",
+      "animationId": "forma:kaioken-x20"
+    },
+    {
+      "id": "power.db_kikoho.kikoho",
+      "category": "power",
+      "name": "Kikōhō",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_kikoho",
+      "item": "Kikōhō",
+      "damageType": "energy",
+      "animationId": "habilidade:db_kikoho"
+    },
+    {
+      "id": "power.db_raio_morte.death_beam",
+      "category": "power",
+      "name": "Death Beam",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_raio_morte",
+      "item": "Raio da Morte",
+      "damageType": "energy",
+      "animationId": "habilidade:db_raio_morte"
+    },
+    {
+      "id": "power.db_mafuba.onda_seladora",
+      "category": "power",
+      "name": "Onda Seladora",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_mafuba",
+      "item": "Mafūba",
+      "damageType": "shadow",
+      "animationId": "habilidade:db_mafuba"
+    },
+    {
+      "id": "technique.db_mafuba.mafuba",
+      "category": "special",
+      "name": "Mafūba",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_mafuba",
+      "item": "Mafūba",
+      "animationId": "especial:db_mafuba"
+    },
+    {
+      "id": "power.db_teleporte.kamehameha_instantaneo",
+      "category": "power",
+      "name": "Kamehameha Instantâneo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_teleporte",
+      "item": "Teletransporte",
+      "damageType": "impact",
+      "animationId": "habilidade:db_teleporte"
+    },
+    {
+      "id": "technique.db_teleporte.teletransporte",
+      "category": "special",
+      "name": "Teletransporte",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_teleporte",
+      "item": "Teletransporte",
+      "animationId": "especial:db_teleporte"
+    },
+    {
+      "id": "power.db_troca.raio_do_capitao",
+      "category": "power",
+      "name": "Raio do Capitão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_troca",
+      "item": "Troca de Corpos",
+      "damageType": "energy",
+      "animationId": "habilidade:db_troca"
+    },
+    {
+      "id": "technique.db_troca.troca_de_corpos",
+      "category": "special",
+      "name": "Troca de Corpos",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_troca",
+      "item": "Troca de Corpos",
+      "animationId": "especial:db_troca"
+    },
+    {
+      "id": "power.db_doce.raio_de_doce",
+      "category": "power",
+      "name": "Raio de Doce",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_doce",
+      "item": "Raio de Doce",
+      "damageType": "energy",
+      "animationId": "habilidade:db_doce"
+    },
+    {
+      "id": "technique.db_doce.corpo_elastico",
+      "category": "special",
+      "name": "Corpo Elástico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_doce",
+      "item": "Raio de Doce",
+      "animationId": "especial:db_doce"
+    },
+    {
+      "id": "power.db_supernova.supernova",
+      "category": "power",
+      "name": "Supernova",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_supernova",
+      "item": "Supernova",
+      "damageType": "energy",
+      "animationId": "habilidade:db_supernova"
+    },
+    {
+      "id": "power.db_fusao.super_ataque_kamikaze",
+      "category": "power",
+      "name": "Super Ataque Kamikaze",
+      "trigger": "Ação resolvida",
+      "catalogKey": "db_fusao",
+      "item": "Dança da Fusão",
+      "damageType": "energy",
+      "animationId": "habilidade:db_fusao"
+    },
+    {
+      "id": "form.db_fusao.gotenks",
+      "category": "form",
+      "name": "Gotenks",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_fusao",
+      "item": "Dança da Fusão",
+      "animationId": "forma:gotenks"
+    },
+    {
+      "id": "form.db_cauda.oozaru",
+      "category": "form",
+      "name": "Oozaru",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_cauda",
+      "item": "Cauda Saiyajin",
+      "animationId": "forma:oozaru"
+    },
+    {
+      "id": "form.db_ssj2.super_saiyajin_2",
+      "category": "form",
+      "name": "Super Saiyajin 2",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_ssj2",
+      "item": "Despertar Super Saiyajin 2",
+      "animationId": "forma:super-saiyajin-2"
+    },
+    {
+      "id": "form.db_ssj2.super_saiyajin_3",
+      "category": "form",
+      "name": "Super Saiyajin 3",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_ssj2",
+      "item": "Despertar Super Saiyajin 2",
+      "animationId": "forma:super-saiyajin-3"
+    },
+    {
+      "id": "form.db_ki_divino.super_saiyajin_blue",
+      "category": "form",
+      "name": "Super Saiyajin Blue",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_ki_divino",
+      "item": "Ki Divino",
+      "animationId": "forma:super-saiyajin-blue"
+    },
+    {
+      "id": "form.db_ki_divino.ultra_instinto",
+      "category": "form",
+      "name": "Ultra Instinto",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_ki_divino",
+      "item": "Ki Divino",
+      "animationId": "forma:ultra-instinto"
+    },
+    {
+      "id": "form.db_potara.vegetto",
+      "category": "form",
+      "name": "Vegetto",
+      "trigger": "Forma ativada",
+      "catalogKey": "db_potara",
+      "item": "Brincos Potara",
+      "animationId": "forma:vegetto"
+    },
+    {
+      "id": "consumable.db_bolinhos.use",
+      "category": "consumable",
+      "name": "Bolinhos da Chi-Chi",
+      "trigger": "Consumível usado",
+      "catalogKey": "db_bolinhos",
+      "item": "Bolinhos da Chi-Chi",
+      "animationId": "consumivel:db_bolinhos"
+    },
+    {
+      "id": "consumable.db_agua_karin.use",
+      "category": "consumable",
+      "name": "Água Sagrada do Karin",
+      "trigger": "Consumível usado",
+      "catalogKey": "db_agua_karin",
+      "item": "Água Sagrada do Karin",
+      "animationId": "consumivel:db_agua_karin"
+    },
+    {
+      "id": "consumable.db_agua_ultra.use",
+      "category": "consumable",
+      "name": "Água Ultra Divina",
+      "trigger": "Consumível usado",
+      "catalogKey": "db_agua_ultra",
+      "item": "Água Ultra Divina",
+      "animationId": "consumivel:db_agua_ultra"
+    },
+    {
+      "id": "enemy.one_piece.01_alvida.basic",
+      "category": "enemy",
+      "name": "Alvida · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.01_alvida.heavy",
+      "category": "enemy",
+      "name": "Alvida · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.02_capitao_morgan.basic",
+      "category": "enemy",
+      "name": "Capitão Morgan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.02_capitao_morgan.heavy",
+      "category": "enemy",
+      "name": "Capitão Morgan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.03_buggy.basic",
+      "category": "enemy",
+      "name": "Buggy · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.03_buggy.special",
+      "category": "enemy",
+      "name": "Buggy · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 3,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.03_buggy.heavy",
+      "category": "enemy",
+      "name": "Buggy · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.04_don_krieg.basic",
+      "category": "enemy",
+      "name": "Don Krieg · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.04_don_krieg.heavy",
+      "category": "enemy",
+      "name": "Don Krieg · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.05_kuro.basic",
+      "category": "enemy",
+      "name": "Kuro · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.05_kuro.special",
+      "category": "enemy",
+      "name": "Kuro · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 5,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.05_kuro.heavy",
+      "category": "enemy",
+      "name": "Kuro · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 5,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.06_alvida.basic",
+      "category": "enemy",
+      "name": "Alvida · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.06_alvida.heavy",
+      "category": "enemy",
+      "name": "Alvida · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.07_capitao_morgan.basic",
+      "category": "enemy",
+      "name": "Capitão Morgan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.07_capitao_morgan.heavy",
+      "category": "enemy",
+      "name": "Capitão Morgan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.08_buggy.basic",
+      "category": "enemy",
+      "name": "Buggy · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.08_buggy.special",
+      "category": "enemy",
+      "name": "Buggy · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 8,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.08_buggy.heavy",
+      "category": "enemy",
+      "name": "Buggy · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.09_don_krieg.basic",
+      "category": "enemy",
+      "name": "Don Krieg · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.09_don_krieg.heavy",
+      "category": "enemy",
+      "name": "Don Krieg · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.10_arlong.basic",
+      "category": "enemy",
+      "name": "Arlong · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.10_arlong.special",
+      "category": "enemy",
+      "name": "Arlong · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 10,
+      "animationId": "inimigo:one-piece:10:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.10_arlong.heavy",
+      "category": "enemy",
+      "name": "Arlong · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 10,
+      "animationId": "inimigo:one-piece:10:pesado"
+    },
+    {
+      "id": "enemy.one_piece.11_wapol.basic",
+      "category": "enemy",
+      "name": "Wapol · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.11_wapol.heavy",
+      "category": "enemy",
+      "name": "Wapol · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.12_mr_5.basic",
+      "category": "enemy",
+      "name": "Mr. 5 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.12_mr_5.heavy",
+      "category": "enemy",
+      "name": "Mr. 5 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.13_miss_valentine.basic",
+      "category": "enemy",
+      "name": "Miss Valentine · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.13_miss_valentine.heavy",
+      "category": "enemy",
+      "name": "Miss Valentine · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.14_mr_3.basic",
+      "category": "enemy",
+      "name": "Mr. 3 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.14_mr_3.heavy",
+      "category": "enemy",
+      "name": "Mr. 3 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.15_mr_1.basic",
+      "category": "enemy",
+      "name": "Mr. 1 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.15_mr_1.special",
+      "category": "enemy",
+      "name": "Mr. 1 · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 15,
+      "animationId": "inimigo:one-piece:15:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.15_mr_1.heavy",
+      "category": "enemy",
+      "name": "Mr. 1 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 15,
+      "animationId": "inimigo:one-piece:15:pesado"
+    },
+    {
+      "id": "enemy.one_piece.16_wapol.basic",
+      "category": "enemy",
+      "name": "Wapol · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.16_wapol.heavy",
+      "category": "enemy",
+      "name": "Wapol · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.17_mr_5.basic",
+      "category": "enemy",
+      "name": "Mr. 5 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.17_mr_5.heavy",
+      "category": "enemy",
+      "name": "Mr. 5 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.18_miss_valentine.basic",
+      "category": "enemy",
+      "name": "Miss Valentine · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.18_miss_valentine.heavy",
+      "category": "enemy",
+      "name": "Miss Valentine · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.19_mr_3.basic",
+      "category": "enemy",
+      "name": "Mr. 3 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.19_mr_3.heavy",
+      "category": "enemy",
+      "name": "Mr. 3 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.20_crocodile.basic",
+      "category": "enemy",
+      "name": "Crocodile · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.20_crocodile.special",
+      "category": "enemy",
+      "name": "Crocodile · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 20,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.20_crocodile.heavy",
+      "category": "enemy",
+      "name": "Crocodile · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 20,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.21_blueno.basic",
+      "category": "enemy",
+      "name": "Blueno · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.21_blueno.heavy",
+      "category": "enemy",
+      "name": "Blueno · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.22_jabra.basic",
+      "category": "enemy",
+      "name": "Jabra · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.22_jabra.heavy",
+      "category": "enemy",
+      "name": "Jabra · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.23_kumadori.basic",
+      "category": "enemy",
+      "name": "Kumadori · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.23_kumadori.heavy",
+      "category": "enemy",
+      "name": "Kumadori · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.24_kalifa.basic",
+      "category": "enemy",
+      "name": "Kalifa · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.24_kalifa.heavy",
+      "category": "enemy",
+      "name": "Kalifa · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.25_kaku.basic",
+      "category": "enemy",
+      "name": "Kaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.25_kaku.special",
+      "category": "enemy",
+      "name": "Kaku · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 25,
+      "animationId": "inimigo:one-piece:25:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.25_kaku.heavy",
+      "category": "enemy",
+      "name": "Kaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 25,
+      "animationId": "inimigo:one-piece:25:pesado"
+    },
+    {
+      "id": "enemy.one_piece.26_blueno.basic",
+      "category": "enemy",
+      "name": "Blueno · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.26_blueno.heavy",
+      "category": "enemy",
+      "name": "Blueno · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.27_jabra.basic",
+      "category": "enemy",
+      "name": "Jabra · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.27_jabra.heavy",
+      "category": "enemy",
+      "name": "Jabra · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.28_kumadori.basic",
+      "category": "enemy",
+      "name": "Kumadori · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.28_kumadori.heavy",
+      "category": "enemy",
+      "name": "Kumadori · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.29_kalifa.basic",
+      "category": "enemy",
+      "name": "Kalifa · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.29_kalifa.heavy",
+      "category": "enemy",
+      "name": "Kalifa · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.30_rob_lucci.basic",
+      "category": "enemy",
+      "name": "Rob Lucci · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.30_rob_lucci.special",
+      "category": "enemy",
+      "name": "Rob Lucci · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 30,
+      "animationId": "inimigo:one-piece:30:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.30_rob_lucci.heavy",
+      "category": "enemy",
+      "name": "Rob Lucci · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 30,
+      "animationId": "inimigo:one-piece:30:pesado"
+    },
+    {
+      "id": "enemy.one_piece.31_pacifista.basic",
+      "category": "enemy",
+      "name": "Pacifista · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.31_pacifista.heavy",
+      "category": "enemy",
+      "name": "Pacifista · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.32_smoker.basic",
+      "category": "enemy",
+      "name": "Smoker · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.32_smoker.heavy",
+      "category": "enemy",
+      "name": "Smoker · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.33_magellan.basic",
+      "category": "enemy",
+      "name": "Magellan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.33_magellan.heavy",
+      "category": "enemy",
+      "name": "Magellan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.34_aokiji.basic",
+      "category": "enemy",
+      "name": "Aokiji · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.34_aokiji.special",
+      "category": "enemy",
+      "name": "Aokiji · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 34,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.34_aokiji.heavy",
+      "category": "enemy",
+      "name": "Aokiji · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.35_kizaru.basic",
+      "category": "enemy",
+      "name": "Kizaru · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.35_kizaru.special",
+      "category": "enemy",
+      "name": "Kizaru · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 35,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.35_kizaru.heavy",
+      "category": "enemy",
+      "name": "Kizaru · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 35,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.36_pacifista.basic",
+      "category": "enemy",
+      "name": "Pacifista · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.36_pacifista.heavy",
+      "category": "enemy",
+      "name": "Pacifista · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.37_smoker.basic",
+      "category": "enemy",
+      "name": "Smoker · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.37_smoker.heavy",
+      "category": "enemy",
+      "name": "Smoker · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.38_magellan.basic",
+      "category": "enemy",
+      "name": "Magellan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.38_magellan.heavy",
+      "category": "enemy",
+      "name": "Magellan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.39_aokiji.basic",
+      "category": "enemy",
+      "name": "Aokiji · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.39_aokiji.special",
+      "category": "enemy",
+      "name": "Aokiji · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 39,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.one_piece.39_aokiji.heavy",
+      "category": "enemy",
+      "name": "Aokiji · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.40_akainu.basic",
+      "category": "enemy",
+      "name": "Akainu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.40_akainu.special",
+      "category": "enemy",
+      "name": "Akainu · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 40,
+      "animationId": "inimigo:one-piece:40:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.40_akainu.heavy",
+      "category": "enemy",
+      "name": "Akainu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 40,
+      "animationId": "inimigo:one-piece:40:pesado"
+    },
+    {
+      "id": "enemy.one_piece.41_gifter.basic",
+      "category": "enemy",
+      "name": "Gifter · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.41_gifter.heavy",
+      "category": "enemy",
+      "name": "Gifter · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.42_basil_hawkins.basic",
+      "category": "enemy",
+      "name": "Basil Hawkins · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.42_basil_hawkins.heavy",
+      "category": "enemy",
+      "name": "Basil Hawkins · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.43_jack.basic",
+      "category": "enemy",
+      "name": "Jack · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.43_jack.heavy",
+      "category": "enemy",
+      "name": "Jack · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 43,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.44_queen.basic",
+      "category": "enemy",
+      "name": "Queen · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.44_queen.heavy",
+      "category": "enemy",
+      "name": "Queen · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 44,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.45_king.basic",
+      "category": "enemy",
+      "name": "King · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.45_king.special",
+      "category": "enemy",
+      "name": "King · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 45,
+      "animationId": "inimigo:one-piece:45:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.45_king.heavy",
+      "category": "enemy",
+      "name": "King · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 45,
+      "animationId": "inimigo:one-piece:45:pesado"
+    },
+    {
+      "id": "enemy.one_piece.46_gifter.basic",
+      "category": "enemy",
+      "name": "Gifter · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.46_gifter.heavy",
+      "category": "enemy",
+      "name": "Gifter · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.47_basil_hawkins.basic",
+      "category": "enemy",
+      "name": "Basil Hawkins · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.47_basil_hawkins.heavy",
+      "category": "enemy",
+      "name": "Basil Hawkins · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.48_jack.basic",
+      "category": "enemy",
+      "name": "Jack · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.48_jack.heavy",
+      "category": "enemy",
+      "name": "Jack · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 48,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.49_queen.basic",
+      "category": "enemy",
+      "name": "Queen · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.49_queen.heavy",
+      "category": "enemy",
+      "name": "Queen · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 49,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.one_piece.50_kaido.basic",
+      "category": "enemy",
+      "name": "Kaido · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.one_piece.50_kaido.special",
+      "category": "enemy",
+      "name": "Kaido · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 50,
+      "animationId": "inimigo:one-piece:50:preparacao"
+    },
+    {
+      "id": "enemy.one_piece.50_kaido.heavy",
+      "category": "enemy",
+      "name": "Kaido · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "one-piece",
+      "floor": 50,
+      "animationId": "inimigo:one-piece:50:pesado"
+    },
+    {
+      "id": "enemy.naruto.01_gozu.basic",
+      "category": "enemy",
+      "name": "Gōzu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.01_gozu.heavy",
+      "category": "enemy",
+      "name": "Gōzu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.02_meizu.basic",
+      "category": "enemy",
+      "name": "Meizu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.02_meizu.heavy",
+      "category": "enemy",
+      "name": "Meizu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.03_mercenario_de_gato.basic",
+      "category": "enemy",
+      "name": "Mercenário de Gatō · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.03_mercenario_de_gato.heavy",
+      "category": "enemy",
+      "name": "Mercenário de Gatō · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.04_ninja_da_nevoa.basic",
+      "category": "enemy",
+      "name": "Ninja da Névoa · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.04_ninja_da_nevoa.heavy",
+      "category": "enemy",
+      "name": "Ninja da Névoa · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.05_haku.basic",
+      "category": "enemy",
+      "name": "Haku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.05_haku.special",
+      "category": "enemy",
+      "name": "Haku · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 5,
+      "animationId": "inimigo:naruto:5:preparacao"
+    },
+    {
+      "id": "enemy.naruto.05_haku.heavy",
+      "category": "enemy",
+      "name": "Haku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 5,
+      "animationId": "inimigo:naruto:5:pesado"
+    },
+    {
+      "id": "enemy.naruto.06_gozu.basic",
+      "category": "enemy",
+      "name": "Gōzu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.06_gozu.heavy",
+      "category": "enemy",
+      "name": "Gōzu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.07_meizu.basic",
+      "category": "enemy",
+      "name": "Meizu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.07_meizu.heavy",
+      "category": "enemy",
+      "name": "Meizu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.08_mercenario_de_gato.basic",
+      "category": "enemy",
+      "name": "Mercenário de Gatō · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.08_mercenario_de_gato.heavy",
+      "category": "enemy",
+      "name": "Mercenário de Gatō · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.09_ninja_da_nevoa.basic",
+      "category": "enemy",
+      "name": "Ninja da Névoa · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.09_ninja_da_nevoa.heavy",
+      "category": "enemy",
+      "name": "Ninja da Névoa · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.10_zabuza.basic",
+      "category": "enemy",
+      "name": "Zabuza · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.10_zabuza.special",
+      "category": "enemy",
+      "name": "Zabuza · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 10,
+      "animationId": "inimigo:nevoa"
+    },
+    {
+      "id": "enemy.naruto.10_zabuza.heavy",
+      "category": "enemy",
+      "name": "Zabuza · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 10,
+      "animationId": "inimigo:emboscada"
+    },
+    {
+      "id": "enemy.naruto.11_zaku.basic",
+      "category": "enemy",
+      "name": "Zaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.11_zaku.heavy",
+      "category": "enemy",
+      "name": "Zaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.12_dosu.basic",
+      "category": "enemy",
+      "name": "Dosu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.12_dosu.heavy",
+      "category": "enemy",
+      "name": "Dosu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.13_kankuro.basic",
+      "category": "enemy",
+      "name": "Kankuro · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.13_kankuro.heavy",
+      "category": "enemy",
+      "name": "Kankuro · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.14_neji_hyuga.basic",
+      "category": "enemy",
+      "name": "Neji Hyūga · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.14_neji_hyuga.special",
+      "category": "enemy",
+      "name": "Neji Hyūga · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 14,
+      "animationId": "inimigo:naruto:14:preparacao"
+    },
+    {
+      "id": "enemy.naruto.14_neji_hyuga.heavy",
+      "category": "enemy",
+      "name": "Neji Hyūga · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 14,
+      "animationId": "inimigo:naruto:14:pesado"
+    },
+    {
+      "id": "enemy.naruto.15_kabuto.basic",
+      "category": "enemy",
+      "name": "Kabuto · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.15_kabuto.special",
+      "category": "enemy",
+      "name": "Kabuto · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 15,
+      "animationId": "inimigo:naruto:15:preparacao"
+    },
+    {
+      "id": "enemy.naruto.15_kabuto.heavy",
+      "category": "enemy",
+      "name": "Kabuto · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 15,
+      "animationId": "inimigo:naruto:15:pesado"
+    },
+    {
+      "id": "enemy.naruto.16_zaku.basic",
+      "category": "enemy",
+      "name": "Zaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.16_zaku.heavy",
+      "category": "enemy",
+      "name": "Zaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.17_dosu.basic",
+      "category": "enemy",
+      "name": "Dosu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.17_dosu.heavy",
+      "category": "enemy",
+      "name": "Dosu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.18_kankuro.basic",
+      "category": "enemy",
+      "name": "Kankuro · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.18_kankuro.heavy",
+      "category": "enemy",
+      "name": "Kankuro · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.19_neji_hyuga.basic",
+      "category": "enemy",
+      "name": "Neji Hyūga · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.19_neji_hyuga.special",
+      "category": "enemy",
+      "name": "Neji Hyūga · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 19,
+      "animationId": "inimigo:naruto:19:preparacao"
+    },
+    {
+      "id": "enemy.naruto.19_neji_hyuga.heavy",
+      "category": "enemy",
+      "name": "Neji Hyūga · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 19,
+      "animationId": "inimigo:naruto:19:pesado"
+    },
+    {
+      "id": "enemy.naruto.20_gaara.basic",
+      "category": "enemy",
+      "name": "Gaara · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.20_gaara.special",
+      "category": "enemy",
+      "name": "Gaara · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 20,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.naruto.20_gaara.heavy",
+      "category": "enemy",
+      "name": "Gaara · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 20,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.21_jirobo.basic",
+      "category": "enemy",
+      "name": "Jirōbō · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.21_jirobo.heavy",
+      "category": "enemy",
+      "name": "Jirōbō · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.22_kidomaru.basic",
+      "category": "enemy",
+      "name": "Kidōmaru · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.22_kidomaru.heavy",
+      "category": "enemy",
+      "name": "Kidōmaru · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.23_tayuya.basic",
+      "category": "enemy",
+      "name": "Tayuya · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.23_tayuya.heavy",
+      "category": "enemy",
+      "name": "Tayuya · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.24_sakon.basic",
+      "category": "enemy",
+      "name": "Sakon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.24_sakon.heavy",
+      "category": "enemy",
+      "name": "Sakon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.25_kimimaro.basic",
+      "category": "enemy",
+      "name": "Kimimaro · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.25_kimimaro.special",
+      "category": "enemy",
+      "name": "Kimimaro · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 25,
+      "animationId": "inimigo:naruto:25:preparacao"
+    },
+    {
+      "id": "enemy.naruto.25_kimimaro.heavy",
+      "category": "enemy",
+      "name": "Kimimaro · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 25,
+      "animationId": "inimigo:naruto:25:pesado"
+    },
+    {
+      "id": "enemy.naruto.26_jirobo.basic",
+      "category": "enemy",
+      "name": "Jirōbō · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.26_jirobo.heavy",
+      "category": "enemy",
+      "name": "Jirōbō · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.27_kidomaru.basic",
+      "category": "enemy",
+      "name": "Kidōmaru · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.27_kidomaru.heavy",
+      "category": "enemy",
+      "name": "Kidōmaru · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.28_tayuya.basic",
+      "category": "enemy",
+      "name": "Tayuya · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.28_tayuya.heavy",
+      "category": "enemy",
+      "name": "Tayuya · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.29_sakon.basic",
+      "category": "enemy",
+      "name": "Sakon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.29_sakon.heavy",
+      "category": "enemy",
+      "name": "Sakon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.30_sasuke.basic",
+      "category": "enemy",
+      "name": "Sasuke · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.30_sasuke.special",
+      "category": "enemy",
+      "name": "Sasuke · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 30,
+      "animationId": "inimigo:naruto:30:preparacao"
+    },
+    {
+      "id": "enemy.naruto.30_sasuke.heavy",
+      "category": "enemy",
+      "name": "Sasuke · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 30,
+      "animationId": "inimigo:naruto:30:pesado"
+    },
+    {
+      "id": "enemy.naruto.31_hidan.basic",
+      "category": "enemy",
+      "name": "Hidan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.31_hidan.heavy",
+      "category": "enemy",
+      "name": "Hidan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.32_kakuzu.basic",
+      "category": "enemy",
+      "name": "Kakuzu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.32_kakuzu.heavy",
+      "category": "enemy",
+      "name": "Kakuzu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.33_deidara.basic",
+      "category": "enemy",
+      "name": "Deidara · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.33_deidara.heavy",
+      "category": "enemy",
+      "name": "Deidara · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.34_sasori.basic",
+      "category": "enemy",
+      "name": "Sasori · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.34_sasori.heavy",
+      "category": "enemy",
+      "name": "Sasori · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.35_kisame.basic",
+      "category": "enemy",
+      "name": "Kisame · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.35_kisame.special",
+      "category": "enemy",
+      "name": "Kisame · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 35,
+      "animationId": "inimigo:naruto:35:preparacao"
+    },
+    {
+      "id": "enemy.naruto.35_kisame.heavy",
+      "category": "enemy",
+      "name": "Kisame · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 35,
+      "animationId": "inimigo:naruto:35:pesado"
+    },
+    {
+      "id": "enemy.naruto.36_hidan.basic",
+      "category": "enemy",
+      "name": "Hidan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.36_hidan.heavy",
+      "category": "enemy",
+      "name": "Hidan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.37_kakuzu.basic",
+      "category": "enemy",
+      "name": "Kakuzu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.37_kakuzu.heavy",
+      "category": "enemy",
+      "name": "Kakuzu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.38_deidara.basic",
+      "category": "enemy",
+      "name": "Deidara · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.38_deidara.heavy",
+      "category": "enemy",
+      "name": "Deidara · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.39_sasori.basic",
+      "category": "enemy",
+      "name": "Sasori · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.39_sasori.heavy",
+      "category": "enemy",
+      "name": "Sasori · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.40_itachi.basic",
+      "category": "enemy",
+      "name": "Itachi · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.40_itachi.special",
+      "category": "enemy",
+      "name": "Itachi · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 40,
+      "animationId": "inimigo:naruto:40:preparacao"
+    },
+    {
+      "id": "enemy.naruto.40_itachi.heavy",
+      "category": "enemy",
+      "name": "Itachi · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 40,
+      "animationId": "inimigo:naruto:40:pesado"
+    },
+    {
+      "id": "enemy.naruto.41_zetsu_branco.basic",
+      "category": "enemy",
+      "name": "Zetsu Branco · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.41_zetsu_branco.heavy",
+      "category": "enemy",
+      "name": "Zetsu Branco · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.42_kinkaku.basic",
+      "category": "enemy",
+      "name": "Kinkaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.42_kinkaku.heavy",
+      "category": "enemy",
+      "name": "Kinkaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.43_nagato.basic",
+      "category": "enemy",
+      "name": "Nagato · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.43_nagato.special",
+      "category": "enemy",
+      "name": "Nagato · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 43,
+      "animationId": "inimigo:naruto:43:preparacao"
+    },
+    {
+      "id": "enemy.naruto.43_nagato.heavy",
+      "category": "enemy",
+      "name": "Nagato · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 43,
+      "animationId": "inimigo:naruto:43:pesado"
+    },
+    {
+      "id": "enemy.naruto.44_hashirama_reanimado.basic",
+      "category": "enemy",
+      "name": "Hashirama Reanimado · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.44_hashirama_reanimado.special",
+      "category": "enemy",
+      "name": "Hashirama Reanimado · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 44,
+      "animationId": "inimigo:naruto:44:preparacao"
+    },
+    {
+      "id": "enemy.naruto.44_hashirama_reanimado.heavy",
+      "category": "enemy",
+      "name": "Hashirama Reanimado · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 44,
+      "animationId": "inimigo:naruto:44:pesado"
+    },
+    {
+      "id": "enemy.naruto.45_obito.basic",
+      "category": "enemy",
+      "name": "Obito · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.45_obito.special",
+      "category": "enemy",
+      "name": "Obito · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 45,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.naruto.45_obito.heavy",
+      "category": "enemy",
+      "name": "Obito · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 45,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.46_zetsu_branco.basic",
+      "category": "enemy",
+      "name": "Zetsu Branco · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.46_zetsu_branco.heavy",
+      "category": "enemy",
+      "name": "Zetsu Branco · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.47_kinkaku.basic",
+      "category": "enemy",
+      "name": "Kinkaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.47_kinkaku.heavy",
+      "category": "enemy",
+      "name": "Kinkaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.naruto.48_nagato.basic",
+      "category": "enemy",
+      "name": "Nagato · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.48_nagato.special",
+      "category": "enemy",
+      "name": "Nagato · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 48,
+      "animationId": "inimigo:naruto:48:preparacao"
+    },
+    {
+      "id": "enemy.naruto.48_nagato.heavy",
+      "category": "enemy",
+      "name": "Nagato · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 48,
+      "animationId": "inimigo:naruto:48:pesado"
+    },
+    {
+      "id": "enemy.naruto.49_hashirama_reanimado.basic",
+      "category": "enemy",
+      "name": "Hashirama Reanimado · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.49_hashirama_reanimado.special",
+      "category": "enemy",
+      "name": "Hashirama Reanimado · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 49,
+      "animationId": "inimigo:naruto:49:preparacao"
+    },
+    {
+      "id": "enemy.naruto.49_hashirama_reanimado.heavy",
+      "category": "enemy",
+      "name": "Hashirama Reanimado · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 49,
+      "animationId": "inimigo:naruto:49:pesado"
+    },
+    {
+      "id": "enemy.naruto.50_madara.basic",
+      "category": "enemy",
+      "name": "Madara · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.naruto.50_madara.special",
+      "category": "enemy",
+      "name": "Madara · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 50,
+      "animationId": "inimigo:naruto:50:preparacao"
+    },
+    {
+      "id": "enemy.naruto.50_madara.heavy",
+      "category": "enemy",
+      "name": "Madara · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "naruto",
+      "floor": 50,
+      "animationId": "inimigo:naruto:50:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.01_demonio_novato.basic",
+      "category": "enemy",
+      "name": "Demônio Novato · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.01_demonio_novato.heavy",
+      "category": "enemy",
+      "name": "Demônio Novato · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.02_demonio_do_pantano.basic",
+      "category": "enemy",
+      "name": "Demônio do Pântano · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.02_demonio_do_pantano.heavy",
+      "category": "enemy",
+      "name": "Demônio do Pântano · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.03_susamaru.basic",
+      "category": "enemy",
+      "name": "Susamaru · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.03_susamaru.heavy",
+      "category": "enemy",
+      "name": "Susamaru · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.04_yahaba.basic",
+      "category": "enemy",
+      "name": "Yahaba · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.04_yahaba.heavy",
+      "category": "enemy",
+      "name": "Yahaba · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.05_demonio_da_mao.basic",
+      "category": "enemy",
+      "name": "Demônio da Mão · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.05_demonio_da_mao.special",
+      "category": "enemy",
+      "name": "Demônio da Mão · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 5,
+      "animationId": "inimigo:demon-slayer:5:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.05_demonio_da_mao.heavy",
+      "category": "enemy",
+      "name": "Demônio da Mão · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 5,
+      "animationId": "inimigo:demon-slayer:5:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.06_demonio_novato.basic",
+      "category": "enemy",
+      "name": "Demônio Novato · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.06_demonio_novato.heavy",
+      "category": "enemy",
+      "name": "Demônio Novato · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.07_demonio_do_pantano.basic",
+      "category": "enemy",
+      "name": "Demônio do Pântano · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.07_demonio_do_pantano.heavy",
+      "category": "enemy",
+      "name": "Demônio do Pântano · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.08_susamaru.basic",
+      "category": "enemy",
+      "name": "Susamaru · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.08_susamaru.heavy",
+      "category": "enemy",
+      "name": "Susamaru · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.09_yahaba.basic",
+      "category": "enemy",
+      "name": "Yahaba · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.09_yahaba.heavy",
+      "category": "enemy",
+      "name": "Yahaba · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.10_kyogai.basic",
+      "category": "enemy",
+      "name": "Kyogai · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.10_kyogai.special",
+      "category": "enemy",
+      "name": "Kyogai · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 10,
+      "animationId": "inimigo:demon-slayer:10:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.10_kyogai.heavy",
+      "category": "enemy",
+      "name": "Kyogai · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 10,
+      "animationId": "inimigo:demon-slayer:10:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.11_aranha_filha.basic",
+      "category": "enemy",
+      "name": "Aranha Filha · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.11_aranha_filha.heavy",
+      "category": "enemy",
+      "name": "Aranha Filha · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.12_aranha_irmao.basic",
+      "category": "enemy",
+      "name": "Aranha Irmão · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.12_aranha_irmao.heavy",
+      "category": "enemy",
+      "name": "Aranha Irmão · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.13_aranha_mae.basic",
+      "category": "enemy",
+      "name": "Aranha Mãe · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.13_aranha_mae.heavy",
+      "category": "enemy",
+      "name": "Aranha Mãe · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.14_aranha_irma.basic",
+      "category": "enemy",
+      "name": "Aranha Irmã · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.14_aranha_irma.heavy",
+      "category": "enemy",
+      "name": "Aranha Irmã · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.15_pai_aranha.basic",
+      "category": "enemy",
+      "name": "Pai Aranha · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.15_pai_aranha.special",
+      "category": "enemy",
+      "name": "Pai Aranha · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 15,
+      "animationId": "inimigo:demon-slayer:15:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.15_pai_aranha.heavy",
+      "category": "enemy",
+      "name": "Pai Aranha · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 15,
+      "animationId": "inimigo:demon-slayer:15:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.16_aranha_filha.basic",
+      "category": "enemy",
+      "name": "Aranha Filha · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.16_aranha_filha.heavy",
+      "category": "enemy",
+      "name": "Aranha Filha · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.17_aranha_irmao.basic",
+      "category": "enemy",
+      "name": "Aranha Irmão · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.17_aranha_irmao.heavy",
+      "category": "enemy",
+      "name": "Aranha Irmão · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.18_aranha_mae.basic",
+      "category": "enemy",
+      "name": "Aranha Mãe · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.18_aranha_mae.heavy",
+      "category": "enemy",
+      "name": "Aranha Mãe · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.19_aranha_irma.basic",
+      "category": "enemy",
+      "name": "Aranha Irmã · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.19_aranha_irma.heavy",
+      "category": "enemy",
+      "name": "Aranha Irmã · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.20_rui.basic",
+      "category": "enemy",
+      "name": "Rui · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.20_rui.special",
+      "category": "enemy",
+      "name": "Rui · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 20,
+      "animationId": "inimigo:demon-slayer:20:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.20_rui.heavy",
+      "category": "enemy",
+      "name": "Rui · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 20,
+      "animationId": "inimigo:demon-slayer:20:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.21_tentaculos_do_trem.basic",
+      "category": "enemy",
+      "name": "Tentáculos do Trem · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.21_tentaculos_do_trem.heavy",
+      "category": "enemy",
+      "name": "Tentáculos do Trem · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.22_sonambulo_controlado.basic",
+      "category": "enemy",
+      "name": "Sonâmbulo Controlado · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.22_sonambulo_controlado.heavy",
+      "category": "enemy",
+      "name": "Sonâmbulo Controlado · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.23_kamanue.basic",
+      "category": "enemy",
+      "name": "Kamanue · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.23_kamanue.heavy",
+      "category": "enemy",
+      "name": "Kamanue · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.24_mukago.basic",
+      "category": "enemy",
+      "name": "Mukago · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.24_mukago.heavy",
+      "category": "enemy",
+      "name": "Mukago · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.25_enmu.basic",
+      "category": "enemy",
+      "name": "Enmu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.25_enmu.special",
+      "category": "enemy",
+      "name": "Enmu · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 25,
+      "animationId": "inimigo:demon-slayer:25:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.25_enmu.heavy",
+      "category": "enemy",
+      "name": "Enmu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 25,
+      "animationId": "inimigo:demon-slayer:25:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.26_tentaculos_do_trem.basic",
+      "category": "enemy",
+      "name": "Tentáculos do Trem · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.26_tentaculos_do_trem.heavy",
+      "category": "enemy",
+      "name": "Tentáculos do Trem · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.27_sonambulo_controlado.basic",
+      "category": "enemy",
+      "name": "Sonâmbulo Controlado · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.27_sonambulo_controlado.heavy",
+      "category": "enemy",
+      "name": "Sonâmbulo Controlado · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.28_kamanue.basic",
+      "category": "enemy",
+      "name": "Kamanue · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.28_kamanue.heavy",
+      "category": "enemy",
+      "name": "Kamanue · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.29_mukago.basic",
+      "category": "enemy",
+      "name": "Mukago · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.29_mukago.heavy",
+      "category": "enemy",
+      "name": "Mukago · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.30_akaza.basic",
+      "category": "enemy",
+      "name": "Akaza · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.30_akaza.special",
+      "category": "enemy",
+      "name": "Akaza · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 30,
+      "animationId": "inimigo:demon-slayer:30:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.30_akaza.heavy",
+      "category": "enemy",
+      "name": "Akaza · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 30,
+      "animationId": "inimigo:demon-slayer:30:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.31_faixa_obi.basic",
+      "category": "enemy",
+      "name": "Faixa Obi · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.31_faixa_obi.heavy",
+      "category": "enemy",
+      "name": "Faixa Obi · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.32_gyokko.basic",
+      "category": "enemy",
+      "name": "Gyokko · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.32_gyokko.heavy",
+      "category": "enemy",
+      "name": "Gyokko · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.33_sekido.basic",
+      "category": "enemy",
+      "name": "Sekido · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.33_sekido.heavy",
+      "category": "enemy",
+      "name": "Sekido · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.34_zohakuten.basic",
+      "category": "enemy",
+      "name": "Zohakuten · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.34_zohakuten.heavy",
+      "category": "enemy",
+      "name": "Zohakuten · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.35_daki.basic",
+      "category": "enemy",
+      "name": "Daki · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.35_daki.special",
+      "category": "enemy",
+      "name": "Daki · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 35,
+      "animationId": "inimigo:demon-slayer:35:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.35_daki.heavy",
+      "category": "enemy",
+      "name": "Daki · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 35,
+      "animationId": "inimigo:demon-slayer:35:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.36_faixa_obi.basic",
+      "category": "enemy",
+      "name": "Faixa Obi · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.36_faixa_obi.heavy",
+      "category": "enemy",
+      "name": "Faixa Obi · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.37_gyokko.basic",
+      "category": "enemy",
+      "name": "Gyokko · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.37_gyokko.heavy",
+      "category": "enemy",
+      "name": "Gyokko · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.38_sekido.basic",
+      "category": "enemy",
+      "name": "Sekido · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.38_sekido.heavy",
+      "category": "enemy",
+      "name": "Sekido · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.39_zohakuten.basic",
+      "category": "enemy",
+      "name": "Zohakuten · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.39_zohakuten.heavy",
+      "category": "enemy",
+      "name": "Zohakuten · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.40_gyutaro.basic",
+      "category": "enemy",
+      "name": "Gyutaro · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.40_gyutaro.special",
+      "category": "enemy",
+      "name": "Gyutaro · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 40,
+      "animationId": "inimigo:demon-slayer:40:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.40_gyutaro.heavy",
+      "category": "enemy",
+      "name": "Gyutaro · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 40,
+      "animationId": "inimigo:demon-slayer:40:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.41_demonio_do_castelo.basic",
+      "category": "enemy",
+      "name": "Demônio do Castelo · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.41_demonio_do_castelo.heavy",
+      "category": "enemy",
+      "name": "Demônio do Castelo · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.42_kaigaku.basic",
+      "category": "enemy",
+      "name": "Kaigaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.42_kaigaku.heavy",
+      "category": "enemy",
+      "name": "Kaigaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.43_nakime.basic",
+      "category": "enemy",
+      "name": "Nakime · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.43_nakime.special",
+      "category": "enemy",
+      "name": "Nakime · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 43,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.demon_slayer.43_nakime.heavy",
+      "category": "enemy",
+      "name": "Nakime · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 43,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.44_doma.basic",
+      "category": "enemy",
+      "name": "Doma · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.44_doma.special",
+      "category": "enemy",
+      "name": "Doma · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 44,
+      "animationId": "inimigo:demon-slayer:44:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.44_doma.heavy",
+      "category": "enemy",
+      "name": "Doma · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 44,
+      "animationId": "inimigo:demon-slayer:44:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.45_kokushibo.basic",
+      "category": "enemy",
+      "name": "Kokushibo · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.45_kokushibo.special",
+      "category": "enemy",
+      "name": "Kokushibo · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 45,
+      "animationId": "inimigo:demon-slayer:45:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.45_kokushibo.heavy",
+      "category": "enemy",
+      "name": "Kokushibo · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 45,
+      "animationId": "inimigo:demon-slayer:45:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.46_demonio_do_castelo.basic",
+      "category": "enemy",
+      "name": "Demônio do Castelo · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.46_demonio_do_castelo.heavy",
+      "category": "enemy",
+      "name": "Demônio do Castelo · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.47_kaigaku.basic",
+      "category": "enemy",
+      "name": "Kaigaku · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.47_kaigaku.heavy",
+      "category": "enemy",
+      "name": "Kaigaku · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.48_nakime.basic",
+      "category": "enemy",
+      "name": "Nakime · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.48_nakime.special",
+      "category": "enemy",
+      "name": "Nakime · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 48,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.demon_slayer.48_nakime.heavy",
+      "category": "enemy",
+      "name": "Nakime · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 48,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.49_doma.basic",
+      "category": "enemy",
+      "name": "Doma · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.49_doma.special",
+      "category": "enemy",
+      "name": "Doma · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 49,
+      "animationId": "inimigo:demon-slayer:49:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.49_doma.heavy",
+      "category": "enemy",
+      "name": "Doma · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 49,
+      "animationId": "inimigo:demon-slayer:49:pesado"
+    },
+    {
+      "id": "enemy.demon_slayer.50_muzan_kibutsuji.basic",
+      "category": "enemy",
+      "name": "Muzan Kibutsuji · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.demon_slayer.50_muzan_kibutsuji.special",
+      "category": "enemy",
+      "name": "Muzan Kibutsuji · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 50,
+      "animationId": "inimigo:demon-slayer:50:preparacao"
+    },
+    {
+      "id": "enemy.demon_slayer.50_muzan_kibutsuji.heavy",
+      "category": "enemy",
+      "name": "Muzan Kibutsuji · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "demon-slayer",
+      "floor": 50,
+      "animationId": "inimigo:demon-slayer:50:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.01_soldado_red_ribbon.basic",
+      "category": "enemy",
+      "name": "Soldado Red Ribbon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 1,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.01_soldado_red_ribbon.heavy",
+      "category": "enemy",
+      "name": "Soldado Red Ribbon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 1,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.02_general_blue.basic",
+      "category": "enemy",
+      "name": "General Blue · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 2,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.02_general_blue.heavy",
+      "category": "enemy",
+      "name": "General Blue · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 2,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.03_yamcha_do_deserto.basic",
+      "category": "enemy",
+      "name": "Yamcha do Deserto · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 3,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.03_yamcha_do_deserto.heavy",
+      "category": "enemy",
+      "name": "Yamcha do Deserto · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 3,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.04_tenshinhan.basic",
+      "category": "enemy",
+      "name": "Tenshinhan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 4,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.04_tenshinhan.heavy",
+      "category": "enemy",
+      "name": "Tenshinhan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 4,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.05_tao_pai_pai.basic",
+      "category": "enemy",
+      "name": "Tao Pai Pai · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 5,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.05_tao_pai_pai.special",
+      "category": "enemy",
+      "name": "Tao Pai Pai · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 5,
+      "animationId": "inimigo:dragon-ball:5:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.05_tao_pai_pai.heavy",
+      "category": "enemy",
+      "name": "Tao Pai Pai · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 5,
+      "animationId": "inimigo:dragon-ball:5:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.06_soldado_red_ribbon.basic",
+      "category": "enemy",
+      "name": "Soldado Red Ribbon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 6,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.06_soldado_red_ribbon.heavy",
+      "category": "enemy",
+      "name": "Soldado Red Ribbon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 6,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.07_general_blue.basic",
+      "category": "enemy",
+      "name": "General Blue · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 7,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.07_general_blue.heavy",
+      "category": "enemy",
+      "name": "General Blue · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 7,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.08_yamcha_do_deserto.basic",
+      "category": "enemy",
+      "name": "Yamcha do Deserto · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 8,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.08_yamcha_do_deserto.heavy",
+      "category": "enemy",
+      "name": "Yamcha do Deserto · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 8,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.09_tenshinhan.basic",
+      "category": "enemy",
+      "name": "Tenshinhan · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 9,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.09_tenshinhan.heavy",
+      "category": "enemy",
+      "name": "Tenshinhan · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 9,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.10_piccolo_daimaoh.basic",
+      "category": "enemy",
+      "name": "Piccolo Daimaoh · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 10,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.10_piccolo_daimaoh.special",
+      "category": "enemy",
+      "name": "Piccolo Daimaoh · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 10,
+      "animationId": "inimigo:dragon-ball:10:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.10_piccolo_daimaoh.heavy",
+      "category": "enemy",
+      "name": "Piccolo Daimaoh · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 10,
+      "animationId": "inimigo:dragon-ball:10:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.11_saibaman.basic",
+      "category": "enemy",
+      "name": "Saibaman · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 11,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.11_saibaman.heavy",
+      "category": "enemy",
+      "name": "Saibaman · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 11,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.12_raditz.basic",
+      "category": "enemy",
+      "name": "Raditz · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 12,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.12_raditz.heavy",
+      "category": "enemy",
+      "name": "Raditz · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 12,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.13_patrulheiro_de_freeza.basic",
+      "category": "enemy",
+      "name": "Patrulheiro de Freeza · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 13,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.13_patrulheiro_de_freeza.heavy",
+      "category": "enemy",
+      "name": "Patrulheiro de Freeza · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 13,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.14_saibaman_gigante.basic",
+      "category": "enemy",
+      "name": "Saibaman Gigante · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 14,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.14_saibaman_gigante.heavy",
+      "category": "enemy",
+      "name": "Saibaman Gigante · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 14,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.15_nappa.basic",
+      "category": "enemy",
+      "name": "Nappa · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 15,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.15_nappa.special",
+      "category": "enemy",
+      "name": "Nappa · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 15,
+      "animationId": "inimigo:dragon-ball:15:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.15_nappa.heavy",
+      "category": "enemy",
+      "name": "Nappa · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 15,
+      "animationId": "inimigo:dragon-ball:15:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.16_saibaman.basic",
+      "category": "enemy",
+      "name": "Saibaman · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 16,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.16_saibaman.heavy",
+      "category": "enemy",
+      "name": "Saibaman · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 16,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.17_raditz.basic",
+      "category": "enemy",
+      "name": "Raditz · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 17,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.17_raditz.heavy",
+      "category": "enemy",
+      "name": "Raditz · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 17,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.18_patrulheiro_de_freeza.basic",
+      "category": "enemy",
+      "name": "Patrulheiro de Freeza · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 18,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.18_patrulheiro_de_freeza.heavy",
+      "category": "enemy",
+      "name": "Patrulheiro de Freeza · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 18,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.19_saibaman_gigante.basic",
+      "category": "enemy",
+      "name": "Saibaman Gigante · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 19,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.19_saibaman_gigante.heavy",
+      "category": "enemy",
+      "name": "Saibaman Gigante · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 19,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.20_vegeta.basic",
+      "category": "enemy",
+      "name": "Vegeta · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 20,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.20_vegeta.special",
+      "category": "enemy",
+      "name": "Vegeta · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 20,
+      "animationId": "inimigo:dragon-ball:20:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.20_vegeta.heavy",
+      "category": "enemy",
+      "name": "Vegeta · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 20,
+      "animationId": "inimigo:dragon-ball:20:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.21_dodoria.basic",
+      "category": "enemy",
+      "name": "Dodoria · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 21,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.21_dodoria.heavy",
+      "category": "enemy",
+      "name": "Dodoria · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 21,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.22_zarbon.basic",
+      "category": "enemy",
+      "name": "Zarbon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 22,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.22_zarbon.heavy",
+      "category": "enemy",
+      "name": "Zarbon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 22,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.23_recoome.basic",
+      "category": "enemy",
+      "name": "Recoome · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 23,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.23_recoome.heavy",
+      "category": "enemy",
+      "name": "Recoome · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 23,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.24_jeice.basic",
+      "category": "enemy",
+      "name": "Jeice · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 24,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.24_jeice.heavy",
+      "category": "enemy",
+      "name": "Jeice · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 24,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.25_capitao_ginyu.basic",
+      "category": "enemy",
+      "name": "Capitão Ginyu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 25,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.25_capitao_ginyu.special",
+      "category": "enemy",
+      "name": "Capitão Ginyu · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 25,
+      "animationId": "inimigo:dragon-ball:25:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.25_capitao_ginyu.heavy",
+      "category": "enemy",
+      "name": "Capitão Ginyu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 25,
+      "animationId": "inimigo:dragon-ball:25:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.26_dodoria.basic",
+      "category": "enemy",
+      "name": "Dodoria · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 26,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.26_dodoria.heavy",
+      "category": "enemy",
+      "name": "Dodoria · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 26,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.27_zarbon.basic",
+      "category": "enemy",
+      "name": "Zarbon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 27,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.27_zarbon.heavy",
+      "category": "enemy",
+      "name": "Zarbon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 27,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.28_recoome.basic",
+      "category": "enemy",
+      "name": "Recoome · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 28,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.28_recoome.heavy",
+      "category": "enemy",
+      "name": "Recoome · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 28,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.29_jeice.basic",
+      "category": "enemy",
+      "name": "Jeice · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 29,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.29_jeice.heavy",
+      "category": "enemy",
+      "name": "Jeice · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 29,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.30_freeza.basic",
+      "category": "enemy",
+      "name": "Freeza · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 30,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.30_freeza.special",
+      "category": "enemy",
+      "name": "Freeza · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 30,
+      "animationId": "inimigo:dragon-ball:30:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.30_freeza.heavy",
+      "category": "enemy",
+      "name": "Freeza · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 30,
+      "animationId": "inimigo:dragon-ball:30:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.31_androide_19.basic",
+      "category": "enemy",
+      "name": "Androide 19 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 31,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.31_androide_19.heavy",
+      "category": "enemy",
+      "name": "Androide 19 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 31,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.32_androide_20.basic",
+      "category": "enemy",
+      "name": "Androide 20 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 32,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.32_androide_20.heavy",
+      "category": "enemy",
+      "name": "Androide 20 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 32,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.33_androide_17.basic",
+      "category": "enemy",
+      "name": "Androide 17 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 33,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.33_androide_17.heavy",
+      "category": "enemy",
+      "name": "Androide 17 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 33,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.34_androide_18.basic",
+      "category": "enemy",
+      "name": "Androide 18 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 34,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.34_androide_18.heavy",
+      "category": "enemy",
+      "name": "Androide 18 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 34,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.35_cell_jr.basic",
+      "category": "enemy",
+      "name": "Cell Jr. · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 35,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.35_cell_jr.special",
+      "category": "enemy",
+      "name": "Cell Jr. · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 35,
+      "animationId": "inimigo:dragon-ball:35:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.35_cell_jr.heavy",
+      "category": "enemy",
+      "name": "Cell Jr. · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 35,
+      "animationId": "inimigo:dragon-ball:35:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.36_androide_19.basic",
+      "category": "enemy",
+      "name": "Androide 19 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 36,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.36_androide_19.heavy",
+      "category": "enemy",
+      "name": "Androide 19 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 36,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.37_androide_20.basic",
+      "category": "enemy",
+      "name": "Androide 20 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 37,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.37_androide_20.heavy",
+      "category": "enemy",
+      "name": "Androide 20 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 37,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.38_androide_17.basic",
+      "category": "enemy",
+      "name": "Androide 17 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 38,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.38_androide_17.heavy",
+      "category": "enemy",
+      "name": "Androide 17 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 38,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.39_androide_18.basic",
+      "category": "enemy",
+      "name": "Androide 18 · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 39,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.39_androide_18.heavy",
+      "category": "enemy",
+      "name": "Androide 18 · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 39,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.40_cell_perfeito.basic",
+      "category": "enemy",
+      "name": "Cell Perfeito · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 40,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.40_cell_perfeito.special",
+      "category": "enemy",
+      "name": "Cell Perfeito · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 40,
+      "animationId": "inimigo:dragon-ball:40:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.40_cell_perfeito.heavy",
+      "category": "enemy",
+      "name": "Cell Perfeito · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 40,
+      "animationId": "inimigo:dragon-ball:40:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.41_pui_pui.basic",
+      "category": "enemy",
+      "name": "Pui Pui · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 41,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.41_pui_pui.heavy",
+      "category": "enemy",
+      "name": "Pui Pui · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 41,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.42_yakon.basic",
+      "category": "enemy",
+      "name": "Yakon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 42,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.42_yakon.heavy",
+      "category": "enemy",
+      "name": "Yakon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 42,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.43_spopovich.basic",
+      "category": "enemy",
+      "name": "Spopovich · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 43,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.43_spopovich.heavy",
+      "category": "enemy",
+      "name": "Spopovich · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 43,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.44_babidi.basic",
+      "category": "enemy",
+      "name": "Babidi · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 44,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.44_babidi.special",
+      "category": "enemy",
+      "name": "Babidi · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 44,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.dragon_ball.44_babidi.heavy",
+      "category": "enemy",
+      "name": "Babidi · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 44,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.45_dabura.basic",
+      "category": "enemy",
+      "name": "Dabura · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 45,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.45_dabura.special",
+      "category": "enemy",
+      "name": "Dabura · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 45,
+      "animationId": "inimigo:dragon-ball:45:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.45_dabura.heavy",
+      "category": "enemy",
+      "name": "Dabura · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 45,
+      "animationId": "inimigo:dragon-ball:45:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.46_pui_pui.basic",
+      "category": "enemy",
+      "name": "Pui Pui · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 46,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.46_pui_pui.heavy",
+      "category": "enemy",
+      "name": "Pui Pui · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 46,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.47_yakon.basic",
+      "category": "enemy",
+      "name": "Yakon · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 47,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.47_yakon.heavy",
+      "category": "enemy",
+      "name": "Yakon · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 47,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.48_spopovich.basic",
+      "category": "enemy",
+      "name": "Spopovich · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 48,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.48_spopovich.heavy",
+      "category": "enemy",
+      "name": "Spopovich · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 48,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.49_babidi.basic",
+      "category": "enemy",
+      "name": "Babidi · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 49,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.49_babidi.special",
+      "category": "enemy",
+      "name": "Babidi · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 49,
+      "animationId": "inimigo:corpo-separado"
+    },
+    {
+      "id": "enemy.dragon_ball.49_babidi.heavy",
+      "category": "enemy",
+      "name": "Babidi · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 49,
+      "animationId": "inimigo:pesado"
+    },
+    {
+      "id": "enemy.dragon_ball.50_majin_buu.basic",
+      "category": "enemy",
+      "name": "Majin Buu · ataque",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 50,
+      "animationId": "inimigo:ataque"
+    },
+    {
+      "id": "enemy.dragon_ball.50_majin_buu.special",
+      "category": "enemy",
+      "name": "Majin Buu · ação especial",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 50,
+      "animationId": "inimigo:dragon-ball:50:preparacao"
+    },
+    {
+      "id": "enemy.dragon_ball.50_majin_buu.heavy",
+      "category": "enemy",
+      "name": "Majin Buu · golpe pesado",
+      "trigger": "Intenção inimiga resolvida",
+      "tower": "dragon-ball",
+      "floor": 50,
+      "animationId": "inimigo:dragon-ball:50:pesado"
     }
   ]
 }

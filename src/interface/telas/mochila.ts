@@ -1,6 +1,7 @@
 import { nomesDosAtributos } from "../../dados/andares.ts";
-import { catalogo, nomesDosSlots, nomesDosTiposDeDano, raridades, slotsDeEquipamento } from "../../dados/catalogo.ts";
-import { origemDoDrop } from "../../dados/inimigos.ts";
+import { catalogo, nomesDosSlots, nomesDosTiposDeDano, raridades, slotsDeEquipamento, exclusivos } from "../../dados/catalogo.ts";
+import { itensSoDasTorres } from "../../dados/arsenal/index.ts";
+import { origensDoDrop } from "../../dados/torres.ts";
 import type { EstadoDaPartida, ItemDoInventario } from "../../dominio/tipos.ts";
 import {
   SLOTS_COM_MAESTRIA,
@@ -21,7 +22,8 @@ function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
   const { nome, obra, slot, raridade, descricao, efeitos: e } = dadosDoItem(item);
   const nivel = maestria(item);
   const ativo = estaEquipado(estado, item);
-  const origem = origemDoDrop(item.chave);
+  const origens = origensDoDrop(item.chave);
+  const origem = origens[0]?.inimigo;
   const fatos: [string, string][] = [
     ["Anime", obra],
     ["Categoria", nomesDosSlots[slot]],
@@ -31,13 +33,17 @@ function fichaDoItem(estado: EstadoDaPartida, item: ItemDoInventario): string {
     [
       "Origem",
       origem
-        ? origem.nome + " · " + Math.round(origem.chanceDeDrop * 100) + "% de drop"
+        ? origens.map((o) => `${o.inimigo.nome} (${o.torre.nome}) · ${Math.round(o.inimigo.chanceDeDrop * 100)}%`).slice(0, 3).join("; ")
         : item.chave === "leopard"
           ? "Evento do 2º andar ou sorteio geral"
           : "Recompensas, eventos e lojas da torre",
     ],
+    [
+      "Onde aparece",
+      itensSoDasTorres.has(item.chave) ? "Só nas torres de anime" : "Todas as torres",
+    ],
   ];
-  if (!origem) fatos.push(["Preço na loja", precoNaLoja(item.chave) + " moedas"]);
+  if (!exclusivos.has(item.chave)) fatos.push(["Preço na loja", precoNaLoja(item.chave) + " moedas"]);
   if (SLOTS_COM_MAESTRIA.includes(slot)) {
     fatos.push(["Maestria", nivel + " · " + item.xp + "/15 XP"], ["Próximo marco", nivel === 3 ? "Concluída" : [3, 7, 15][nivel] + " XP"]);
   }

@@ -88,6 +88,18 @@ export interface ItemDoInventario {
   melhoria: number;
 }
 
+/**
+ * Mecânica especial de um inimigo (ciclo de 3 turnos):
+ * - esquiva: no 2º turno do ciclo, golpes dos tipos listados falham (ex.: Buggy separa o corpo).
+ * - nevoa: no 2º turno o inimigo some na névoa (sem dano); no 3º faz uma emboscada e
+ *   cortes e projéteis perdem 25% (Zabuza).
+ * - tecnica: no 2º turno prepara uma técnica; no 3º a técnica é o golpe pesado.
+ */
+export type Mecanica =
+  | { tipo: "esquiva"; tiposQueFalham: readonly TipoDeDano[]; aviso: string; mensagem: string; animacaoDoAtaque?: string }
+  | { tipo: "nevoa" }
+  | { tipo: "tecnica"; nome: string; animacao: string };
+
 export interface Inimigo {
   nome: string;
   pv: number;
@@ -96,7 +108,11 @@ export interface Inimigo {
   drop: string;
   chanceDeDrop: number;
   simbolo: string;
+  mecanica?: Mecanica;
 }
+
+/** Torres disponíveis. A clássica é a jornada original de 20 andares. */
+export type IdDaTorre = "classica" | "one-piece" | "naruto" | "demon-slayer" | "dragon-ball";
 
 export type TipoDeSala = "combate" | "evento" | "loja" | "descanso" | "chefe";
 
@@ -137,6 +153,8 @@ export interface Sala {
 }
 
 export interface EstadoDaPartida {
+  /** Torre desta jornada. */
+  torre: IdDaTorre;
   tela: Tela;
   andar: number;
   nivel: number;
@@ -188,6 +206,8 @@ export interface Intencao {
   rotulo: string;
   dano: number;
   separa: boolean;
+  /** Tipos de dano que falham neste turno (só quando `separa`). */
+  falham?: readonly TipoDeDano[];
 }
 
 export type EventoDoTurno =
@@ -216,7 +236,7 @@ export interface ResultadoDoTurno {
 
 /** Comandos que mudam a partida. A interface só fala com o motor por aqui. */
 export type Comando =
-  | { tipo: "iniciar" }
+  | { tipo: "iniciar"; torre?: IdDaTorre }
   | { tipo: "turno"; acaoId: string }
   | { tipo: "rota"; destino: TipoDeSala }
   | { tipo: "pegar"; chave: string }

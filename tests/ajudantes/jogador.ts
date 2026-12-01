@@ -1,5 +1,5 @@
 // Jogador automático para testes: escolhe comandos válidos a partir do estado.
-import { rotas } from "../../src/dados/andares.ts";
+import { rotasDaPartida } from "../../src/dados/torres.ts";
 import type { Aleatorio, Comando, EstadoDaPartida } from "../../src/dominio/tipos.ts";
 import { acoesDisponiveis } from "../../src/motor/combate.ts";
 import { precoNaLoja } from "../../src/motor/consultas.ts";
@@ -27,7 +27,7 @@ export function proximoComando(estado: EstadoDaPartida, sorteio: Aleatorio): Com
     case "titulo":
     case "derrota":
     case "vitoria":
-      return { tipo: "iniciar" };
+      return { tipo: "iniciar", torre: estado.torre };
     case "combate": {
       const energia = estado.batalha?.energia ?? 0;
       const validas = acoesDisponiveis(estado).filter((a) => !a.desativada && energia >= a.custo);
@@ -42,7 +42,7 @@ export function proximoComando(estado: EstadoDaPartida, sorteio: Aleatorio): Com
       return itens.length ? { tipo: "pegar", chave: escolher(itens, sorteio) } : { tipo: "continuar" };
     }
     case "rota":
-      return { tipo: "rota", destino: escolher(rotas[estado.andar] ?? ["combate"], sorteio) };
+      return { tipo: "rota", destino: escolher(rotasDaPartida(estado), sorteio) };
     case "evento": {
       const itens = estado.sala.itens ?? [];
       return itens.length && sorteio() < 0.8 ? { tipo: "pegar", chave: escolher(itens, sorteio) } : { tipo: "moedasDoEvento" };

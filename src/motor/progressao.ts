@@ -1,9 +1,11 @@
 // Experiência do personagem, pontos de atributo e maestria dos itens.
 import { nomesDosAtributos } from "../dados/andares.ts";
+import { torreDe } from "../dados/torres.ts";
 import type { Atributo, EstadoDaPartida, EventoDoTurno, ItemDoInventario } from "../dominio/tipos.ts";
 import { SLOTS_COM_MAESTRIA, XP_MAXIMO_DO_ITEM, dadosDoItem, maestria, podeUsar } from "./consultas.ts";
 import { anotar } from "./registro.ts";
 
+/** Nível máximo da torre clássica (as torres de anime vão mais longe: Torre.nivelMaximo). */
 export const NIVEL_MAXIMO = 10;
 export const XP_POR_NIVEL = 3;
 export const MAESTRIA_POR_LUTA = 4;
@@ -33,11 +35,15 @@ export function ganharMaestria(
   }
 }
 
-/** Soma XP da jornada. A cada 3 XP, o personagem sobe de nível (até o 10) e ganha 1 ponto. */
+/**
+ * Soma XP da jornada. Na torre clássica, cada 3 XP sobem um nível (até o 10); nas torres
+ * de anime o custo cresce com o nível (até o 30). Cada nível dá 1 ponto de atributo.
+ */
 export function ganharXp(estado: EstadoDaPartida, quantidade: number, eventos: EventoDoTurno[]): void {
   estado.xp += quantidade;
-  while (estado.xp >= XP_POR_NIVEL && estado.nivel < NIVEL_MAXIMO) {
-    estado.xp -= XP_POR_NIVEL;
+  const torre = torreDe(estado);
+  while (estado.xp >= torre.xpParaSubir(estado.nivel) && estado.nivel < torre.nivelMaximo) {
+    estado.xp -= torre.xpParaSubir(estado.nivel);
     estado.nivel += 1;
     estado.pontos += 1;
     anotar(estado, "Nível " + estado.nivel + " · 1 ponto de atributo.");

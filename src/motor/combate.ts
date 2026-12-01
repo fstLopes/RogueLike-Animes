@@ -1,7 +1,7 @@
 // Motor de combate por turnos. Não usa o DOM: recebe o estado e a ação escolhida
 // e devolve o novo estado e a lista de eventos que a interface vai animar.
 import { catalogo } from "../dados/catalogo.ts";
-import { inimigoDoAndar } from "../dados/inimigos.ts";
+import { andarDaTorre, inimigoDaPartida, torreDe } from "../dados/torres.ts";
 import type {
   AcaoDeCombate,
   Aleatorio,
@@ -35,23 +35,19 @@ export const ENERGIA_DO_SOCO = 4;
 export const ENERGIA_DA_DEFESA = 3;
 export const ENERGIA_DO_GOLPE = 2;
 export const ENERGIA_DA_PREVISAO = 2;
-const tecnicasDosChefes: Readonly<Record<number, string>> = { 15: "Corte Lunar", 20: "Canhão Galick" };
 
-/** O que o inimigo do andar fará no turno (ciclo de 3 turnos). */
+/** O que o inimigo do andar fará no turno (ciclo de 3 turnos). A mecânica vem dos dados do inimigo. */
 export function intencao(estado: EstadoDaPartida, turno: number): Intencao {
-  const inimigo = inimigoDoAndar(estado.andar);
-  const tecnica = tecnicasDosChefes[estado.andar];
-  if (tecnica && turno % 3 === 2) {
-    return { tipo: "preparacao", rotulo: inimigo.nome + " prepara " + tecnica + ".", dano: 0, separa: false };
-  }
-  if (estado.andar === 5 && turno % 3 === 2) {
-    return { tipo: "corpo-separado", rotulo: "Buggy vai separar o corpo. Cortes falham neste turno.", dano: inimigo.ataque, separa: true };
-  }
-  if (estado.andar === 10 && turno % 3 === 2) {
-    return { tipo: "nevoa", rotulo: "Zabuza cria névoa e prepara uma emboscada.", dano: 0, separa: false };
+  const inimigo = inimigoDaPartida(estado);
+  const m = inimigo.mecanica;
+  const tecnica = m?.tipo === "tecnica" ? m.nome : undefined;
+  if (turno % 3 === 2) {
+    if (m?.tipo === "tecnica") return { tipo: "preparacao", rotulo: inimigo.nome + " prepara " + m.nome + ".", dano: 0, separa: false };
+    if (m?.tipo === "esquiva") return { tipo: "corpo-separado", rotulo: m.aviso, dano: inimigo.ataque, separa: true, falham: m.tiposQueFalham };
+    if (m?.tipo === "nevoa") return { tipo: "nevoa", rotulo: inimigo.nome + " cria névoa e prepara uma emboscada.", dano: 0, separa: false };
   }
   if (turno % 3 === 0) {
-    const emboscada = estado.andar === 10;
+    const emboscada = m?.tipo === "nevoa";
     return {
       tipo: emboscada ? "emboscada" : "pesado",
       rotulo: (tecnica ?? (emboscada ? "Emboscada na névoa" : "Golpe pesado")) + " · " + inimigo.ataquePesado + " de dano base",
@@ -63,8 +59,9 @@ export function intencao(estado: EstadoDaPartida, turno: number): Intencao {
 }
 
 export function animacaoDaIntencao(estado: EstadoDaPartida, i: Intencao): string {
-  if (i.tipo === "ataque" && estado.andar === 5) return "inimigo:buggy-ataque";
-  if (tecnicasDosChefes[estado.andar] && i.tipo !== "ataque") return "inimigo:" + estado.andar + ":" + i.tipo;
+  const m = inimigoDaPartida(estado).mecanica;
+  if (i.tipo === "ataque" && m?.tipo === "esquiva" && m.animacaoDoAtaque) return m.animacaoDoAtaque;
+  if (m?.tipo === "tecnica" && i.tipo !== "ataque") return m.animacao + ":" + i.tipo;
   return "inimigo:" + i.tipo;
 }
 
@@ -85,8 +82,10 @@ function recarregar(estado: EstadoDaPartida, valor: number, eventos: EventoDoTur
 function golpear(estado: EstadoDaPartida, base: number, tipo: TipoDeDano, item: ItemDoInventario | null, eventos: EventoDoTurno[]): void {
   const batalha = estado.batalha;
   if (!batalha) return;
-  if (tipo === "corte" && intencao(estado, batalha.turno).separa) {
-    anotar(estado, "Buggy separou o corpo e escapou do corte.");
+  const agora = intencao(estado, batalha.turno);
+  if (agora.separa && agora.falham?.includes(tipo)) {
+    const m = inimigoDaPartida(estado).mecanica;
+    anotar(estado, m?.tipo === "esquiva" ? m.mensagem : "O inimigo escapou do golpe.");
     batalha.combo = 0;
     eventos.push({ tipo: "esquivaDoInimigo", motivo: "corpo-separado" });
     return;
@@ -104,7 +103,7 @@ function golpear(estado: EstadoDaPartida, base: number, tipo: TipoDeDano, item: 
   } else {
     batalha.combo = 0;
   }
-  const nevoa = estado.andar === 10 && batalha.turno % 3 === 0 && (tipo === "corte" || tipo === "projetil");
+  const nevoa = inimigoDaPartida(estado).mecanica?.tipo === "nevoa" && batalha.turno % 3 === 0 && (tipo === "corte" || tipo === "projetil");
   if (nevoa) dano = Math.floor(dano * 0.75);
   batalha.pvInimigo = Math.max(0, batalha.pvInimigo - dano);
   anotar(estado, "Você causou " + dano + " de dano.");
@@ -308,9 +307,10 @@ export function opcoesDeForma(estado: EstadoDaPartida): OpcaoDeForma[] {
 }
 
 function vencer(estado: EstadoDaPartida, aleatorio: Aleatorio, eventos: EventoDoTurno[], golpeFinal: string): void {
-  const inimigo = inimigoDoAndar(estado.andar);
-  const moedas = moedasDaVitoria(estado.andar);
-  const xp = xpDaVitoria(estado.andar);
+  const inimigo = inimigoDaPartida(estado);
+  const chefe = andarDaTorre(estado).chefe;
+  const moedas = moedasDaVitoria(estado.andar, chefe);
+  const xp = xpDaVitoria(chefe, torreDe(estado).xpPorVitoria);
   estado.moedas += moedas;
   ganharXp(estado, xp, eventos);
   estado.ultimoDerrotado = inimigo.nome;

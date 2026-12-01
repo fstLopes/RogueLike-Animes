@@ -1,6 +1,7 @@
 // Pequenos construtores de HTML. Todo texto que vem do estado passa por `esc`,
 // porque saves importados ou vindos do servidor são dados externos.
 import { posicaoDoRecorte, recorteDoIcone } from "../dados/arte.ts";
+import { iconesDoArsenal } from "../dados/arsenal/index.ts";
 import { iconesDaExpansao } from "../dados/expansao.ts";
 
 const ENTIDADES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -30,7 +31,7 @@ export function medidor(rotulo: string, atual: number, maximo: number, estilo = 
 }
 
 export function arteDoItem(chave: string): string {
-  const icone = iconesDaExpansao.get(chave);
+  const icone = iconesDaExpansao.get(chave) ?? iconesDoArsenal.get(chave);
   if (icone) return `<span class="item-art icone-expansao" aria-hidden="true" style="--tom-icone:${icone.cor}">${esc(icone.simbolo)}</span>`;
   const { folha, quadro } = recorteDoIcone(chave);
   const classe = folha === "base" ? "item-art" : "item-art " + folha;

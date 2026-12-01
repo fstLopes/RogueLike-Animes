@@ -1,10 +1,9 @@
-import { historiasDeEncontro, regiaoDoAndar } from "../../dados/andares.ts";
 import { nomesDosTiposDeDano } from "../../dados/catalogo.ts";
-import { inimigoDoAndar } from "../../dados/inimigos.ts";
+import { andarDaTorre } from "../../dados/torres.ts";
 import type { AcaoDeCombate, EstadoDaPartida } from "../../dominio/tipos.ts";
 import { acoesDisponiveis, intencao, opcoesDeForma } from "../../motor/combate.ts";
 import { atributos, duracaoDaForma, efeitos, itemPorId, temPrevisao } from "../../motor/consultas.ts";
-import { heroiSvg } from "../heroi.ts";
+import { atributosDaFormaGerada, heroiSvg } from "../heroi.ts";
 import { botao, esc, historia, medidor } from "../html.ts";
 
 /** Como cada tipo de ação aparece: ícone, rótulo e cor (classe). */
@@ -90,8 +89,9 @@ const ORDEM: Record<TipoVisual, number> = { ataque: 0, poder: 1, esquiva: 2, def
 /** Arena do combate: texto, herói (com a forma ativa) e inimigo, mais a camada de efeitos. */
 export function arenaDeCombate(estado: EstadoDaPartida): string {
   const b = estado.batalha;
-  const inimigo = inimigoDoAndar(estado.andar);
-  const regiao = regiaoDoAndar(estado.andar);
+  const dados = andarDaTorre(estado);
+  const inimigo = dados.inimigo;
+  const regiao = dados.regiao;
   const forma = b?.forma;
   return (
     `<div class="arena combate ${regiao.tema}" data-arena>` +
@@ -99,13 +99,13 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
     `<div class="arena-texto"><div class="eyebrow">${esc(regiao.nome)} · Andar ${estado.andar}</div>` +
     `<h2 tabindex="-1">${esc(inimigo.nome)}</h2>` +
     `<div class="chips-arena"><span class="chip">Turno ${b?.turno ?? 1}</span>` +
-    (estado.andar % 5 === 0 ? `<span class="chip chefe">♛ Chefe</span>` : "") +
+    (dados.chefeDoArco ? `<span class="chip chefe">♛ Chefe do arco</span>` : dados.chefe ? `<span class="chip chefe">♛ Chefe</span>` : "") +
     (forma
       ? `<span class="chip forma" data-forma-ativa>✹ ${esc(forma.nome)} · ${forma.turnos} ${forma.turnos === 1 ? "turno" : "turnos"}</span>`
       : "") +
     `</div></div>` +
     `<div class="enemy-symbol" data-inimigo aria-hidden="true"><span>${esc(inimigo.simbolo)}</span></div>` +
-    `<div class="heroi" data-heroi data-forma="${esc(forma?.id ?? "")}">${heroiSvg()}</div>` +
+    `<div class="heroi" data-heroi data-forma="${esc(forma?.id ?? "")}"${atributosDaFormaGerada(forma?.id)}>${heroiSvg()}</div>` +
     `<div class="combat-fx" data-fx aria-hidden="true"></div>` +
     `</div>`
   );
@@ -137,8 +137,9 @@ export function telaDeCombate(estado: EstadoDaPartida): string {
   const b = estado.batalha;
   if (!b) return "";
   const s = atributos(estado);
-  const inimigo = inimigoDoAndar(estado.andar);
-  const lugar = historiasDeEncontro[estado.andar - 1];
+  const dadosDoAndar = andarDaTorre(estado);
+  const inimigo = dadosDoAndar.inimigo;
+  const lugar = dadosDoAndar.historia;
   const agora = intencao(estado, b.turno);
   const acoes = acoesDisponiveis(estado)
     .filter((a) => a.categoria !== "forma")
@@ -162,7 +163,7 @@ export function telaDeCombate(estado: EstadoDaPartida): string {
     medidor("Vida", b.pv, s.pv, "", "heroi") +
     medidor("Energia", b.energia, s.energia, "energy", "energia") +
     `</div>` +
-    `<div class="hud-bloco hud-inimigo"><div class="hud-bloco-titulo"><span>${esc(inimigo.nome)}</span><span>${estado.andar % 5 === 0 ? "Chefe" : "Inimigo"}</span></div>` +
+    `<div class="hud-bloco hud-inimigo"><div class="hud-bloco-titulo"><span>${esc(inimigo.nome)}</span><span>${dadosDoAndar.chefe ? "Chefe" : "Inimigo"}</span></div>` +
     medidor("PV do inimigo", b.pvInimigo, inimigo.pv, "inimigo", "inimigo") +
     `</div></div>` +
     (b.turno === 1 && lugar ? historia(lugar[0], lugar[1]) : "") +

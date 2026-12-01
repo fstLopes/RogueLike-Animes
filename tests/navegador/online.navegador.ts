@@ -44,7 +44,7 @@ async function principal() {
   assert.equal(await status(a), "Salvo neste aparelho");
   console.log("ok  servidor encontrado; sem conta, o jogo salva só no aparelho");
 
-  await a.click("text=Iniciar jornada");
+  await a.click('[data-acao="iniciar"][data-arg="classica"]');
   await a.click('[data-arg="soco"]');
   await entrar(a, "cadastrar");
   await esperarStatus(a, "Sincronizado");
