@@ -38,8 +38,8 @@ export const arsenalDemonSlayer: readonly DefinicaoDeItem[] = [
   { chave: "ds_cabaca", nome: "Cabaça de Treino", slot: "passiva", raridade: 1, simbolo: "◖", cor: "#e8c27a", res: 9, frase: "Sopre até ela estourar." },
   { chave: "ds_concentracao", nome: "Respiração Total Concentrada", slot: "passiva", raridade: 2, simbolo: "息", cor: "#9fe0ff", atk: 2, res: 10, frase: "Respirar assim até dormindo." },
   { chave: "ds_caixa", nome: "Caixa da Nezuko", slot: "passiva", raridade: 3, simbolo: "箱", cor: "#c58a5a", res: 6, barreira: 16, frase: "Leve sempre nas costas." },
-  { chave: "ds_marca", nome: "Marca do Caçador", slot: "passiva", raridade: 4, simbolo: "痣", cor: "#ff5a3c", res: 8, formas: [["Marca do Caçador", 12, 15, 3, 2, 7, { aura: "#ff5a3c", camadas: ["marcas", "chamas"], particula: "brasa" }]], frase: "Desperta perto do limite." },
-  { chave: "ds_mundo", nome: "Mundo Transparente", slot: "passiva", raridade: 4, simbolo: "透", cor: "#e8f6ff", atk: 8, previsao: true, frase: "Ver através do corpo do inimigo." },
+  { chave: "ds_marca", nome: "Marca do Caçador", slot: "passiva", raridade: 4, simbolo: "痣", cor: "#ff5a3c", res: 8, formas: [["Marca do Caçador", 12, 15, 3, 2, 7, { aura: "#ff5a3c", camadas: ["marcas", "chamas"], particula: "brasa" }, { critico: 15 }]], frase: "Desperta perto do limite." },
+  { chave: "ds_mundo", nome: "Mundo Transparente", slot: "passiva", raridade: 4, simbolo: "透", cor: "#e8f6ff", atk: 6, critico: 20, esquiva: 8, frase: "Ver através do corpo do inimigo." },
 
   // ---- Roupas ----
   { chave: "ds_mascara_hyottoko", nome: "Máscara Hyottoko", slot: "cabeca", raridade: 0, simbolo: "◔", cor: "#f2e6d0", def: 2, res: 3, frase: "A máscara dos ferreiros." },

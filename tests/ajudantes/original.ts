@@ -195,7 +195,7 @@ export function projetarNovo(s: EstadoDaPartida): Record<string, unknown> {
           pvInimigo: b.pvInimigo,
           turno: b.turno,
           combo: b.combo,
-          forma: b.forma ? { nome: b.forma.nome, turnos: b.forma.turnos } : null,
+          forma: b.formas[0] ? { nome: b.formas[0].nome, turnos: b.formas[0].turnos } : null,
           primeiroGolpe: b.primeiroGolpe,
           defendeuAntes: b.defendeuAntes,
         }

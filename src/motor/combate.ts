@@ -5,6 +5,8 @@ import { andarDaTorre, inimigoDaPartida, torreDe } from "../dados/torres.ts";
 import type {
   AcaoDeCombate,
   Aleatorio,
+  Batalha,
+  FormaAtiva,
   EstadoDaPartida,
   EventoDoTurno,
   Forma,
@@ -15,6 +17,8 @@ import type {
 } from "../dominio/tipos.ts";
 import {
   atributos,
+  chanceDeCritico,
+  chanceDeEsquiva,
   dadosDoItem,
   duracaoDaForma,
   efeitos,
@@ -23,8 +27,26 @@ import {
   itemPorId,
   maestria,
   podeUsar,
+  regeneracaoPorTurno,
   todosEquipados,
 } from "./consultas.ts";
+import { MULTIPLICADOR_DO_CRITICO, regras } from "./regras.ts";
+
+/** Poder que invoca a sombra do último inimigo derrotado (Solo Leveling). */
+export const CHAVE_DO_MONARCA = "shadow";
+
+/** Fonte de sorte do turno em andamento (crítico e esquiva). */
+let sorteDoTurno: Aleatorio | null = null;
+
+/** Rola uma chance em %; sem chance, não consome número aleatório. */
+function sorte(chance: number): boolean {
+  return chance > 0 && sorteDoTurno !== null && sorteDoTurno() * 100 < chance;
+}
+
+/** Soma de ataque ou defesa das transformações ativas. */
+function bonusDasFormas(estado: EstadoDaPartida, campo: "atk" | "def"): number {
+  return (estado.batalha?.formas ?? []).reduce((soma, f) => soma + f[campo], 0);
+}
 import { adicionarItem, removerItem } from "./inventario.ts";
 import { ganharMaestria, ganharXp } from "./progressao.ts";
 import { moedasDaVitoria, sortearDrop, sortearOferta, xpDaVitoria } from "./recompensas.ts";
@@ -90,7 +112,7 @@ function golpear(estado: EstadoDaPartida, base: number, tipo: TipoDeDano, item: 
     eventos.push({ tipo: "esquivaDoInimigo", motivo: "corpo-separado" });
     return;
   }
-  let dano = base + atributos(estado).atk + (batalha.forma?.atk ?? 0);
+  let dano = base + atributos(estado).atk + bonusDasFormas(estado, "atk");
   if (item) {
     const e = efeitos(item);
     dano += maestria(item) * 2 + item.melhoria * 2;
@@ -105,9 +127,13 @@ function golpear(estado: EstadoDaPartida, base: number, tipo: TipoDeDano, item: 
   }
   const nevoa = inimigoDaPartida(estado).mecanica?.tipo === "nevoa" && batalha.turno % 3 === 0 && (tipo === "corte" || tipo === "projetil");
   if (nevoa) dano = Math.floor(dano * 0.75);
+  const critico = sorte(chanceDeCritico(estado));
+  if (critico) dano = Math.floor(dano * MULTIPLICADOR_DO_CRITICO);
   batalha.pvInimigo = Math.max(0, batalha.pvInimigo - dano);
-  anotar(estado, "Você causou " + dano + " de dano.");
-  eventos.push({ tipo: "danoNoInimigo", valor: dano, tipoDeDano: tipo, pvRestante: batalha.pvInimigo, reduzidoPelaNevoa: nevoa });
+  anotar(estado, (critico ? "Crítico! " : "") + "Você causou " + dano + " de dano.");
+  const evento: EventoDoTurno = { tipo: "danoNoInimigo", valor: dano, tipoDeDano: tipo, pvRestante: batalha.pvInimigo, reduzidoPelaNevoa: nevoa };
+  if (critico) evento.critico = true;
+  eventos.push(evento);
 }
 
 function acoesInternas(estado: EstadoDaPartida): AcaoInterna[] {
@@ -167,7 +193,9 @@ function acoesInternas(estado: EstadoDaPartida): AcaoInterna[] {
     }
     if (e.habilidade && (item.slot === "poder" || maestria(item) >= 2)) {
       const h = e.habilidade;
-      const semSombra = h.tipo === "sombra" && !estado.ultimoDerrotado;
+      // Só o Monarca das Sombras precisa capturar a sombra de um inimigo derrotado.
+      const invocaSombra = item.chave === CHAVE_DO_MONARCA;
+      const semSombra = invocaSombra && !estado.ultimoDerrotado;
       acoes.push({
         id: "habilidade:" + id,
         animacaoId: h.id,
@@ -179,7 +207,7 @@ function acoesInternas(estado: EstadoDaPartida): AcaoInterna[] {
         itemId: id,
         defende: false,
         executar: (est, ev) => {
-          if (h.tipo === "sombra") anotar(est, "Sombra invocada: " + est.ultimoDerrotado + ".");
+          if (invocaSombra) anotar(est, "Sombra invocada: " + est.ultimoDerrotado + ".");
           golpear(est, h.dano, h.tipo, itemPorId(est, id) ?? null, ev);
         },
       });
@@ -253,20 +281,37 @@ function acaoDeForma(estado: EstadoDaPartida, item: ItemDoInventario, forma: For
     detalhe: forma.custo + " energia · " + duracaoDaForma(estado) + " turnos de ação após ativar",
     categoria: "forma",
     custo: forma.custo,
-    desativada: !!batalha?.forma || !!batalha?.formaUsada,
+    desativada: !!batalha && motivoDeFormaBloqueada(batalha, id) !== "",
     itemId: id,
     defende: false,
     executar: (est, ev) => {
       const b = est.batalha;
       if (!b) return;
       const turnos = duracaoDaForma(est);
-      b.forma = { id: forma.id, nome: forma.nome, atk: forma.atk, def: forma.def, turnos, itemId: id };
-      b.formaUsada = true;
+      const ativa: FormaAtiva = { id: forma.id, nome: forma.nome, atk: forma.atk, def: forma.def, turnos, itemId: id };
+      if (forma.critico) ativa.critico = forma.critico;
+      if (forma.esquiva) ativa.esquiva = forma.esquiva;
+      b.formas.push(ativa);
+      b.formasUsadas.push(id);
       ev.push({ tipo: "formaAtivada", formaId: forma.id, turnos });
       ganharMaestria(est, itemPorId(est, id), ev);
       anotar(est, forma.nome + " ativado.");
     },
   };
+}
+
+/**
+ * Por que uma transformação não pode ser ativada agora ("" se pode). Regras atuais: até 2
+ * ativas ao mesmo tempo, de itens diferentes, e cada item transforma uma vez por luta.
+ * Regras originais: uma transformação por luta.
+ */
+function motivoDeFormaBloqueada(batalha: Batalha, itemId: number): string {
+  const limite = regras().formasSimultaneas;
+  if (limite <= 1) return batalha.formas.length || batalha.formasUsadas.length ? "Forma já usada nesta luta" : "";
+  if (batalha.formas.some((f) => f.itemId === itemId)) return "Este item já está transformado";
+  if (batalha.formasUsadas.includes(itemId)) return "Este item já transformou nesta luta";
+  if (batalha.formas.length >= limite) return "Já há " + limite + " transformações ativas";
+  return "";
 }
 
 /** Ações do turno, na mesma ordem do jogo original. */
@@ -295,8 +340,8 @@ export function opcoesDeForma(estado: EstadoDaPartida): OpcaoDeForma[] {
           ? "Requer maestria " + forma.maestriaMinima
           : estado.nivel < forma.nivelMinimo
             ? "Requer nível " + forma.nivelMinimo
-            : batalha.formaUsada
-              ? "Forma já usada nesta luta"
+            : motivoDeFormaBloqueada(batalha, item.id)
+              ? motivoDeFormaBloqueada(batalha, item.id)
               : batalha.energia < forma.custo
                 ? "Energia insuficiente"
                 : "";
@@ -350,8 +395,13 @@ export function aplicarTurno(estado: EstadoDaPartida, acaoId: string, aleatorio:
   const proxima = intencao(estado, batalha.turno);
   batalha.energia -= acao.custo;
   eventos.push({ tipo: "acaoDoJogador", acaoId: acao.id, animacaoId: acao.animacaoId, nome: acao.nome, categoria: acao.categoria });
-  acao.executar(estado, eventos);
-  if (batalha.forma && acao.categoria !== "forma") ganharMaestria(estado, itemPorId(estado, batalha.forma.itemId), eventos);
+  sorteDoTurno = aleatorio;
+  try {
+    acao.executar(estado, eventos);
+  } finally {
+    sorteDoTurno = null;
+  }
+  if (acao.categoria !== "forma") for (const f of batalha.formas) ganharMaestria(estado, itemPorId(estado, f.itemId), eventos);
 
   if (batalha.pvInimigo <= 0) {
     vencer(estado, aleatorio, eventos, acao.animacaoId);
@@ -362,9 +412,13 @@ export function aplicarTurno(estado: EstadoDaPartida, acaoId: string, aleatorio:
     anotar(estado, "Você evitou a ação inimiga.");
     eventos.push({ tipo: "acaoInimigaEvitada", especialId: batalha.veu, intencao: proxima.tipo });
     batalha.veu = null;
+  } else if (proxima.dano && sorteDeEsquiva(estado, aleatorio)) {
+    eventos.push({ tipo: "acaoInimiga", animacaoId: animacaoDaIntencao(estado, proxima), intencao: proxima.tipo, danoBase: proxima.dano });
+    anotar(estado, "Você esquivou do ataque.");
+    eventos.push({ tipo: "danoNoJogador", valor: 0, bloqueado: false, absorvido: 0, pvRestante: batalha.pv, esquivou: true });
   } else if (proxima.dano) {
     eventos.push({ tipo: "acaoInimiga", animacaoId: animacaoDaIntencao(estado, proxima), intencao: proxima.tipo, danoBase: proxima.dano });
-    let dano = Math.max(1, proxima.dano - atributos(estado).def - (batalha.forma?.def ?? 0));
+    let dano = Math.max(1, proxima.dano - atributos(estado).def - bonusDasFormas(estado, "def"));
     if (acao.defende) {
       const bonus = todosEquipados(estado).reduce((soma, item) => soma + (efeitos(item).guarda ?? 0), 0);
       dano = Math.max(1, Math.ceil(dano / 2) - bonus);
@@ -391,17 +445,29 @@ export function aplicarTurno(estado: EstadoDaPartida, acaoId: string, aleatorio:
     eventos.push({ tipo: "acaoInimiga", animacaoId: animacaoDaIntencao(estado, proxima), intencao: proxima.tipo, danoBase: 0 });
   }
 
-  if (batalha.forma && acao.categoria !== "forma") {
-    batalha.forma.turnos -= 1;
-    if (batalha.forma.turnos <= 0) {
-      eventos.push({ tipo: "formaEncerrada", formaId: batalha.forma.id });
-      batalha.forma = null;
+  if (acao.categoria !== "forma") {
+    for (const f of batalha.formas) {
+      f.turnos -= 1;
+      if (f.turnos <= 0) eventos.push({ tipo: "formaEncerrada", formaId: f.id });
     }
+    batalha.formas = batalha.formas.filter((f) => f.turnos > 0);
+  }
+  const regeneracao = regeneracaoPorTurno(estado);
+  if (regeneracao > 0 && batalha.pv > 0 && batalha.pv < atributos(estado).pv) {
+    const antes = batalha.pv;
+    batalha.pv = Math.min(atributos(estado).pv, batalha.pv + regeneracao);
+    eventos.push({ tipo: "cura", pv: batalha.pv - antes, energia: 0 });
   }
   batalha.defendeuAntes = acao.defende;
   batalha.turno += 1;
   if (batalha.pv <= 0) perder(estado, eventos);
   return null;
+}
+
+/** Esquiva do ataque inimigo (Haki da Observação, Sharingan, Ultra Instinto…). */
+function sorteDeEsquiva(estado: EstadoDaPartida, aleatorio: Aleatorio): boolean {
+  const chance = chanceDeEsquiva(estado);
+  return chance > 0 && aleatorio() * 100 < chance;
 }
 
 /** Resolve um turno sem alterar o estado recebido. */

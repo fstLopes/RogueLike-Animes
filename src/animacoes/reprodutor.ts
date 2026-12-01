@@ -5,7 +5,7 @@ import type { ModoDeAnimacao } from "../salvamento/save.ts";
 import { Cena } from "./cena.ts";
 import type { ContextoDeGolpe, ContextoInimigo } from "./contexto.ts";
 import { Diretor, juntos } from "./diretor.ts";
-import { anel, luz, numero, reacaoDoInimigo, rotulo } from "./efeitos.ts";
+import { anel, clarao, luz, numero, reacaoDoInimigo, rotulo } from "./efeitos.ts";
 import { golpeFinal, quedaDoHeroi } from "./inimigos.ts";
 import { animacaoDaAcao, registroDeEvasivas, registroDeFormas, registroInimigo } from "./registro.ts";
 
@@ -38,7 +38,11 @@ function mostrarResultadoDoJogador(c: Cena, eventos: EventoDoTurno[], estadoFina
   const cura = primeiro(eventos, "cura");
   const vitoria = primeiro(eventos, "vitoria");
   if (dano) {
-    void numero(c, c.inimigoCentro, String(dano.valor), vitoria ? "forte" : "dano");
+    void numero(c, c.inimigoCentro, String(dano.valor), vitoria || dano.critico ? "forte" : "dano");
+    if (dano.critico) {
+      void numero(c, { x: c.inimigoCentro.x, y: c.inimigoCentro.y - 44 }, "CRÍTICO", "critico", 40);
+      void clarao(c, "#ffe08a", 160, 0.35);
+    }
     if (dano.reduzidoPelaNevoa) void numero(c, { x: c.inimigoCentro.x, y: c.inimigoCentro.y + 36 }, "névoa −25%", "nevoa", 120);
     ajustarMedidor(c.raiz, "inimigo", dano.pvRestante);
     if (!c.d.pulado) void reacaoDoInimigo(c, forca);
@@ -69,6 +73,19 @@ function mostrarResultadoDoJogador(c: Cena, eventos: EventoDoTurno[], estadoFina
 function mostrarDanoRecebido(c: Cena, eventos: EventoDoTurno[]): void {
   const dano = primeiro(eventos, "danoNoJogador");
   if (!dano) return;
+  if (dano.esquivou) {
+    void numero(c, c.heroiCentro, "ESQUIVOU", "esquiva");
+    void c.d.animar(
+      c.heroi,
+      [
+        { transform: "translate(0,0)", opacity: 1 },
+        { transform: "translate(-26px,-10px)", opacity: 0.4 },
+        { transform: "translate(0,0)", opacity: 1 },
+      ],
+      { duration: 460 },
+    );
+    return;
+  }
   if (dano.absorvido) {
     void numero(c, { x: c.heroiCentro.x, y: c.heroiCentro.y - 30 }, `ABSORVEU ${dano.absorvido}`, "absorvido");
     void anel(c, c.heroiCentro, { cor: "#8bdfff", raio: 46, espessura: 3, duracao: 360 });

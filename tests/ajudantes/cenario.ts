@@ -32,7 +32,7 @@ export function cenario(c: Cenario = {}): EstadoDaPartida {
     item.melhoria = definido.melhoria ?? 0;
     if (definido.equipar !== false && item.slot !== "consumivel") {
       const slot: SlotEquipavel = item.slot;
-      estado.equipados[slot] = slot === "passiva" ? [...(estado.equipados[slot] ?? []), item.id] : [item.id];
+      estado.equipados[slot] = slot === "passiva" || slot === "poder" ? [...(estado.equipados[slot] ?? []), item.id] : [item.id];
     }
   }
   if (c.foraDeCombate) {

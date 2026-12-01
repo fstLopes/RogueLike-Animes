@@ -34,7 +34,7 @@ export const arsenalOnePiece: readonly DefinicaoDeItem[] = [
   { chave: "op_uo", nome: "Uo Uo no Mi: Dragão Azul", slot: "poder", raridade: 4, simbolo: "龍", cor: "#5fa8ff", habilidade: ["Bolo Breath", 12, 57, "fogo", "chamas", 400], exclusivo: true, frase: "A fruta de Kaido." },
   { chave: "op_diable", nome: "Diable Jambe", slot: "poder", raridade: 3, simbolo: "脚", cor: "#ff7a45", habilidade: ["Concassé", 9, 44, "fogo", "chamas"], formas: [["Ifrit Jambe", 12, 14, 3, 2, 6, { aura: "#5fb7ff", corpo: "#1d3550", borda: "#9fd8ff", camadas: ["chamas"], particula: "brasa" }]], frase: "Os chutes flamejantes de Sanji." },
   { chave: "op_karate", nome: "Karatê dos Homens-Peixe", slot: "poder", raridade: 2, simbolo: "魚", cor: "#4fd1c5", habilidade: ["Corrente de Mil Tijolos", 7, 37, "impacto", "onda"], frase: "Golpes que passam pela água do corpo." },
-  { chave: "op_rokushiki", nome: "Rokushiki", slot: "poder", raridade: 2, simbolo: "六", cor: "#f4f4f4", habilidade: ["Shigan", 7, 36, "impacto", "estocada"], especial: ["Soru", 7, "teleporte"], frase: "As seis técnicas da CP9." },
+  { chave: "op_rokushiki", nome: "Rokushiki", slot: "poder", raridade: 2, simbolo: "六", cor: "#f4f4f4", habilidade: ["Shigan", 7, 36, "impacto", "estocada"], especial: ["Soru", 7, "teleporte"], esquiva: 8, frase: "As seis técnicas da CP9." },
   { chave: "op_nami_zeus", nome: "Zeus", slot: "poder", raridade: 3, simbolo: "☁", cor: "#ffe066", habilidade: ["Thunderbolt Tempo", 9, 46, "energia", "raio-ceu"], frase: "A nuvem de trovão que mudou de dona." },
 
   // ---- Passivas ----
@@ -49,7 +49,7 @@ export const arsenalOnePiece: readonly DefinicaoDeItem[] = [
   // ---- Roupas ----
   { chave: "op_chapeu", nome: "Chapéu de Palha", slot: "cabeca", raridade: 3, simbolo: "◠", cor: "#ffd66b", atk: 6, res: 10, frase: "Promessa a Shanks." },
   { chave: "op_bandana", nome: "Bandana do Zoro", slot: "cabeca", raridade: 1, simbolo: "▬", cor: "#4b6b45", atk: 3, res: 5, frase: "Amarrada antes das lutas sérias." },
-  { chave: "op_oculos", nome: "Óculos de Atirador", slot: "cabeca", raridade: 2, simbolo: "◎", cor: "#ffcf6b", atk: 2, res: 4, previsao: true, frase: "Mira do Sogeking." },
+  { chave: "op_oculos", nome: "Óculos de Atirador", slot: "cabeca", raridade: 2, simbolo: "◎", cor: "#ffcf6b", atk: 2, res: 4, critico: 10, frase: "Mira do Sogeking." },
   { chave: "op_casaco_justica", nome: "Casaco da Justiça", slot: "tronco", raridade: 2, simbolo: "正", cor: "#eaf2ff", def: 8, res: 6, guarda: 3, frase: "Casaco dos oficiais da Marinha." },
   { chave: "op_terno", nome: "Terno do Sanji", slot: "tronco", raridade: 1, simbolo: "♠", cor: "#3f4a63", atk: 3, def: 4, frase: "Sempre alinhado." },
   { chave: "op_capa", nome: "Capa de Capitão", slot: "tronco", raridade: 3, simbolo: "♜", cor: "#d14848", atk: 6, def: 7, res: 6, frase: "Sobre os ombros, como um Yonkou." },

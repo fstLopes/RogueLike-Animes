@@ -170,8 +170,8 @@ export const catalogo: Record<string, Item> = {
     obra: "One Piece",
     slot: "passiva",
     raridade: 2,
-    descricao: "Prever o golpe ao defender recupera energia. Libera Visão do Futuro na maestria II.",
-    efeitos: { previsao: true, especial: { id: "especial:visao-do-futuro", nome: "Visão do Futuro", custo: 6 } },
+    descricao: "15% de chance de esquivar de ataques (+2% por maestria). Prever o golpe ao defender recupera energia. Libera Visão do Futuro na maestria II.",
+    efeitos: { previsao: true, esquiva: 15, especial: { id: "especial:visao-do-futuro", nome: "Visão do Futuro", custo: 6 } },
   },
   mask: {
     chave: "mask",

@@ -19,12 +19,13 @@ import {
   type ModoDeAnimacao,
   type Preferencias,
 } from "../salvamento/save.ts";
-import { abasDaMochila, interfaceInicial, type EstadoDaInterface } from "./estado-da-interface.ts";
-import { telaDeCombate } from "./telas/combate.ts";
+import { abasDaMochila, interfaceInicial, type EstadoDaInterface, type OrdemDaMochila } from "./estado-da-interface.ts";
+import { type MenuDeCombate, telaDeCombate } from "./telas/combate.ts";
 import { telaDaConta } from "./telas/conta.ts";
 import { painelLateral, registroDaJornada } from "./telas/lateral.ts";
 import { telaDaMochila } from "./telas/mochila.ts";
 import { telaDoPerfil } from "./telas/perfil.ts";
+import { telaDoIndice } from "./telas/indice.ts";
 import { jornadaEmAndamento, telaDeSala, telaDoMenu } from "./telas/salas.ts";
 import { ehIdDeTorre } from "../dados/torres.ts";
 
@@ -109,9 +110,13 @@ export class Aplicacao {
     this.estado = resultado.estado;
     this.salvar();
     if (comando.tipo === "iniciar") {
-      this.ui = interfaceInicial();
+      // Filtros e ordem da mochila continuam como o jogador deixou.
+      const { filtroObra, filtroRaridade, ordem } = this.ui;
+      this.ui = { ...interfaceInicial(), filtroObra, filtroRaridade, ordem };
       this.revelados.clear();
     }
+    // Depois de cada turno o combate volta ao menu principal.
+    if (comando.tipo === "turno") this.ui.menuDeCombate = "principal";
     if (this.estado.tela === "derrota") this.ui.mochila = false;
     if (comando.tipo === "turno" && this.modoDeAnimacao !== "desligadas") {
       this.ocupado = true;
@@ -226,6 +231,35 @@ export class Aplicacao {
         this.desenhar();
         this.el.palco.querySelector<HTMLElement>(`#perfil-${arg}`)?.focus({ preventScroll: true });
         return;
+      case "abrir-indice":
+        ui.indice = true;
+        ui.fichaDoIndice = null;
+        this.focarDepois = true;
+        break;
+      case "fechar-indice":
+        ui.indice = false;
+        ui.fichaDoIndice = null;
+        this.focarDepois = true;
+        break;
+      case "filtro-indice":
+        if (arg === "todos" || arg === "obtidos" || arg === "faltando") ui.filtroIndice = arg;
+        break;
+      case "ficha-indice":
+        ui.fichaDoIndice = arg;
+        this.focarDepois = true;
+        break;
+      case "fechar-ficha-indice":
+        ui.fichaDoIndice = null;
+        this.focarDepois = true;
+        break;
+      case "limpar-filtros":
+        ui.filtroObra = "todas";
+        ui.filtroRaridade = "todas";
+        break;
+      case "menu-combate":
+        if (["principal", "atacar", "especial", "forma", "consumivel"].includes(arg)) ui.menuDeCombate = arg as MenuDeCombate;
+        this.focarDepois = true;
+        break;
       case "aba-mochila":
         if (Object.hasOwn(abasDaMochila, arg)) ui.abaDaMochila = arg;
         this.desenhar();
@@ -244,6 +278,7 @@ export class Aplicacao {
       case "escolher-torre":
       case "menu":
         ui.noMenu = true;
+        ui.indice = false;
         ui.mochila = false;
         ui.perfil = false;
         ui.conta = false;
@@ -285,6 +320,13 @@ export class Aplicacao {
       this.pularAnimacao();
       return;
     }
+    // Esc ou Backspace voltam do submenu do combate para o menu principal.
+    const digitando = (evento.target as Element | null)?.closest("input, textarea, select");
+    if (!this.ocupado && !digitando && (evento.key === "Escape" || evento.key === "Backspace") && this.estado.tela === "combate" && this.ui.menuDeCombate !== "principal" && !this.ui.mochila && !this.ui.conta) {
+      evento.preventDefault();
+      this.acaoDaInterface("menu-combate", "principal");
+      return;
+    }
     const aba = (evento.target as Element | null)?.closest<HTMLElement>('[role="tab"]');
     if (!aba) return;
     const chaves = aba.dataset.acao === "aba-perfil" ? ["equipados", "atributos"] : Object.keys(abasDaMochila);
@@ -303,6 +345,15 @@ export class Aplicacao {
   private aoMudar(evento: Event): void {
     const alvo = evento.target as HTMLInputElement | null;
     if (!alvo) return;
+    const filtro = alvo.dataset.acao;
+    if (filtro === "filtro-obra" || filtro === "filtro-raridade" || filtro === "ordem-itens") {
+      if (filtro === "filtro-obra") this.ui.filtroObra = alvo.value;
+      if (filtro === "filtro-raridade") this.ui.filtroRaridade = alvo.value;
+      if (filtro === "ordem-itens" && ["chegada", "raridade-desc", "raridade-asc"].includes(alvo.value)) this.ui.ordem = alvo.value as OrdemDaMochila;
+      this.desenhar();
+      this.el.palco.querySelector<HTMLElement>(`[data-acao="${filtro}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     if (alvo.dataset.acao === "modo-animacao") {
       const modo = alvo.value as ModoDeAnimacao;
       this.preferencias = { animacoes: modo };
@@ -416,20 +467,29 @@ export class Aplicacao {
     else {
       const comRegistro = !["titulo", "vitoria", "derrota"].includes(e.tela);
       this.el.palco.innerHTML = noMenu
-        ? telaDoMenu(e)
-        : (e.tela === "combate" ? telaDeCombate(e) : telaDeSala(e)) + (comRegistro ? registroDaJornada(e) : "");
+        ? ui.indice
+          ? telaDoIndice(e, ui, ui.fichaDoIndice)
+          : telaDoMenu(e)
+        : (e.tela === "combate" ? telaDeCombate(e, ui.menuDeCombate) : telaDeSala(e)) + (comRegistro ? registroDaJornada(e) : "");
     }
     this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : noMenu ? "titulo" : e.tela;
     this.desenharLateral();
     this.revelar();
 
     if (this.focarDepois) {
-      const seletor = ui.perfil
-        ? '[role="tab"][aria-selected="true"]'
+      // No combate: a primeira ação liberada do submenu, ou "Atacar" no menu principal.
+      const seletores = ui.perfil
+        ? ['[role="tab"][aria-selected="true"]']
         : e.tela === "combate" && !ui.mochila && !ui.conta
-          ? ".action-grid .action:not(:disabled)"
-          : "h2";
-      this.el.palco.querySelector<HTMLElement>(seletor)?.focus({ preventScroll: true });
+          ? [".submenu .action:not(:disabled)", "[data-foco-menu]", ".action:not(:disabled)"]
+          : ["h2"];
+      for (const seletor of seletores) {
+        const alvo = this.el.palco.querySelector<HTMLElement>(seletor);
+        if (alvo) {
+          alvo.focus({ preventScroll: true });
+          break;
+        }
+      }
       this.focarDepois = false;
     }
   }

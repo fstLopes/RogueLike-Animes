@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { beforeEach, describe, test } from "node:test";
 import { aleatorioComSemente } from "../src/motor/aleatorio.ts";
 import { aplicarComando, estadoInicial } from "../src/motor/jornada.ts";
+import { REGRAS_ORIGINAIS, usarRegras } from "../src/motor/regras.ts";
 import { VERSAO_ATUAL } from "../src/salvamento/migracoes.ts";
 import {
   CHAVE_DO_SAVE,
@@ -53,7 +54,10 @@ function saveDoOriginal(semente: number, passos: number) {
 
 describe("migração do save antigo", () => {
   test("saves reais do jogo original migram para o mesmo estado do motor novo", () => {
+    // O motor joga junto com o original, então usa as regras originais.
+    const anteriores = usarRegras(REGRAS_ORIGINAIS);
     let comparados = 0;
+    try {
     for (let semente = 1; semente <= 60; semente++) {
       for (const passos of [3, 12, 30, 70]) {
         const { antigo, novo } = saveDoOriginal(semente * 31, passos);
@@ -65,6 +69,9 @@ describe("migração do save antigo", () => {
         assert.deepEqual(comparavel(projetarNovo(lido.estado)), comparavel(projetarNovo(novo)));
         comparados++;
       }
+    }
+    } finally {
+      usarRegras(anteriores);
     }
     assert.ok(comparados >= 200);
   });
@@ -104,8 +111,8 @@ describe("migração do save antigo", () => {
     const lido = importarSave(JSON.stringify(antigo));
     assert.equal(lido.ok, true);
     if (!lido.ok) return;
-    assert.equal(lido.estado.batalha?.forma?.id, "forma:gear-2");
-    assert.equal(lido.estado.batalha?.formaUsada, true);
+    assert.equal(lido.estado.batalha?.formas[0]?.id, "forma:gear-2");
+    assert.deepEqual(lido.estado.batalha?.formasUsadas, [1]);
   });
 
   test("o jogo novo encontra o save no endereço antigo, migra e grava no novo", () => {

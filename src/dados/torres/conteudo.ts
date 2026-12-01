@@ -288,8 +288,8 @@ const dragonBall: ArcoDeTorre[] = [
 ];
 
 export const arcosDaTorre: readonly DefinicaoDeTorre[] = [
-  { id: "one-piece", nome: "Torre de One Piece", obra: "One Piece", descricao: "Do East Blue a Wano: Arlong, Crocodile, Lucci, Akainu e Kaido.", simbolo: "☠", cor: "#ffcf6b", arcos: onePiece },
-  { id: "naruto", nome: "Torre de Naruto", obra: "Naruto", descricao: "Da ponte de Tazuna à Quarta Guerra: Zabuza, Gaara, Sasuke, Itachi e Madara.", simbolo: "渦", cor: "#ff9a4d", arcos: naruto, forca: { pv: 0.9, ataque: 0.96 } },
+  { id: "one-piece", nome: "Torre de One Piece", obra: "One Piece", descricao: "Do East Blue a Wano: Arlong, Crocodile, Lucci, Akainu e Kaido.", simbolo: "☠", cor: "#ffcf6b", arcos: onePiece, forca: { pv: 0.97, ataque: 0.99 } },
+  { id: "naruto", nome: "Torre de Naruto", obra: "Naruto", descricao: "Da ponte de Tazuna à Quarta Guerra: Zabuza, Gaara, Sasuke, Itachi e Madara.", simbolo: "渦", cor: "#ff9a4d", arcos: naruto, forca: { pv: 0.94, ataque: 0.99 } },
   { id: "demon-slayer", nome: "Torre de Demon Slayer", obra: "Demon Slayer", descricao: "Da seleção final ao Castelo Infinito: Kyogai, Rui, Akaza, Gyutaro e Muzan.", simbolo: "滅", cor: "#f3a8ce", arcos: demonSlayer },
   { id: "dragon-ball", nome: "Torre de Dragon Ball", obra: "Dragon Ball", descricao: "Do Exército Red Ribbon a Majin Buu: Piccolo, Vegeta, Freeza, Cell e Buu.", simbolo: "★", cor: "#ffc779", arcos: dragonBall, forca: { pv: 1.05, ataque: 1.03 } },
 ];

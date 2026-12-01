@@ -40,7 +40,7 @@ export function comandoEsperto(estado: EstadoDaPartida, sorteio: Aleatorio, chan
       const cura = validas.find((a) => a.categoria === "consumivel");
       if (cura && b.pv < vidaMax * 0.35) return { tipo: "turno", acaoId: cura.id };
       const forma = validas.filter((a) => a.categoria === "forma").at(-1);
-      if (forma && !b.forma) return { tipo: "turno", acaoId: forma.id };
+      if (forma) return { tipo: "turno", acaoId: forma.id };
       const especial = validas.find((a) => a.categoria === "especial");
       if (especial && agora.dano > 0 && (agora.tipo === "pesado" || agora.tipo === "emboscada")) return { tipo: "turno", acaoId: especial.id };
       const ataques = validas

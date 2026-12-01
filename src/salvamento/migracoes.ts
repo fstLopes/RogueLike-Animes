@@ -7,13 +7,15 @@
 // Versão 3: o estado ganhou `torre` (torres de anime de 50 andares). Saves antigos
 // continuam na Torre clássica.
 //
-// Para criar a versão 4: aumente VERSAO_ATUAL, escreva `migrarV3ParaV4` e registre em `migracoes`.
+// Versão 4: até duas transformações ao mesmo tempo e o índice de itens (`colecao`).
+//
+// Para criar a versão 5: aumente VERSAO_ATUAL, escreva `migrarV4ParaV5` e registre em `migracoes`.
 import { catalogo } from "../dados/catalogo.ts";
-import type { EstadoDaPartida, Slot, Tela, TipoDeSala } from "../dominio/tipos.ts";
+import type { EstadoDaPartida, FormaAtiva, Slot, Tela, TipoDeSala } from "../dominio/tipos.ts";
 import { SaveInvalido } from "./validacao.ts";
 
 export const FORMATO = "torre-do-eclipse";
-export const VERSAO_ATUAL = 3;
+export const VERSAO_ATUAL = 4;
 
 export interface ArquivoDeSave {
   formato: typeof FORMATO;
@@ -84,7 +86,7 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
   const b = antigo.battle as Objeto | undefined;
   if (tela === "combate" && b) {
     const usados = (b.used ?? {}) as Objeto;
-    let forma: NonNullable<EstadoDaPartida["batalha"]>["forma"] = null;
+    let forma: FormaAtiva | null = null;
     if (b.form) {
       const item = itens.find((i: Objeto) => i.id === b.form.item);
       const definida = item ? catalogo[item.chave]?.efeitos.formas?.find((f) => f.nome === b.form.name) : undefined;
@@ -101,8 +103,9 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
       primeiroGolpe: !!b.firstHit,
       defendeuAntes: !!b.blockedLast,
       combo: b.combo ?? 0,
-      forma,
-      formaUsada: !!usados.form,
+      formas: forma ? [forma] : [],
+      // No jogo original só havia uma transformação por luta.
+      formasUsadas: forma ? [forma.itemId] : usados.form ? equipadosV1(antigo) : [],
       especiaisUsados: Object.keys(usados)
         .filter((k) => /^\d+$/.test(k) && usados[k])
         .map(Number),
@@ -112,6 +115,7 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
 
   return {
     torre: "classica",
+    colecao: [...obtidos],
     tela,
     andar: antigo.floor,
     nivel: antigo.level,
@@ -136,7 +140,36 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
 /** Migrações de envelope: cada função leva da versão N para N+1. */
 const migracoes: Record<number, (estado: unknown) => unknown> = {
   2: (estado) => migrarV2ParaV3(estado),
+  3: (estado) => migrarV3ParaV4(estado),
 };
+
+function equipadosV1(antigo: Objeto): number[] {
+  const e = (antigo.equipped ?? {}) as Record<string, unknown>;
+  return Object.values(e).flatMap((v) => (Array.isArray(v) ? v : v == null ? [] : [v])).filter((v): v is number => typeof v === "number");
+}
+
+/**
+ * v3 → v4: até duas transformações ao mesmo tempo (`forma` vira `formas`, `formaUsada`
+ * vira a lista de itens que já transformaram) e o índice de itens (`colecao`), que
+ * começa com tudo o que a jornada salva já obteve.
+ */
+export function migrarV3ParaV4(estado: unknown): unknown {
+  if (!estado || typeof estado !== "object" || Array.isArray(estado)) return estado;
+  const e = { ...(estado as Objeto) };
+  if (!Array.isArray(e.colecao)) e.colecao = Array.isArray(e.obtidos) ? [...e.obtidos] : [];
+  const b = e.batalha as Objeto | null | undefined;
+  if (b && typeof b === "object" && !Array.isArray(b.formas)) {
+    const { forma, formaUsada, ...resto } = b;
+    const ativa = forma && typeof forma === "object" ? (forma as Objeto) : null;
+    const equipados = Object.values((e.equipados ?? {}) as Record<string, unknown>).flatMap((v) => (Array.isArray(v) ? v : []));
+    e.batalha = {
+      ...resto,
+      formas: ativa ? [ativa] : [],
+      formasUsadas: ativa ? [ativa.itemId] : formaUsada ? equipados : [],
+    };
+  }
+  return e;
+}
 
 /** v2 → v3: toda jornada salva antes das torres de anime pertence à Torre clássica. */
 export function migrarV2ParaV3(estado: unknown): unknown {

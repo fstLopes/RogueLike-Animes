@@ -149,6 +149,12 @@ export function telaDoMenu(estado: EstadoDaPartida): string {
     (continuar ? `<span class="eyebrow centro">Ou comece uma jornada nova</span>` : "") +
     `<div class="torres-anime">${deAnime.map(cartaDaTorre).join("")}</div>` +
     `<div class="torre-classica">${cartaDaTorre("classica")}</div></div>` +
+    `<div class="acoes-menu">${botao(
+      "abrir-indice",
+      null,
+      `<span aria-hidden="true">▦</span> Índice de itens <b>${estado.colecao.filter((c) => catalogo[c]).length}/${Object.keys(catalogo).length}</b>`,
+      "button secundario grande botao-indice",
+    )}</div>` +
     `<ul class="fatos-titulo"><li><strong>${idsDasTorres.length}</strong> torres</li><li><strong>${deAnime.length * 50 + torres.classica.total}</strong> andares</li><li><strong>${Object.keys(catalogo).length}</strong> itens</li><li><strong>${itensDoArsenal.length}</strong> novos nas torres de anime</li></ul>` +
     `<p class="help centro">Você começa sem equipamento. No modo Normal, vida e energia são restauradas antes de cada luta. Nas torres de anime, os itens daquele anime aparecem com mais frequência.</p>` +
     `</section>`

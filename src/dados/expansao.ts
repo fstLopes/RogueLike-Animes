@@ -46,7 +46,7 @@ export const itensDaExpansao: readonly Item[] = [
   item("ds_mascara", "Máscara de Raposa", ds, "cabeca", 2, "+6 de defesa. Absorve até 10 de dano do primeiro golpe.", { def: 6, barreira: 10 }),
   ...tecnicasDeKi.map((t, i) => poder(t, db, i >= 5 ? 4 : i >= 3 ? 3 : 2)),
   item("db_armadura", "Armadura Saiyajin", db, "tronco", 3, "+11 de defesa e +4 ao defender.", { def: 11, guarda: 4 }),
-  item("db_scouter", "Scouter", db, "cabeca", 2, "+4 de ataque e +10 de Resistência.", { atk: 4, res: 10 }),
+  item("db_scouter", "Scouter", db, "cabeca", 2, "+4 de ataque, +10 de Resistência e 8% de chance de crítico.", { atk: 4, res: 10, critico: 8 }),
   item("db_botasp", "Botas Saiyajin", db, "pes", 2, "+5 de defesa e +9 de Resistência.", { def: 5, res: 9 }),
   item("db_gi", "Gi da Escola da Tartaruga", db, "tronco", 2, "+7 de ataque e +6 de Resistência.", { atk: 7, res: 6 }),
   item("db_manto", "Manto do Piccolo", db, "tronco", 2, "+9 de defesa e +7 de Resistência.", { def: 9, res: 7 }),

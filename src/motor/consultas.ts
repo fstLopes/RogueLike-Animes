@@ -1,11 +1,17 @@
 // Leituras do estado sem efeitos colaterais.
 import { catalogo, definicao, slotsDeEquipamento } from "../dados/catalogo.ts";
 import type { Atributos, EfeitosDoItem, EstadoDaPartida, Forma, Item, ItemDoInventario, SlotEquipavel } from "../dominio/tipos.ts";
+import { CRITICO_MAXIMO, ESQUIVA_MAXIMA, regras } from "./regras.ts";
 
 export const SLOTS_DE_ARMADURA: readonly SlotEquipavel[] = ["cabeca", "tronco", "calca", "pes"];
 export const SLOTS_COM_MAESTRIA: readonly string[] = ["arma", "poder", "passiva"];
 export const XP_MAXIMO_DO_ITEM = 15;
 export const LIMITE_DE_PASSIVAS = 3;
+
+/** Espaços de cada slot: passivas 3, poderes 3 (1 nas regras originais), o resto 1. */
+export function espacosDoSlot(slot: SlotEquipavel): number {
+  return slot === "passiva" ? LIMITE_DE_PASSIVAS : slot === "poder" ? regras().espacosDePoder : 1;
+}
 
 export function dadosDoItem(item: ItemDoInventario): Item {
   return definicao(item.chave);
@@ -47,9 +53,11 @@ export function podeUsar(estado: EstadoDaPartida, item: ItemDoInventario): boole
 
 export function atributos(estado: EstadoDaPartida): Atributos {
   const nivel = estado.nivel;
+  // Cada ponto gasto em defesa também dá vida e energia máximas.
+  const pontosDeDefesa = Math.floor(estado.bonus.def / 2);
   const s: Atributos = {
-    pv: 100 + (nivel - 1) * 9,
-    energia: 20 + (nivel - 1) * 2,
+    pv: 100 + (nivel - 1) * 9 + pontosDeDefesa * regras().pvPorPontoDeDefesa,
+    energia: 20 + (nivel - 1) * 2 + pontosDeDefesa * regras().energiaPorPontoDeDefesa,
     atk: nivel - 1 + estado.bonus.atk,
     def: estado.bonus.def,
     res: estado.bonus.res,
@@ -80,5 +88,38 @@ export function precoNaLoja(chave: string): number {
 }
 
 export function temPrevisao(estado: EstadoDaPartida): boolean {
-  return equipadosNoSlot(estado, "passiva").some((item) => efeitos(item).previsao);
+  return todosEquipados(estado).some((item) => efeitos(item).previsao && podeUsar(estado, item));
+}
+
+/**
+ * Chance (%) de crítico: soma dos itens equipados (+2 por nível de maestria do item)
+ * e das formas ativas, até 50%.
+ */
+export function chanceDeCritico(estado: EstadoDaPartida): number {
+  if (!regras().criticoEEsquiva) return 0;
+  let total = 0;
+  for (const item of todosEquipados(estado)) {
+    const c = efeitos(item).critico;
+    if (c && podeUsar(estado, item)) total += c + maestria(item) * 2;
+  }
+  for (const f of estado.batalha?.formas ?? []) total += f.critico ?? 0;
+  return Math.min(CRITICO_MAXIMO, total);
+}
+
+/** Chance (%) de esquivar de um ataque: itens (+2 por maestria) e formas, até 40%. */
+export function chanceDeEsquiva(estado: EstadoDaPartida): number {
+  if (!regras().criticoEEsquiva) return 0;
+  let total = 0;
+  for (const item of todosEquipados(estado)) {
+    const c = efeitos(item).esquiva;
+    if (c && podeUsar(estado, item)) total += c + maestria(item) * 2;
+  }
+  for (const f of estado.batalha?.formas ?? []) total += f.esquiva ?? 0;
+  return Math.min(ESQUIVA_MAXIMA, total);
+}
+
+/** PV recuperados por turno (Células de Regeneração e similares). */
+export function regeneracaoPorTurno(estado: EstadoDaPartida): number {
+  if (!regras().criticoEEsquiva) return 0;
+  return todosEquipados(estado).reduce((soma, item) => soma + (podeUsar(estado, item) ? (efeitos(item).regeneracao ?? 0) : 0), 0);
 }

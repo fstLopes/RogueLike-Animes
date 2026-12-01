@@ -26,7 +26,7 @@ export function gerarCenarios(): CenariosVisuais {
       if (passo > 0 && comando.tipo === "iniciar") break;
       aplicarComando(estado, comando, rng, []);
       const b = estado.batalha;
-      if (!vistos.batalha && estado.tela === "combate" && estado.andar >= 7 && b && b.turno >= 3 && b.forma && estado.itens.length >= 6)
+      if (!vistos.batalha && estado.tela === "combate" && estado.andar >= 7 && b && b.turno >= 3 && b.formas.length > 0 && estado.itens.length >= 6)
         vistos.batalha = structuredClone(estado);
       if (!vistos.loja && estado.tela === "loja" && (estado.sala.itens?.length ?? 0) === 3) vistos.loja = structuredClone(estado);
       if (!vistos.descanso && estado.tela === "descanso" && estado.itens.length >= 4) vistos.descanso = structuredClone(estado);

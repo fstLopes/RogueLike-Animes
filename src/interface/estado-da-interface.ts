@@ -1,5 +1,8 @@
 // Estado só da interface (painéis abertos, abas). Não vai para o save.
+import type { MenuDeCombate } from "./telas/combate.ts";
+
 export type AbaDoPerfil = "equipados" | "atributos";
+export type OrdemDaMochila = "chegada" | "raridade-desc" | "raridade-asc";
 
 export interface EstadoDaInterface {
   mochila: boolean;
@@ -11,10 +14,38 @@ export interface EstadoDaInterface {
   aviso: string | null;
   /** Mostra o menu inicial (escolha de torre) por cima da jornada salva. */
   noMenu: boolean;
+  /** Submenu aberto no combate (Atacar, Transformar…). */
+  menuDeCombate: MenuDeCombate;
+  /** Filtros e ordem da mochila e do índice ("todas" = sem filtro). */
+  filtroObra: string;
+  filtroRaridade: string;
+  ordem: OrdemDaMochila;
+  /** Índice de itens aberto (menu principal). */
+  indice: boolean;
+  /** No índice: mostrar só os obtidos, só os que faltam ou todos. */
+  filtroIndice: "todos" | "obtidos" | "faltando";
+  /** Ficha aberta no índice (chave do item). */
+  fichaDoIndice: string | null;
 }
 
 export function interfaceInicial(): EstadoDaInterface {
-  return { mochila: false, perfil: false, conta: false, abaDoPerfil: "equipados", abaDaMochila: "todos", inspecionado: null, aviso: null, noMenu: false };
+  return {
+    mochila: false,
+    perfil: false,
+    conta: false,
+    abaDoPerfil: "equipados",
+    abaDaMochila: "todos",
+    inspecionado: null,
+    aviso: null,
+    noMenu: false,
+    menuDeCombate: "principal",
+    filtroObra: "todas",
+    filtroRaridade: "todas",
+    ordem: "raridade-desc",
+    indice: false,
+    filtroIndice: "todos",
+    fichaDoIndice: null,
+  };
 }
 
 export const abasDaMochila: Record<string, [string, string]> = {

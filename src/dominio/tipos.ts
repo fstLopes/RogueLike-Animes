@@ -42,6 +42,10 @@ export interface Forma {
   def: number;
   maestriaMinima: number;
   nivelMinimo: number;
+  /** Chance (%) de crítico enquanto a forma está ativa. */
+  critico?: number;
+  /** Chance (%) de esquiva enquanto a forma está ativa. */
+  esquiva?: number;
 }
 
 export interface EfeitosDoItem {
@@ -58,6 +62,12 @@ export interface EfeitosDoItem {
   sequencia?: boolean;
   /** Dano extra no ataque seguinte a uma defesa. */
   contra?: number;
+  /** Chance (%) de crítico: o golpe causa 1,5× de dano. */
+  critico?: number;
+  /** Chance (%) de esquivar de um ataque inimigo. */
+  esquiva?: number;
+  /** PV recuperados ao fim de cada turno. */
+  regeneracao?: number;
   golpe?: Golpe;
   habilidade?: Habilidade;
   especial?: Especial;
@@ -125,6 +135,8 @@ export interface FormaAtiva {
   def: number;
   turnos: number;
   itemId: number;
+  critico?: number;
+  esquiva?: number;
 }
 
 export interface Batalha {
@@ -137,8 +149,10 @@ export interface Batalha {
   primeiroGolpe: boolean;
   defendeuAntes: boolean;
   combo: number;
-  forma: FormaAtiva | null;
-  formaUsada: boolean;
+  /** Transformações ativas (até 2, de itens diferentes). */
+  formas: FormaAtiva[];
+  /** Ids dos itens que já transformaram nesta luta. */
+  formasUsadas: number[];
   /** Ids de itens cujo especial já foi usado nesta luta. */
   especiaisUsados: number[];
   /** Id do especial que vai evitar a próxima ação inimiga. */
@@ -155,6 +169,8 @@ export interface Sala {
 export interface EstadoDaPartida {
   /** Torre desta jornada. */
   torre: IdDaTorre;
+  /** Índice de itens: tudo o que o jogador já pegou, em todas as jornadas (não zera). */
+  colecao: string[];
   tela: Tela;
   andar: number;
   nivel: number;
@@ -212,7 +228,7 @@ export interface Intencao {
 
 export type EventoDoTurno =
   | { tipo: "acaoDoJogador"; acaoId: string; animacaoId: string; nome: string; categoria: CategoriaDaAcao }
-  | { tipo: "danoNoInimigo"; valor: number; tipoDeDano: TipoDeDano; pvRestante: number; reduzidoPelaNevoa: boolean }
+  | { tipo: "danoNoInimigo"; valor: number; tipoDeDano: TipoDeDano; pvRestante: number; reduzidoPelaNevoa: boolean; critico?: boolean }
   | { tipo: "esquivaDoInimigo"; motivo: "corpo-separado" }
   | { tipo: "cura"; pv: number; energia: number }
   | { tipo: "energia"; valor: number }
@@ -221,7 +237,7 @@ export type EventoDoTurno =
   | { tipo: "maestria"; itemId: number; chave: string; nivel: number }
   | { tipo: "acaoInimiga"; animacaoId: string; intencao: IntencaoInimiga; danoBase: number }
   | { tipo: "acaoInimigaEvitada"; especialId: string; intencao: IntencaoInimiga }
-  | { tipo: "danoNoJogador"; valor: number; bloqueado: boolean; absorvido: number; pvRestante: number }
+  | { tipo: "danoNoJogador"; valor: number; bloqueado: boolean; absorvido: number; pvRestante: number; esquivou?: boolean }
   | { tipo: "formaEncerrada"; formaId: string }
   | { tipo: "vitoria"; golpeFinal: string; moedas: number; xp: number; drop: string | null }
   | { tipo: "nivel"; nivel: number }
