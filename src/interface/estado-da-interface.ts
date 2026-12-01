@@ -9,12 +9,12 @@ export interface EstadoDaInterface {
   abaDaMochila: string;
   inspecionado: number | null;
   aviso: string | null;
-  /** Depois de vencer ou perder, mostra de novo a escolha de torre. */
-  escolhendoTorre: boolean;
+  /** Mostra o menu inicial (escolha de torre) por cima da jornada salva. */
+  noMenu: boolean;
 }
 
 export function interfaceInicial(): EstadoDaInterface {
-  return { mochila: false, perfil: false, conta: false, abaDoPerfil: "equipados", abaDaMochila: "todos", inspecionado: null, aviso: null, escolhendoTorre: false };
+  return { mochila: false, perfil: false, conta: false, abaDoPerfil: "equipados", abaDaMochila: "todos", inspecionado: null, aviso: null, noMenu: false };
 }
 
 export const abasDaMochila: Record<string, [string, string]> = {

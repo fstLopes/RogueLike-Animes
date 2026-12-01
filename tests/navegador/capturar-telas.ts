@@ -32,7 +32,7 @@ async function mostrar(p: Page, estado: EstadoDaPartida, ui: Record<string, unkn
     ([e, u]) => {
       const app = (globalThis as any).torre;
       app.estado = e;
-      Object.assign(app.ui, { mochila: false, perfil: false, conta: false, inspecionado: null }, u);
+      Object.assign(app.ui, { mochila: false, perfil: false, conta: false, inspecionado: null, noMenu: false }, u);
       app.desenhar();
     },
     [estado, ui] as const,

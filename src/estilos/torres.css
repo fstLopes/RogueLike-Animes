@@ -227,3 +227,58 @@
 .item-art.icone-expansao {
   font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei", "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
 }
+
+/* ---- Continuar a jornada salva (menu) ---- */
+.carta-continuar {
+  --rarity: var(--cor-torre, var(--ouro));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  border-color: var(--cor-torre);
+  background:
+    radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--cor-torre) 20%, transparent), transparent 60%),
+    linear-gradient(165deg, var(--painel-2), var(--painel) 70%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--cor-torre) 40%, transparent);
+}
+.carta-continuar:hover,
+.carta-continuar:focus-visible {
+  box-shadow: 0 0 0 1px var(--cor-torre), 0 10px 30px color-mix(in srgb, var(--cor-torre) 25%, transparent);
+  transform: translateY(-2px);
+}
+.carta-continuar .continuar-texto {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.carta-continuar small {
+  color: var(--cor-torre);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.carta-continuar strong {
+  font: 800 22px/1.05 var(--fonte-titulo);
+  color: var(--texto);
+}
+.carta-continuar .continuar-texto > span {
+  color: var(--texto-2);
+  font-size: 13px;
+}
+.carta-continuar .torre-subir {
+  position: static;
+}
+.escolha-de-torre > .eyebrow.centro {
+  justify-self: center;
+}
+@media (max-width: 520px) {
+  .carta-continuar {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .carta-continuar .torre-subir {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}

@@ -24,7 +24,7 @@ for (const item of itensDoArsenal) {
     e.batalha!.pv = 999;
     const acao = acoesDisponiveis(e).find((a) => a.id === `forma:${idDoItem(e, item.chave)}:${f.id}`);
     assert.ok(acao && !acao.desativada, f.id);
-    await p.evaluate((est) => { const t = (globalThis as any).torre; t.estado = est; t.desenhar(); }, e);
+    await p.evaluate((est) => { const t = (globalThis as any).torre; t.estado = est; t.ui.noMenu = false; t.desenhar(); }, e);
     await p.evaluate((id) => (globalThis as any).torre.comandar({ tipo: "turno", acaoId: id }), acao.id);
     await p.waitForFunction(() => !(globalThis as any).torre.ocupado);
     assert.equal(await p.getAttribute("[data-heroi]", "data-forma"), f.id);

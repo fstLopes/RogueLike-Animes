@@ -115,14 +115,38 @@ function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
   );
 }
 
-function telaDeTitulo(): string {
+/** A jornada salva ainda pode continuar (não terminou em vitória ou derrota). */
+export function jornadaEmAndamento(estado: EstadoDaPartida): boolean {
+  return !["titulo", "vitoria", "derrota"].includes(estado.tela);
+}
+
+function cartaDeContinuar(estado: EstadoDaPartida): string {
+  const torre = torreDe(estado);
+  return botao(
+    "continuar-jornada",
+    null,
+    `<span class="torre-simbolo" aria-hidden="true">${esc(torre.simbolo)}</span>` +
+      `<span class="continuar-texto"><small>Jornada salva</small><strong>Continuar · ${esc(torre.nome)}</strong>` +
+      `<span>Andar ${estado.andar} de ${torre.total} · nível ${estado.nivel} · ${estado.itens.length} itens</span></span>` +
+      `<span class="torre-subir" aria-hidden="true">Continuar ›</span>`,
+    "card carta-continuar",
+    false,
+    `style="--cor-torre:${torre.cor}"`,
+  );
+}
+
+/** Menu inicial: escolha de torre e, se houver, a jornada salva para continuar. */
+export function telaDoMenu(estado: EstadoDaPartida): string {
   const deAnime = idsDasTorres.filter((id) => id !== "classica");
+  const continuar = jornadaEmAndamento(estado);
   return (
     `<section class="tela-final titulo" aria-labelledby="titulo-final">` +
     `<div class="final-cena" aria-hidden="true"><div class="linhas-velocidade"></div>${eclipse(170, "girando")}</div>` +
     `<div class="final-texto"><span class="eyebrow">Roguelike por turnos</span><h2 id="titulo-final" class="titulo-impacto" tabindex="-1">Torre do Eclipse</h2>` +
     `<p>Escolha uma torre. Cada anime tem a sua: 50 andares em 5 arcos, com um chefe a cada 10.</p></div>` +
-    `<div class="escolha-de-torre" role="group" aria-label="Escolha a torre">` +
+    (continuar ? `<div class="escolha-de-torre">${cartaDeContinuar(estado)}</div>` : "") +
+    `<div class="escolha-de-torre" role="group" aria-label="${continuar ? "Começar uma jornada nova" : "Escolha a torre"}">` +
+    (continuar ? `<span class="eyebrow centro">Ou comece uma jornada nova</span>` : "") +
     `<div class="torres-anime">${deAnime.map(cartaDaTorre).join("")}</div>` +
     `<div class="torre-classica">${cartaDaTorre("classica")}</div></div>` +
     `<ul class="fatos-titulo"><li><strong>${idsDasTorres.length}</strong> torres</li><li><strong>${deAnime.length * 50 + torres.classica.total}</strong> andares</li><li><strong>${Object.keys(catalogo).length}</strong> itens</li><li><strong>${itensDoArsenal.length}</strong> novos nas torres de anime</li></ul>` +
@@ -131,8 +155,7 @@ function telaDeTitulo(): string {
   );
 }
 
-export function telaDeSala(estado: EstadoDaPartida, escolhendoTorre = false): string {
-  if (escolhendoTorre && (estado.tela === "vitoria" || estado.tela === "derrota")) return telaDeTitulo();
+export function telaDeSala(estado: EstadoDaPartida): string {
   const sala = estado.sala;
   const regiao = andarDaTorre(estado).regiao;
   // O cenário da região vai como variante da arena (a névoa do País das Ondas é "mist").
@@ -260,6 +283,6 @@ export function telaDeSala(estado: EstadoDaPartida, escolhendoTorre = false): st
     case "derrota":
       return telaDeDerrota(estado);
     default:
-      return telaDeTitulo();
+      return telaDoMenu(estado);
   }
 }
