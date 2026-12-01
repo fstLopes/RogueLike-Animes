@@ -1,8 +1,8 @@
 /* Movimento das cartas e das barras de progresso.
    - Hover: a carta sobe um pouco e ganha borda e brilho na cor dela (raridade,
      sala ou torre).
-   - Corredor: uma faixa de luz atravessa as cartas do índice e as barras de
-     progresso, em loop.
+   - Corredor: uma faixa de luz atravessa as cartas dos itens já obtidos no
+     índice e as barras de progresso, em loop.
    O movimento só liga com o modo de animação "completas" (data-animacoes no
    <html>, posto por src/interface/app.ts). Sem escolha do jogador, o modo segue
    o prefers-reduced-motion do sistema. Em "reduzidas" fica só a troca de cor
@@ -74,11 +74,11 @@ button.carta-indice:focus-visible {
 
 /* ---- Corredor de luz ---- */
 :root[data-animacoes="completas"] {
-  & .carta-indice {
+  & .carta-indice.obtido {
     overflow: hidden;
     isolation: isolate;
   }
-  & .carta-indice::after,
+  & .carta-indice.obtido::after,
   & .mastery i::after {
     content: "";
     position: absolute;
@@ -99,12 +99,8 @@ button.carta-indice:focus-visible {
   & .carta-indice {
     --cor-corredor: var(--rarity, var(--ouro));
   }
-  & .carta-indice::after {
+  & .carta-indice.obtido::after {
     z-index: 1;
-  }
-  /* Itens que faltam: a luz passa mais fraca. */
-  & .carta-indice.faltando::after {
-    opacity: 0.45;
   }
   & .mastery i {
     --cor-corredor: var(--corredor-luz);
