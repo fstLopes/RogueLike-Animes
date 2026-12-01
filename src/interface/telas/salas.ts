@@ -1,7 +1,7 @@
-import { TOTAL_DE_ANDARES, historiasDeSala, regiaoDoAndar, rotas, tiposDeSala } from "../../dados/andares.ts";
-import { respiracoes } from "../../dados/expansao.ts";
+import { tiposDeSala } from "../../dados/andares.ts";
 import { catalogo, nomesDosSlots, raridades } from "../../dados/catalogo.ts";
-import { inimigoDoAndar } from "../../dados/inimigos.ts";
+import { itensDoArsenal } from "../../dados/arsenal/index.ts";
+import { andarDaTorre, idsDasTorres, rotasDaPartida, torreDe, torres } from "../../dados/torres.ts";
 import type { EstadoDaPartida, TipoDeSala } from "../../dominio/tipos.ts";
 import { dadosDoItem, precoNaLoja } from "../../motor/consultas.ts";
 import { podeMelhorar, podeTreinar } from "../../motor/progressao.ts";
@@ -48,8 +48,10 @@ function maiorRecompensa(estado: EstadoDaPartida) {
 
 function telaDeVitoria(estado: EstadoDaPartida): string {
   const total = estado.andar;
-  const chefe = inimigoDoAndar(total).nome;
-  const continuar = total === 10 ? botao("rota", "combate", "Continuar no andar 11", "button primary grande") : "";
+  const torre = torreDe(estado);
+  const chefe = andarDaTorre(estado).inimigo.nome;
+  // Saves da v1 terminavam no andar 10 da torre clássica: dá para seguir para o 11.
+  const continuar = torre.id === "classica" && total === 10 ? botao("rota", "combate", "Continuar no andar 11", "button primary grande") : "";
   const destaque = maiorRecompensa(estado);
   const dados = destaque ? dadosDoItem(destaque) : null;
   const resumo =
@@ -70,11 +72,11 @@ function telaDeVitoria(estado: EstadoDaPartida): string {
   return (
     `<section class="tela-final vitoria" aria-labelledby="titulo-final">` +
     `<div class="final-cena" aria-hidden="true"><div class="linhas-velocidade"></div>${eclipse(200, "girando")}<div class="faiscas"></div></div>` +
-    `<div class="final-texto"><span class="eyebrow">${total} andares concluídos</span>` +
+    `<div class="final-texto"><span class="eyebrow">${esc(torre.nome)} · ${total} andares concluídos</span>` +
     `<h2 id="titulo-final" class="titulo-impacto" tabindex="-1">Torre conquistada</h2>` +
     `<p>Você derrotou ${esc(chefe)} e terminou a jornada no nível ${estado.nivel}.</p></div>` +
     `<div class="resumo" aria-label="Resumo da jornada">${resumo}</div>` +
-    `<div class="acoes-finais">${continuar}${botao("iniciar", null, "Nova jornada", continuar ? "button secundario grande" : "button primary grande")}${botao("mochila", null, "Ver mochila", "button secundario grande")}</div>` +
+    `<div class="acoes-finais">${continuar}${botao("escolher-torre", null, "Escolher outra torre", continuar ? "button secundario grande" : "button primary grande")}${botao("iniciar", torre.id, "Subir de novo", "button secundario grande")}${botao("mochila", null, "Ver mochila", "button secundario grande")}</div>` +
     `<section class="historico" aria-label="Histórico da jornada"><div class="painel-cabecalho"><h3>Histórico da jornada</h3><small>${estado.historico.length} salas</small></div>` +
     `<ol class="historico-lista">${historico}</ol></section>` +
     registroDaJornada(estado) +
@@ -86,32 +88,56 @@ function telaDeDerrota(estado: EstadoDaPartida): string {
   return (
     `<section class="tela-final derrota" aria-labelledby="titulo-final">` +
     `<div class="final-cena" aria-hidden="true">${eclipse(120)}</div>` +
-    `<div class="final-texto"><span class="eyebrow">Andar ${estado.andar} · ${esc(inimigoDoAndar(estado.andar).nome)}</span>` +
+    `<div class="final-texto"><span class="eyebrow">${esc(torreDe(estado).nome)} · Andar ${estado.andar} · ${esc(andarDaTorre(estado).inimigo.nome)}</span>` +
     `<h2 id="titulo-final" class="titulo-impacto" tabindex="-1">Fim da jornada</h2>` +
     `<p>Você chegou ao ${estado.andar}º andar, no nível ${estado.nivel}. A próxima subida começa no 1º andar com a mochila vazia.</p></div>` +
-    `<div class="acoes-finais">${botao("iniciar", null, "Tentar de novo", "button primary grande")}</div>` +
+    `<div class="acoes-finais">${botao("iniciar", estado.torre, "Tentar de novo", "button primary grande")}${botao("escolher-torre", null, "Escolher outra torre", "button secundario grande")}</div>` +
     `</section>`
+  );
+}
+
+/** Carta de uma torre na tela inicial. */
+function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
+  const t = torres[id];
+  const chefes = t.andares.filter((a) => a.chefeDoArco).map((a) => a.inimigo.nome);
+  return botao(
+    "iniciar",
+    id,
+    `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>` +
+      `<strong>${esc(t.nome)}</strong>` +
+      `<small>${t.total} andares · ${t.regioes.length} ${t.regioes.length === 4 ? "regiões" : "arcos"} · nível até ${t.nivelMaximo}</small>` +
+      `<p>${esc(t.descricao)}</p>` +
+      `<span class="torre-chefes" aria-label="Chefes">${chefes.map((c) => `<span>${esc(c)}</span>`).join("")}</span>` +
+      `<span class="torre-subir" aria-hidden="true">Subir ›</span>`,
+    `card carta-torre torre-${id}`,
+    false,
+    `style="--cor-torre:${t.cor}" aria-label="${esc(t.nome)}: iniciar jornada"`,
   );
 }
 
 function telaDeTitulo(): string {
+  const deAnime = idsDasTorres.filter((id) => id !== "classica");
   return (
     `<section class="tela-final titulo" aria-labelledby="titulo-final">` +
     `<div class="final-cena" aria-hidden="true"><div class="linhas-velocidade"></div>${eclipse(170, "girando")}</div>` +
     `<div class="final-texto"><span class="eyebrow">Roguelike por turnos</span><h2 id="titulo-final" class="titulo-impacto" tabindex="-1">Torre do Eclipse</h2>` +
-    `<p>De East Blue à Arena do Ki. Escolha sua rota e monte seu equipamento a cada luta.</p></div>` +
-    `<div class="acoes-finais">${botao("iniciar", null, "Iniciar jornada", "button primary grande")}</div>` +
-    `<ul class="fatos-titulo"><li><strong>${TOTAL_DE_ANDARES}</strong> andares</li><li><strong>${TOTAL_DE_ANDARES / 5}</strong> chefes</li><li><strong>${Object.keys(catalogo).length}</strong> itens</li><li><strong>${respiracoes.length}</strong> Respirações</li></ul>` +
-    `<p class="help centro">Você começa sem equipamento. No modo Normal, vida e energia são restauradas antes de cada luta.</p>` +
+    `<p>Escolha uma torre. Cada anime tem a sua: 50 andares em 5 arcos, com um chefe a cada 10.</p></div>` +
+    `<div class="escolha-de-torre" role="group" aria-label="Escolha a torre">` +
+    `<div class="torres-anime">${deAnime.map(cartaDaTorre).join("")}</div>` +
+    `<div class="torre-classica">${cartaDaTorre("classica")}</div></div>` +
+    `<ul class="fatos-titulo"><li><strong>${idsDasTorres.length}</strong> torres</li><li><strong>${deAnime.length * 50 + torres.classica.total}</strong> andares</li><li><strong>${Object.keys(catalogo).length}</strong> itens</li><li><strong>${itensDoArsenal.length}</strong> novos nas torres de anime</li></ul>` +
+    `<p class="help centro">Você começa sem equipamento. No modo Normal, vida e energia são restauradas antes de cada luta. Nas torres de anime, os itens daquele anime aparecem com mais frequência.</p>` +
     `</section>`
   );
 }
 
-export function telaDeSala(estado: EstadoDaPartida): string {
+export function telaDeSala(estado: EstadoDaPartida, escolhendoTorre = false): string {
+  if (escolhendoTorre && (estado.tela === "vitoria" || estado.tela === "derrota")) return telaDeTitulo();
   const sala = estado.sala;
-  const metade = Math.floor((estado.andar - 1) / 5);
-  const regiao = regiaoDoAndar(estado.andar);
-  const nevoa = regiao.tema === "mist";
+  const regiao = andarDaTorre(estado).regiao;
+  // O cenário da região vai como variante da arena (a névoa do País das Ondas é "mist").
+  const nevoa = false;
+  const cenario = (classe: string) => classe + (regiao.tema ? " " + regiao.tema : "");
   switch (estado.tela) {
     case "recompensa": {
       const itens = sala.itens ?? [];
@@ -123,7 +149,7 @@ export function telaDeSala(estado: EstadoDaPartida): string {
           "✦",
           nevoa,
           "",
-          "sala-recompensa",
+          cenario("sala-recompensa"),
         ) +
         `<div class="main-content">${sala.drop ? revelacaoDoDrop(sala.drop) : ""}` +
         (itens.length
@@ -138,14 +164,14 @@ export function telaDeSala(estado: EstadoDaPartida): string {
     }
     case "rota":
       return (
-        arena(`Andar ${estado.andar} concluído`, "Escolha a rota", "Próximo andar · " + (estado.andar + 1), "✧", nevoa, "", "sala-rota") +
+        arena(`Andar ${estado.andar} concluído`, "Escolha a rota", "Próximo andar · " + (estado.andar + 1), "✧", nevoa, "", cenario("sala-rota")) +
         `<div class="main-content">` +
         escolhas(
           "Bifurcação",
-          (rotas[estado.andar] ?? []).length > 1
+          rotasDaPartida(estado).length > 1
             ? "Dois caminhos levam ao próximo andar. Escolha um."
             : "Só há um caminho para o próximo andar.",
-          (rotas[estado.andar] ?? [])
+          rotasDaPartida(estado)
             .map((tipo) => {
               const t = tiposDeSala[tipo];
               return botao(
@@ -168,12 +194,12 @@ export function telaDeSala(estado: EstadoDaPartida): string {
           "✦",
           nevoa,
           "",
-          "sala-evento",
+          cenario("sala-evento"),
         ) +
         `<div class="main-content">` +
         escolhas(
           "O que aconteceu",
-          historiasDeSala.evento[metade] ?? historiasDeSala.evento[0],
+          regiao.historias.evento,
           (sala.itens ?? []).map((c) => carta(c, "pegar")).join(""),
           botao("moedas-evento", null, "Ficar com +18 moedas", "button"),
           "acento-evento",
@@ -193,11 +219,11 @@ export function telaDeSala(estado: EstadoDaPartida): string {
         })
         .join("");
       return (
-        arena(`Andar ${estado.andar} · Loja`, "Mercador da torre", `Sua bolsa tem ${estado.moedas} moedas.`, "◈", nevoa, "", "sala-loja") +
+        arena(`Andar ${estado.andar} · Loja`, "Mercador da torre", `Sua bolsa tem ${estado.moedas} moedas.`, "◈", nevoa, "", cenario("sala-loja")) +
         `<div class="main-content">` +
         escolhas(
           "Encontro com o mercador",
-          historiasDeSala.loja[metade] ?? historiasDeSala.loja[0],
+          regiao.historias.loja,
           cartas || '<p class="soft">Estoque esgotado.</p>',
           `<span class="bolsa">Bolsa: <strong>${estado.moedas} moedas</strong></span>${botao("sair-loja", null, "Sair da loja", "button primary")}`,
           "acento-loja",
@@ -207,11 +233,11 @@ export function telaDeSala(estado: EstadoDaPartida): string {
     }
     case "descanso":
       return (
-        arena(`Andar ${estado.andar} · Descanso`, "Acampamento", "Escolha um benefício antes de seguir.", "☾", nevoa, "", "sala-descanso") +
+        arena(`Andar ${estado.andar} · Descanso`, "Acampamento", "Escolha um benefício antes de seguir.", "☾", nevoa, "", cenario("sala-descanso")) +
         `<div class="main-content">` +
         escolhas(
           "Pausa na subida",
-          historiasDeSala.descanso[metade] ?? historiasDeSala.descanso[0],
+          regiao.historias.descanso,
           estado.itens
             .filter((item) => item.slot !== "consumivel")
             .map((item) => {

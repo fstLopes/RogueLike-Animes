@@ -1,7 +1,7 @@
 // Validação estrutural do estado salvo. Saves importados ou vindos do servidor
 // são dados externos: nada é aceito sem passar por aqui.
-import { TOTAL_DE_ANDARES } from "../dados/andares.ts";
 import { catalogo } from "../dados/catalogo.ts";
+import { ehIdDeTorre, torres } from "../dados/torres.ts";
 import type { Batalha, EstadoDaPartida, ItemDoInventario, Sala, SlotEquipavel, Tela, TipoDeSala } from "../dominio/tipos.ts";
 
 const TELAS: readonly Tela[] = ["titulo", "combate", "recompensa", "rota", "evento", "loja", "descanso", "vitoria", "derrota"];
@@ -121,7 +121,7 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
   const o = objeto(valor, "estado");
   const tela = texto(o.tela, "tela", 20) as Tela;
   if (!TELAS.includes(tela)) throw new SaveInvalido("tela desconhecida.");
-  const itens = lista(o.itens, "itens", 200).map(validarItem);
+  const itens = lista(o.itens, "itens", 600).map(validarItem);
   const ids = new Set(itens.map((i) => i.id));
   if (ids.size !== itens.length) throw new SaveInvalido("itens com id repetido.");
   const proximoId = inteiro(o.proximoId, "proximoId", 1);
@@ -138,6 +138,10 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
     equipados[slot as SlotEquipavel] = idsDoSlot;
   }
 
+  if (!ehIdDeTorre(o.torre)) throw new SaveInvalido("torre desconhecida.");
+  const torre = torres[o.torre];
+  const TOTAL_DE_ANDARES = torre.total;
+
   const bonus = objeto(o.bonus, "bonus");
   const historico = lista(o.historico, "historico", 100).map((h, i) => {
     const entrada = objeto(h, `historico[${i}]`);
@@ -145,13 +149,14 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
     if (!TIPOS_DE_SALA.includes(tipo)) throw new SaveInvalido("historico com sala desconhecida.");
     return { andar: inteiro(entrada.andar, "historico.andar", 1, TOTAL_DE_ANDARES), tipo };
   });
-  const obtidos = lista(o.obtidos, "obtidos", 200).map((c) => chaveDeItem(c, "obtidos"));
+  const obtidos = lista(o.obtidos, "obtidos", 600).map((c) => chaveDeItem(c, "obtidos"));
   for (const item of itens) if (!obtidos.includes(item.chave)) throw new SaveInvalido("item da mochila fora de obtidos.");
 
   const estado: EstadoDaPartida = {
+    torre: torre.id,
     tela,
     andar: inteiro(o.andar, "andar", 1, TOTAL_DE_ANDARES),
-    nivel: inteiro(o.nivel, "nivel", 1, 10),
+    nivel: inteiro(o.nivel, "nivel", 1, torre.nivelMaximo),
     xp: inteiro(o.xp, "xp", 0),
     moedas: inteiro(o.moedas, "moedas", 0),
     proximoId,

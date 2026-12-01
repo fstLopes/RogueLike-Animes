@@ -4,13 +4,16 @@
 // localStorage["torre-do-eclipse-1"], com campos em inglês e `version: 1`.
 // Versão 2: envelope { formato, versao, salvoEm, estado } com o estado em português.
 //
-// Para criar a versão 3: aumente VERSAO_ATUAL, escreva `migrarV2ParaV3` e registre em `migracoes`.
+// Versão 3: o estado ganhou `torre` (torres de anime de 50 andares). Saves antigos
+// continuam na Torre clássica.
+//
+// Para criar a versão 4: aumente VERSAO_ATUAL, escreva `migrarV3ParaV4` e registre em `migracoes`.
 import { catalogo } from "../dados/catalogo.ts";
 import type { EstadoDaPartida, Slot, Tela, TipoDeSala } from "../dominio/tipos.ts";
 import { SaveInvalido } from "./validacao.ts";
 
 export const FORMATO = "torre-do-eclipse";
-export const VERSAO_ATUAL = 2;
+export const VERSAO_ATUAL = 3;
 
 export interface ArquivoDeSave {
   formato: typeof FORMATO;
@@ -108,6 +111,7 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
   }
 
   return {
+    torre: "classica",
     tela,
     andar: antigo.floor,
     nivel: antigo.level,
@@ -131,8 +135,14 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
 
 /** Migrações de envelope: cada função leva da versão N para N+1. */
 const migracoes: Record<number, (estado: unknown) => unknown> = {
-  // 2: (estado) => migrarV2ParaV3(estado),
+  2: (estado) => migrarV2ParaV3(estado),
 };
+
+/** v2 → v3: toda jornada salva antes das torres de anime pertence à Torre clássica. */
+export function migrarV2ParaV3(estado: unknown): unknown {
+  if (!estado || typeof estado !== "object" || Array.isArray(estado)) return estado;
+  return { torre: "classica", ...(estado as Objeto) };
+}
 
 /** Aceita um envelope (qualquer versão até a atual) ou o state cru do jogo original. */
 export function paraVersaoAtual(dados: unknown): unknown {

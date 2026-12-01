@@ -9,10 +9,12 @@ export interface EstadoDaInterface {
   abaDaMochila: string;
   inspecionado: number | null;
   aviso: string | null;
+  /** Depois de vencer ou perder, mostra de novo a escolha de torre. */
+  escolhendoTorre: boolean;
 }
 
 export function interfaceInicial(): EstadoDaInterface {
-  return { mochila: false, perfil: false, conta: false, abaDoPerfil: "equipados", abaDaMochila: "todos", inspecionado: null, aviso: null };
+  return { mochila: false, perfil: false, conta: false, abaDoPerfil: "equipados", abaDaMochila: "todos", inspecionado: null, aviso: null, escolhendoTorre: false };
 }
 
 export const abasDaMochila: Record<string, [string, string]> = {

@@ -1,3 +1,5 @@
+import { formasDoArsenal } from "../dados/arsenal/index.ts";
+
 // Silhueta do herói na arena. As transformações mostram camadas extras definidas
 // aqui e ativadas pelo atributo data-forma (ver src/estilos/formas.css).
 //
@@ -66,4 +68,47 @@ export function heroiSvg(): string {
   </g>
   <g class="acc acc-espiral"><ellipse cx="62" cy="78" rx="44" ry="18"/><ellipse cx="62" cy="78" rx="36" ry="54"/></g>
 </svg>`;
+}
+
+/**
+ * Formas das torres de anime: o visual vem dos dados (camadas + cores), não de uma
+ * regra CSS por forma. O atributo data-camadas liga as camadas em src/estilos/formas.css.
+ */
+function propriedadesDaForma(id: string): { camadas: string; estilo: string } | null {
+  const v = formasDoArsenal.get(id);
+  if (!v) return null;
+  const estilo = [
+    `--aura:${v.aura}`,
+    v.corpo ? `--heroi-corpo:${v.corpo}` : "",
+    v.borda ? `--heroi-borda:${v.borda}` : `--heroi-borda:${v.aura}`,
+    `--escala-forma:${v.escala ?? 1}`,
+  ]
+    .filter(Boolean)
+    .join(";");
+  return { camadas: v.camadas.join(" "), estilo };
+}
+
+/** Atributos extras do elemento do herói para uma forma gerada (texto HTML). */
+export function atributosDaFormaGerada(id: string | undefined): string {
+  const p = id ? propriedadesDaForma(id) : null;
+  return p ? ` data-forma-gerada data-camadas="${p.camadas}" style="${p.estilo}"` : "";
+}
+
+const VARIAVEIS_DA_FORMA = ["--aura", "--heroi-corpo", "--heroi-borda", "--escala-forma"];
+
+export function aplicarFormaGerada(el: HTMLElement, id: string): void {
+  const p = propriedadesDaForma(id);
+  if (!p) return;
+  el.dataset.formaGerada = "";
+  el.dataset.camadas = p.camadas;
+  for (const par of p.estilo.split(";")) {
+    const [nome, valor] = par.split(":");
+    if (nome && valor) el.style.setProperty(nome, valor);
+  }
+}
+
+export function removerFormaGerada(el: HTMLElement): void {
+  delete el.dataset.formaGerada;
+  delete el.dataset.camadas;
+  for (const nome of VARIAVEIS_DA_FORMA) el.style.removeProperty(nome);
 }

@@ -1,0 +1,229 @@
+/* Torres de anime: escolha da torre, trilha de 50 andares e cenários dos arcos. */
+
+/* ---- Escolha da torre (tela inicial) ---- */
+.escolha-de-torre {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+.torres-anime {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.carta-torre {
+  --rarity: var(--cor-torre, var(--ouro));
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-height: 200px;
+  padding: 14px 14px 40px;
+  text-align: left;
+  border-color: color-mix(in srgb, var(--cor-torre) 40%, var(--borda));
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--cor-torre) 22%, transparent), transparent 60%),
+    linear-gradient(165deg, var(--painel-2), var(--painel) 70%);
+}
+.carta-torre:hover,
+.carta-torre:focus-visible {
+  border-color: var(--cor-torre);
+  box-shadow: 0 0 0 1px var(--cor-torre), 0 10px 30px color-mix(in srgb, var(--cor-torre) 25%, transparent);
+  transform: translateY(-2px);
+}
+.carta-torre strong {
+  font: 800 21px/1.05 var(--fonte-titulo);
+  letter-spacing: 0.01em;
+  color: var(--texto);
+}
+.carta-torre small {
+  color: var(--cor-torre);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.carta-torre p {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.torre-simbolo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-torre);
+  color: var(--cor-torre);
+  font-size: 22px;
+  background: color-mix(in srgb, var(--cor-torre) 12%, transparent);
+}
+.torre-chefes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.torre-chefes span {
+  padding: 2px 7px;
+  border-radius: 99px;
+  border: 1px solid #8a4a5c;
+  color: #ffc2cc;
+  font-size: 11px;
+  background: #2a1420aa;
+}
+.torre-subir {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  font: 800 15px/1 var(--fonte-titulo);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-torre);
+}
+.torre-classica .carta-torre {
+  min-height: 0;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  padding-bottom: 14px;
+}
+.torre-classica .carta-torre .torre-simbolo {
+  grid-row: span 4;
+}
+.torre-classica .carta-torre .torre-subir {
+  position: static;
+  grid-column: 2;
+  justify-self: end;
+}
+@media (max-width: 900px) {
+  .torres-anime {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .torres-anime {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .carta-torre {
+    min-height: 0;
+  }
+  .torre-classica .carta-torre .torre-simbolo {
+    grid-row: auto;
+  }
+  .torre-classica .carta-torre {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .torre-classica .carta-torre .torre-subir {
+    grid-column: 1;
+  }
+}
+
+/* ---- Trilha de 50 andares ---- */
+.trilha-regiao .trilha-andares + .trilha-andares {
+  margin-top: 8px;
+}
+.trilha-regiao.compacta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: #0b0e1866;
+}
+.trilha-regiao.compacta small {
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trilha-resumo {
+  flex: none;
+  max-width: 50%;
+  font-size: 12px;
+  color: #ffc2cc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trilha-regiao.compacta.concluida {
+  border-color: #2b5a4e;
+}
+.trilha-regiao.compacta.concluida .trilha-resumo {
+  color: var(--cura);
+}
+
+/* ---- Cenários dos arcos (céu e coroa do eclipse) ---- */
+.arena.t-mar {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #6fd3ff30, transparent 46%), linear-gradient(150deg, #0c1f33, #12304a 55%, #1a2a44);
+}
+.arena.t-deserto {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ffcf6b38, transparent 48%), linear-gradient(150deg, #2e2014, #3e2a18 55%, #2a1c22);
+}
+.arena.t-tribunal {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #fff2c030, transparent 46%), linear-gradient(150deg, #1d2236, #2a2a3e 55%, #322436);
+}
+.arena.t-guerra {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff6b4a33, transparent 48%), linear-gradient(150deg, #2a1418, #361c1e 55%, #221a2e);
+}
+.arena.t-wano {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff8fd030, transparent 48%), repeating-linear-gradient(0deg, transparent 0 30px, #ffffff08 31px 32px), linear-gradient(150deg, #24142c, #301a34 55%, #1c1a30);
+}
+.arena.t-folha {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #8fd17a30, transparent 46%), linear-gradient(150deg, #10261c, #18332a 55%, #1a2a30);
+}
+.arena.t-vale {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #9fc8ff2c, transparent 46%), linear-gradient(150deg, #141c2e, #1a2638 55%, #22203a);
+}
+.arena.t-chuva {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(105deg, transparent 0 14px, #9fb8d00c 15px 16px), radial-gradient(ellipse at 78% 24%, #e04a4a2a, transparent 46%), linear-gradient(150deg, #12161f, #1a1f2b 55%, #241a26);
+}
+.arena.t-guerra-ninja {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #c9a8ff33, transparent 48%), linear-gradient(150deg, #1c1430, #281a38 55%, #301a2a);
+}
+.arena.t-glicinia {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #c69bff36, transparent 48%), linear-gradient(150deg, #1e1430, #2a1a3c 55%, #1c1a30);
+}
+.arena.t-floresta {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff6b8a26, transparent 46%), linear-gradient(150deg, #0e1a18, #14241e 55%, #1c1a26);
+}
+.arena.t-trem {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), repeating-linear-gradient(90deg, transparent 0 46px, #ffffff07 47px 50px), radial-gradient(ellipse at 78% 24%, #ffb3472e, transparent 46%), linear-gradient(150deg, #1a1620, #261c24 55%, #1c1a2a);
+}
+.arena.t-distrito {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff7aa833, transparent 48%), linear-gradient(150deg, #2a1424, #36182c 55%, #1e1a30);
+}
+.arena.t-torneio {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ffd36b30, transparent 46%), linear-gradient(150deg, #1c2034, #262a3c 55%, #2a2236);
+}
+.arena.t-namek {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #9fffb833, transparent 48%), linear-gradient(150deg, #0f2620, #163428 55%, #1a2a2a);
+}
+.arena.t-cell {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #9fff7a2a, transparent 46%), linear-gradient(150deg, #161e1a, #1e2a22 55%, #22202e);
+}
+.arena.t-buu {
+  background: linear-gradient(0deg, #0b0e18 0%, transparent 70%), radial-gradient(ellipse at 78% 24%, #ff8fd836, transparent 48%), linear-gradient(150deg, #2a1430, #341a38 55%, #1e1a32);
+}
+.arena.t-mar::before { box-shadow: 0 0 0 3px #cfeeff, 0 0 26px 6px #6fd3ff88, 0 0 90px 30px #6fd3ff22; }
+.arena.t-deserto::before { box-shadow: 0 0 0 3px #fff0c0, 0 0 26px 6px #ffcf6b88, 0 0 90px 30px #ffcf6b22; }
+.arena.t-guerra::before,
+.arena.t-distrito::before { box-shadow: 0 0 0 3px #ffd0c0, 0 0 26px 6px #ff6b4a88, 0 0 90px 30px #ff6b4a22; }
+.arena.t-folha::before,
+.arena.t-namek::before,
+.arena.t-cell::before { box-shadow: 0 0 0 3px #d8ffd8, 0 0 26px 6px #8fd17a88, 0 0 90px 30px #8fd17a22; }
+.arena.t-wano::before,
+.arena.t-buu::before,
+.arena.t-glicinia::before { box-shadow: 0 0 0 3px #ffe0f4, 0 0 26px 6px #ff8fd088, 0 0 90px 30px #ff8fd022; }
+.arena.t-chuva::before,
+.arena.t-guerra-ninja::before { box-shadow: 0 0 0 3px #f0e0ff, 0 0 26px 6px #c9a8ff88, 0 0 90px 30px #c9a8ff22; }
+
+/* ---- Ícones de item gerados ---- */
+.item-art.icone-expansao {
+  font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei", "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
+}

@@ -420,3 +420,97 @@
 .arena.reduzido .heroi .heroi-svg {
   animation: none !important;
 }
+
+/* ---- Formas geradas (torres de anime) ----
+   O visual vem dos dados: data-camadas liga as camadas e as cores chegam por
+   variáveis no style do herói (src/interface/heroi.ts). */
+.heroi[data-forma-gerada] .h-corpo {
+  transform: scale(var(--escala-forma, 1));
+  transform-origin: 50% 100%;
+}
+.heroi[data-forma-gerada] .h-aura {
+  animation: respirar 1.6s ease-in-out infinite;
+}
+.heroi[data-camadas~="cabelo-dourado"] .h-cabelo,
+.heroi[data-camadas~="cabelo-erguido"] .h-cabelo,
+.heroi[data-camadas~="cabelo-nuvem"] .h-cabelo {
+  display: none;
+}
+.heroi[data-camadas~="cabelo-dourado"] .acc-cabelo-dourado,
+.heroi[data-camadas~="cabelo-erguido"] .acc-cabelo-erguido,
+.heroi[data-camadas~="cabelo-nuvem"] .acc-cabelo-nuvem {
+  display: inline;
+  fill: var(--aura);
+  stroke: var(--heroi-borda);
+  filter: drop-shadow(0 0 6px var(--aura));
+}
+.heroi[data-camadas~="cabelo-erguido"][data-camadas~="cabelo-dourado"] .acc-cabelo-dourado {
+  display: none;
+}
+.heroi[data-camadas~="vapor"] .acc-vapor {
+  display: inline;
+  fill: var(--aura);
+  opacity: 0.5;
+  animation: vapor 1.4s ease-in infinite;
+}
+.heroi[data-camadas~="chamas"] .acc-chamas {
+  display: inline;
+}
+.heroi[data-camadas~="chamas"] .acc-chamas path {
+  fill: color-mix(in srgb, var(--aura) 22%, transparent);
+  stroke: var(--aura);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 6px var(--aura));
+}
+.heroi[data-camadas~="espiral"] .acc-espiral {
+  display: inline;
+  fill: none;
+  stroke: var(--aura);
+  stroke-width: 2;
+  stroke-dasharray: 10 8;
+  transform-origin: 62px 78px;
+  animation: girar 2.4s linear infinite;
+}
+.heroi[data-camadas~="asa"] .acc-asa {
+  display: inline;
+  fill: color-mix(in srgb, var(--aura) 45%, #07040a);
+  stroke: var(--heroi-borda);
+  stroke-width: 1;
+  transform-origin: 50px 66px;
+  animation: asa 1.8s ease-in-out infinite;
+}
+.heroi[data-camadas~="marcas"] .acc-marcas {
+  display: inline;
+  stroke: var(--aura);
+  stroke-width: 2;
+  fill: var(--aura);
+}
+.heroi[data-camadas~="manchas"] .acc-manchas,
+.heroi[data-camadas~="orelhas"] .acc-orelhas,
+.heroi[data-camadas~="chifre"] .acc-chifre {
+  display: inline;
+  fill: color-mix(in srgb, var(--aura) 30%, #1a0f06);
+  stroke: var(--heroi-borda);
+  stroke-width: 1;
+}
+.heroi[data-camadas~="garras"] .acc-garras {
+  display: inline;
+  stroke: var(--heroi-borda);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.heroi[data-camadas~="sabio"] .acc-sabio {
+  display: inline;
+  fill: var(--aura);
+}
+.heroi[data-camadas~="nuvens"] .acc-nuvens {
+  display: inline;
+  fill: #ffffff;
+  opacity: 0.7;
+}
+.heroi[data-camadas~="punho-gigante"] .acc-punho-gigante {
+  display: inline;
+  fill: var(--heroi-corpo);
+  stroke: var(--aura);
+  stroke-width: 2;
+}

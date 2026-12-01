@@ -1,4 +1,4 @@
-// Os 90 IDs do inventário proposto (docs/inventario-ids-animaveis.json) precisam
+// Os IDs do inventário proposto (docs/inventario-ids-animaveis.json) precisam
 // apontar para animações que existem no registro do projeto.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -15,9 +15,10 @@ interface Inventario {
 
 const inventario = JSON.parse(readFileSync(new URL("../docs/inventario-ids-animaveis.json", import.meta.url), "utf8")) as Inventario;
 
-test("o arquivo do inventário tem 130 IDs únicos", () => {
+test("o arquivo do inventário tem IDs únicos (130 da v2.1 + torres de anime)", () => {
   assert.equal(inventario.animations.length, inventario.total);
-  assert.equal(new Set(inventario.animations.map((a) => a.id)).size, 130);
+  assert.equal(new Set(inventario.animations.map((a) => a.id)).size, inventario.total);
+  assert.ok(inventario.total > 130);
 });
 
 test("todo ID do inventário aponta para uma animação existente", () => {

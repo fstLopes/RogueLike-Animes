@@ -22,7 +22,7 @@ async function fluxo(largura: number) {
   await p.goto(URL_DO_JOGO);
 
   // 1. Começar
-  await p.getByRole("button", { name: "Iniciar jornada" }).click();
+  await p.getByRole("button", { name: "Torre clássica: iniciar jornada" }).click();
   await p.getByRole("heading", { name: "Marinheiro" }).waitFor();
   await semRolagemHorizontal(p, "combate");
   const ataque = p.getByRole("button", { name: /^Ataque: Soco/ });

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { TOTAL_DE_ANDARES, rotas } from "../src/dados/andares.ts";
 import { catalogo, exclusivos } from "../src/dados/catalogo.ts";
+import { itensDoArsenal } from "../src/dados/arsenal/index.ts";
 import { itensDaExpansao, respiracoes } from "../src/dados/expansao.ts";
 import { inimigos } from "../src/dados/inimigos.ts";
 import { aleatorioComSemente } from "../src/motor/aleatorio.ts";
@@ -15,7 +16,8 @@ test("novos andares, itens e drops têm definições válidas", () => {
   assert.equal(rotas.length, TOTAL_DE_ANDARES);
   assert.equal(inimigos.length, TOTAL_DE_ANDARES);
   assert.equal(itensDaExpansao.length, 30);
-  assert.equal(Object.keys(catalogo).length, 86);
+  // 86 itens da torre clássica + o arsenal das torres de anime.
+  assert.equal(Object.keys(catalogo).length, 86 + itensDoArsenal.length);
   assert.equal(respiracoes.length, 10);
   for (const inimigo of inimigos) {
     assert.ok(catalogo[inimigo.drop]);

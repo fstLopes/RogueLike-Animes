@@ -3,7 +3,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { catalogo } from "../src/dados/catalogo.ts";
-import { TOTAL_DE_ANDARES } from "../src/dados/andares.ts";
+import { itensDoArsenal } from "../src/dados/arsenal/index.ts";
+import { idsDasTorres, torres } from "../src/dados/torres.ts";
 import { animacaoDaIntencao, intencao } from "../src/motor/combate.ts";
 import { estadoInicial } from "../src/motor/jornada.ts";
 import { registroDeAcoes, registroDeEvasivas, registroDeFormas, registroInimigo } from "../src/animacoes/registro.ts";
@@ -46,7 +47,7 @@ describe("registro de animações", () => {
       assert.equal(typeof forma.entrada, "function");
       assert.equal(typeof forma.saida, "function");
     }
-    assert.equal(formas.length, 14);
+    assert.ok(formas.length > 14);
   });
 
   test("todo especial tem a reação de golpe evitado", () => {
@@ -66,19 +67,23 @@ describe("registro de animações", () => {
     assert.deepEqual(orfas, []);
   });
 
-  test("toda intenção inimiga de todos os andares tem animação", () => {
-    const estado = estadoInicial();
-    for (let andar = 1; andar <= TOTAL_DE_ANDARES; andar++) {
-      estado.andar = andar;
-      for (let turno = 1; turno <= 3; turno++) {
-        const id = animacaoDaIntencao(estado, intencao(estado, turno));
-        assert.ok(registroInimigo[id], `andar ${andar}, turno ${turno}: ${id}`);
+  test("toda intenção inimiga de todos os andares de todas as torres tem animação", () => {
+    for (const torre of idsDasTorres) {
+      const estado = estadoInicial(torre);
+      for (let andar = 1; andar <= torres[torre].total; andar++) {
+        estado.andar = andar;
+        for (let turno = 1; turno <= 3; turno++) {
+          const id = animacaoDaIntencao(estado, intencao(estado, turno));
+          assert.ok(registroInimigo[id], `${torre}, andar ${andar}, turno ${turno}: ${id}`);
+        }
       }
     }
   });
 
   test("inventário de ações e formas após a expansão", () => {
-    const contar = (prefixo: string) => acoes.filter((id) => id.startsWith(prefixo)).length;
+    // A torre clássica tem o inventário fixo abaixo; o arsenal das torres de anime soma o resto.
+    const doArsenal = new Set(itensDoArsenal.flatMap((i) => [i.efeitos.golpe?.id, i.efeitos.habilidade?.id, i.efeitos.especial?.id, "consumivel:" + i.chave, ...(i.efeitos.formas ?? []).map((f) => f.id)]));
+    const contar = (prefixo: string) => acoes.filter((id) => id.startsWith(prefixo) && !doArsenal.has(id)).length;
     assert.deepEqual(
       {
         basicas: contar("basico:"),
@@ -86,7 +91,7 @@ describe("registro de animações", () => {
         habilidades: contar("habilidade:"),
         especiais: contar("especial:"),
         consumiveis: contar("consumivel:"),
-        formas: formas.length,
+        formas: formas.filter((id) => !doArsenal.has(id)).length,
       },
       { basicas: 2, golpes: 21, habilidades: 39, especiais: 4, consumiveis: 4, formas: 14 },
     );

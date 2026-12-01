@@ -1,7 +1,33 @@
 # Torre do Eclipse
 
-Roguelike de navegador com combate por turnos: 20 andares, quatro chefes, rotas,
-eventos, lojas, descanso, maestria de itens, transformações e 86 itens.
+Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
+rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
+
+## Torres de anime (v2.2)
+
+Na tela inicial você escolhe a torre:
+
+| Torre | Arcos (chefe de cada um) |
+|---|---|
+| **One Piece** | East Blue (Arlong) · Alabasta (Crocodile) · Enies Lobby (Rob Lucci) · Marineford (Akainu) · Wano (Kaido) |
+| **Naruto** | País das Ondas (Zabuza) · Exame Chūnin (Gaara) · Resgate do Sasuke (Sasuke) · Akatsuki (Itachi) · Quarta Guerra (Madara) |
+| **Demon Slayer** | Monte Fujikasane (Kyogai) · Natagumo (Rui) · Trem Infinito (Akaza) · Distrito e Vila (Gyutaro) · Castelo Infinito (Muzan) |
+| **Dragon Ball** | Clássico (Piccolo Daimaoh) · Saiyajin (Vegeta) · Namek (Freeza) · Androides (Cell) · Majin Buu (Majin Buu) |
+| **Torre clássica** | a jornada de 20 andares da v2.1, sem mudanças |
+
+- Cada torre de anime tem **50 andares em 5 arcos de 10**. Os andares 1–4 e 6–9 de
+  cada arco usam quatro inimigos do arco (a segunda volta é mais forte), o 5º é um
+  subchefe e o 10º é o chefe do arco.
+- Chefes têm mecânicas: Crocodile, Gaara, Kizaru e Obito escapam de certos tipos de
+  golpe num turno a cada três; outros preparam uma técnica antes do golpe pesado.
+- **191 itens novos** (One Piece 53, Naruto 52, Demon Slayer 47, Dragon Ball 39),
+  cada um com ícone, animação e, em vários, transformações (Asura, Ifrit Jambe,
+  Susanoo, Oito Portões, Marca do Caçador, Kaioken, Super Saiyajin 2 e 3, Blue,
+  Ultra Instinto, Vegetto, Gotenks, Oozaru…).
+- Nas ofertas de uma torre, cada item tem 60% de chance de vir daquele anime; o
+  resto vem do catálogo inteiro. Os itens novos não aparecem na torre clássica.
+- Nível máximo 30 nas torres de anime, com XP crescente por nível.
+- Saves antigos continuam funcionando e abrem na torre clássica (save v3).
 
 ## Expansão v2.1
 
@@ -152,7 +178,8 @@ O motor já é isolado do DOM (`src/motor/`), o que facilita esse passo no futur
 ## Saves
 
 - O save fica em `localStorage["torre-do-eclipse:save"]` no formato versionado
-  `{ formato: "torre-do-eclipse", versao: 2, salvoEm, estado }`.
+  `{ formato: "torre-do-eclipse", versao: 3, salvoEm, estado }` (o estado guarda a
+  torre da jornada; saves v2 são migrados para a torre clássica).
 - **Conta e save → Exportar save** baixa um `.json`; **Importar save** aceita esse
   arquivo e também o save do jogo original.
 - Todo save carregado, importado ou vindo do servidor é migrado e validado
@@ -194,7 +221,7 @@ torre-do-eclipse/
 ├── src/
 │   ├── main.ts                 ponto de entrada
 │   ├── dominio/tipos.ts        Item, Inimigo, AcaoDeCombate, ResultadoDoTurno, EstadoDaPartida…
-│   ├── dados/                  catálogo (86 itens), inimigos, andares e textos, recorte dos ícones
+│   ├── dados/                  catálogo, torres (torres.ts + torres/conteudo.ts), arsenal das torres de anime, textos
 │   ├── motor/                  regras sem DOM
 │   │   ├── combate.ts          turnos, dano, energia, formas, vitória e derrota → eventos
 │   │   ├── jornada.ts          salas, rotas, loja, evento, descanso e despachante de comandos
@@ -263,7 +290,10 @@ Para expandir:
 
 - **Item novo**: entrada em `src/dados/catalogo.ts` + animação em `src/animacoes/`
   (veja `docs/animacoes.md`). Os testes avisam se faltar animação.
-- **Inimigo ou andar novo**: `src/dados/inimigos.ts` e `src/dados/andares.ts`.
+- **Item de anime novo**: uma linha em `src/dados/arsenal/<anime>.ts` (efeitos, ícone,
+  desenho da animação); a animação e a descrição são geradas.
+- **Torre, arco ou inimigo novo**: `src/dados/torres/conteudo.ts` (a força vem da
+  curva em `src/dados/torres.ts`). A torre clássica usa `inimigos.ts` e `andares.ts`.
 - **Mudança no formato do save**: aumente `VERSAO_ATUAL` e adicione a migração em
   `src/salvamento/migracoes.ts`.
 
@@ -272,7 +302,7 @@ Para expandir:
 Veja o resumo em [`docs/testes.md`](docs/testes.md).
 
 ```bash
-npm run verificar           # tipos + 59 testes
+npm run verificar           # tipos + 79 testes
 npm run api:test            # 34 verificações da API
 npm run build && npm run preview          # e, em outro terminal:
 npm run test:navegador      # 66 animações + 10 cenários no Chromium

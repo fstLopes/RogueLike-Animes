@@ -26,6 +26,7 @@ import { painelLateral, registroDaJornada } from "./telas/lateral.ts";
 import { telaDaMochila } from "./telas/mochila.ts";
 import { telaDoPerfil } from "./telas/perfil.ts";
 import { telaDeSala } from "./telas/salas.ts";
+import { ehIdDeTorre } from "../dados/torres.ts";
 
 const ATRIBUTOS: readonly Atributo[] = ["atk", "def", "res"];
 const SALAS: readonly TipoDeSala[] = ["combate", "evento", "loja", "descanso", "chefe"];
@@ -155,7 +156,7 @@ export class Aplicacao {
     const id = Number(arg);
     switch (acao) {
       case "iniciar":
-        return { tipo: "iniciar" };
+        return { tipo: "iniciar", torre: ehIdDeTorre(arg) ? arg : this.estado.torre };
       case "turno":
         return { tipo: "turno", acaoId: arg };
       case "rota":
@@ -229,9 +230,16 @@ export class Aplicacao {
         ui.inspecionado = null;
         break;
       case "recomecar":
-        if (!confirm("Recomeçar do 1º andar e encerrar esta jornada?")) return;
-        void this.comandar({ tipo: "iniciar" });
+        if (!confirm("Recomeçar do 1º andar desta torre e encerrar esta jornada?")) return;
+        void this.comandar({ tipo: "iniciar", torre: this.estado.torre });
         return;
+      case "escolher-torre":
+        ui.escolhendoTorre = true;
+        ui.mochila = false;
+        ui.perfil = false;
+        ui.conta = false;
+        this.focarDepois = true;
+        break;
       case "exportar":
         this.exportar();
         return;
@@ -391,9 +399,9 @@ export class Aplicacao {
     else if (ui.mochila) this.el.palco.innerHTML = telaDaMochila(e, ui);
     else {
       const comRegistro = !["titulo", "vitoria", "derrota"].includes(e.tela);
-      this.el.palco.innerHTML = (e.tela === "combate" ? telaDeCombate(e) : telaDeSala(e)) + (comRegistro ? registroDaJornada(e) : "");
+      this.el.palco.innerHTML = (e.tela === "combate" ? telaDeCombate(e) : telaDeSala(e, ui.escolhendoTorre)) + (comRegistro ? registroDaJornada(e) : "");
     }
-    this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : e.tela;
+    this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : ui.escolhendoTorre && (e.tela === "vitoria" || e.tela === "derrota") ? "titulo" : e.tela;
     this.desenharLateral();
     this.revelar();
 

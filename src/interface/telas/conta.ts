@@ -1,4 +1,4 @@
-import { inimigoDoAndar } from "../../dados/inimigos.ts";
+import { inimigoDaPartida, torreDe } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { descreverStatus, type StatusDaSincronizacao } from "../../online/sincronizacao.ts";
 import type { ModoDeAnimacao } from "../../salvamento/save.ts";
@@ -9,9 +9,9 @@ function resumo(estado: EstadoDaPartida): string {
   const b = estado.batalha;
   const lugar =
     estado.tela === "combate" && b
-      ? ` · contra ${inimigoDoAndar(estado.andar).nome}, turno ${b.turno}, ${b.pv} PV, inimigo com ${b.pvInimigo} PV`
+      ? ` · contra ${inimigoDaPartida(estado).nome}, turno ${b.turno}, ${b.pv} PV, inimigo com ${b.pvInimigo} PV`
       : "";
-  return `Andar ${estado.andar} · nível ${estado.nivel} · ${estado.moedas} moedas · ${estado.itens.length} itens${lugar}`;
+  return `${torreDe(estado).nome} · andar ${estado.andar} · nível ${estado.nivel} · ${estado.moedas} moedas · ${estado.itens.length} itens${lugar}`;
 }
 
 export interface DadosDaConta {
