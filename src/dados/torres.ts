@@ -4,6 +4,7 @@
 import type { EstadoDaPartida, IdDaTorre, Inimigo, Mecanica, TipoDeSala } from "../dominio/tipos.ts";
 import { historiasDeEncontro, historiasDeSala, regioes as regioesClassicas } from "./andares.ts";
 import { inimigos as inimigosClassicos } from "./inimigos.ts";
+import { regras } from "../motor/regras.ts";
 import { arcosDaTorre } from "./torres/conteudo.ts";
 
 export interface Regiao {
@@ -114,28 +115,30 @@ function torreClassica(): Torre {
 export type Papel = "comum" | "subchefe" | "chefe";
 
 /**
- * Força dos inimigos das torres de 50 andares (reajustada na v2.5, quando defender e
- * transformar passaram a curar). A curva foi ajustada simulando
- * centenas de partidas com jogadores automáticos (tests/ajudantes/jogador-esperto.ts):
- * quem luta em quase todo andar vence ~9 em 10; quem alterna lutas e salas
- * especiais vence cerca de metade; quem evita lutas raramente passa do andar 45.
+ * Força dos inimigos das torres de 50 andares. A curva foi ajustada simulando centenas
+ * de partidas com o jogador automático (tests/ajudantes/jogador-esperto.ts): quem luta
+ * em quase todo andar vence ~3 em 4; quem alterna lutas e salas especiais vence cerca
+ * de metade. Os chefes dos arcos (andares 10 a 40) ficam mais difíceis a cada arco,
+ * para que as derrotas não se concentrem só no último andar.
  */
 export const ESCALA = {
   pvInicial: 42,
-  pvPorAndar: 10.5,
+  pvPorAndar: 12,
   pvQuadratico: 0.036,
-  ataqueInicial: 10,
-  ataquePorAndar: 1.2,
+  ataqueInicial: 11,
+  ataquePorAndar: 1.45,
   pesadoSobreAtaque: 2.2,
   papel: {
     comum: { pv: 1, ataque: 1, pesado: 1 },
-    subchefe: { pv: 1.3, ataque: 1.06, pesado: 1.08 },
-    chefe: { pv: 1.58, ataque: 1.11, pesado: 1.16 },
+    subchefe: { pv: 1.35, ataque: 1.08, pesado: 1.1 },
+    chefe: { pv: 1.62, ataque: 1.12, pesado: 1.18 },
   },
+  /** O chefe do último andar já é o mais forte pela curva; não precisa do bônus inteiro de chefe. */
+  final: { pv: 1.5, ataque: 1.08, pesado: 1.12 },
 } as const;
 
-export function atributosDoInimigo(andar: number, papel: Papel): Pick<Inimigo, "pv" | "ataque" | "ataquePesado"> {
-  const m = ESCALA.papel[papel];
+export function atributosDoInimigo(andar: number, papel: Papel, ultimo = false): Pick<Inimigo, "pv" | "ataque" | "ataquePesado"> {
+  const m = ultimo && papel === "chefe" ? ESCALA.final : ESCALA.papel[papel];
   const n = andar - 1;
   const pv = ESCALA.pvInicial + ESCALA.pvPorAndar * n + ESCALA.pvQuadratico * n * n;
   const ataque = ESCALA.ataqueInicial + ESCALA.ataquePorAndar * n;
@@ -193,7 +196,7 @@ function montarTorre(d: DefinicaoDeTorre): Torre {
       } else if (base.mecanica) {
         mecanica = base.mecanica;
       }
-      const atributos = atributosDoInimigo(numero, papel);
+      const atributos = atributosDoInimigo(numero, papel, numero === d.arcos.length * 10);
       const forca = d.forca ?? { pv: 1, ataque: 1 };
       atributos.pv = Math.round(atributos.pv * forca.pv);
       atributos.ataque = Math.round(atributos.ataque * forca.ataque);
@@ -234,8 +237,8 @@ function montarTorre(d: DefinicaoDeTorre): Torre {
     total: andares.length,
     nivelMaximo: 30,
     xpPorVitoria: [2, 4],
-    // A cada 2 níveis, subir pede 1 XP a mais: o nível cresce mais devagar no topo.
-    xpParaSubir: (nivel) => 3 + Math.floor((nivel - 1) / 2),
+    // A cada 5 níveis, subir pede 1 XP a mais.
+    xpParaSubir: (nivel) => 3 + Math.floor((nivel - 1) / 5),
     regioes: d.arcos.map((a) => a.regiao),
     andares,
   };
@@ -263,8 +266,22 @@ export function andarDaTorre(estado: Pick<EstadoDaPartida, "torre" | "andar">, a
   return dados;
 }
 
+/** Inimigo do andar com a força em vigor (na torre clássica, ajustada por regras()). */
 export function inimigoDaPartida(estado: Pick<EstadoDaPartida, "torre" | "andar">): Inimigo {
-  return andarDaTorre(estado).inimigo;
+  const inimigo = andarDaTorre(estado).inimigo;
+  const forca = regras().forcaDaTorreClassica;
+  const torre = torreDe(estado);
+  if (torre.id !== "classica" || (forca.pv === 1 && forca.ataque === 1)) return inimigo;
+  // 1 no primeiro andar, a força inteira no último.
+  const t = Math.sqrt((estado.andar - 1) / (torre.total - 1));
+  const pv = 1 + (forca.pv - 1) * t;
+  const ataque = 1 + (forca.ataque - 1) * t;
+  return {
+    ...inimigo,
+    pv: Math.round(inimigo.pv * pv),
+    ataque: Math.round(inimigo.ataque * ataque),
+    ataquePesado: Math.round(inimigo.ataquePesado * ataque),
+  };
 }
 
 /** Salas que o jogador pode escolher ao sair do andar atual (vazio no último andar). */

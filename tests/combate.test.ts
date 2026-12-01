@@ -67,11 +67,12 @@ describe("dano", () => {
   test("Buggy separado faz cortes falharem, mas não impactos", () => {
     const estado = cenario({ andar: 5, itens: [{ chave: "marine" }] });
     estado.batalha!.turno = 2;
+    const pvInicial = estado.batalha!.pvInimigo;
     const corte = resolverTurno(estado, "golpe:" + idDoItem(estado, "marine"), rng);
     assert.equal(eventosDo(corte.eventos, "esquivaDoInimigo").length, 1);
-    assert.equal(corte.estado.batalha!.pvInimigo, 96);
+    assert.equal(corte.estado.batalha!.pvInimigo, pvInicial);
     const soco = resolverTurno(estado, "soco", rng);
-    assert.equal(soco.estado.batalha!.pvInimigo, 86);
+    assert.equal(soco.estado.batalha!.pvInimigo, pvInicial - 10);
   });
 
   test("no 10º andar, cortes e tiros perdem 25% nos turnos de emboscada", () => {

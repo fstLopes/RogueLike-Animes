@@ -1,6 +1,6 @@
 import { nomesDosTiposDeDano } from "../../dados/catalogo.ts";
 import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
-import { andarDaTorre } from "../../dados/torres.ts";
+import { andarDaTorre, inimigoDaPartida } from "../../dados/torres.ts";
 import type { AcaoDeCombate, EstadoDaPartida } from "../../dominio/tipos.ts";
 import { acoesDisponiveis, intencao, opcoesDeForma } from "../../motor/combate.ts";
 import { atributos, chanceDeCritico, chanceDeEsquiva, duracaoDaForma, efeitos, itemPorId, temPrevisao, energiaDoGolpe } from "../../motor/consultas.ts";
@@ -100,7 +100,7 @@ const ORDEM: Record<TipoVisual, number> = { ataque: 0, poder: 1, esquiva: 2, def
 export function arenaDeCombate(estado: EstadoDaPartida): string {
   const b = estado.batalha;
   const dados = andarDaTorre(estado);
-  const inimigo = dados.inimigo;
+  const inimigo = inimigoDaPartida(estado);
   const regiao = dados.regiao;
   const formas = b?.formas ?? [];
   // A silhueta mostra a transformação mais recente; as duas aparecem nos chips.
@@ -215,7 +215,7 @@ export function telaDeCombate(estado: EstadoDaPartida, menu: MenuDeCombate = "pr
   if (!b) return "";
   const s = atributos(estado);
   const dadosDoAndar = andarDaTorre(estado);
-  const inimigo = dadosDoAndar.inimigo;
+  const inimigo = inimigoDaPartida(estado);
   const lugar = dadosDoAndar.historia;
   const agora = intencao(estado, b.turno);
   const todas = acoesDisponiveis(estado).map((a) => ({ a, p: apresentar(estado, a) }));

@@ -9,7 +9,8 @@ import { aleatorioComSemente } from "../src/motor/aleatorio.ts";
 import { acoesDisponiveis, intencao } from "../src/motor/combate.ts";
 import { aplicarComando, entrarNaSala, estadoInicial } from "../src/motor/jornada.ts";
 import { cenario } from "./ajudantes/cenario.ts";
-import { proximoComando } from "./ajudantes/jogador.ts";
+import { equiparMelhores } from "../src/motor/equipamentos.ts";
+import { comandoEsperto } from "./ajudantes/jogador-esperto.ts";
 
 test("novos andares, itens e drops têm definições válidas", () => {
   assert.equal(TOTAL_DE_ANDARES, 20);
@@ -63,10 +64,12 @@ test("cada novo chefe prepara o golpe pesado e um save antigo pode seguir", () =
 });
 
 test("uma jornada pela expansão pode ser concluída pelos comandos normais", () => {
+  // Com os inimigos reforçados, o jogador aleatório não passa mais da torre: quem joga é o atento.
   for (let i = 0; i < 50; i++) {
     const estado = estadoInicial(), rng = aleatorioComSemente(8200 + i), decisao = aleatorioComSemente(9900 + i);
     for (let passo = 0; passo < 900; passo++) {
-      aplicarComando(estado, proximoComando(estado, decisao), rng, []);
+      aplicarComando(estado, comandoEsperto(estado, decisao, 0.9), rng, []);
+      if (["recompensa", "rota", "evento", "loja", "descanso"].includes(estado.tela)) equiparMelhores(estado);
       if (estado.tela === "derrota") break;
       if (estado.tela === "vitoria") {
         assert.equal(estado.andar, TOTAL_DE_ANDARES);

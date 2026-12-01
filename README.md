@@ -16,6 +16,17 @@ npm run dev
 
 Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requisitos](#requisitos) para ver as versões e dependências.
 
+## Ajustes de equilíbrio
+
+- **Torres de anime:** os chefes dos arcos (andares 10, 20, 30 e 40) e os inimigos dos
+  arcos finais ficaram mais fortes, e o chefe do andar 50 um pouco mais fraco. Antes,
+  quase toda derrota acontecia no último andar.
+- **Nível:** subir pede 3 XP até o nível 5 e 1 XP a mais a cada 5 níveis. Quem luta em
+  quase todo andar termina a torre perto do nível 25 (antes, por volta do 17).
+- **Torre clássica:** os inimigos ganham força aos poucos, até +85% de vida e +70% de
+  ataque no andar 20; o 1º andar continua igual. O ajuste fica em `regras.ts`
+  (`forcaDaTorreClassica`), então o teste de equivalência com o jogo original não muda.
+
 ## Novidades da v2.5 · regras de combate
 
 - **Melhoria de armas e poderes:** cada nível soma 25% do dano base do golpe, até +4
