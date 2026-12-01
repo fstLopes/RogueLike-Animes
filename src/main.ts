@@ -23,6 +23,7 @@ const app = new Aplicacao({
   mochila: exigir<HTMLButtonElement>("#bag"),
   conta: exigir<HTMLButtonElement>("#account"),
   recomecar: exigir<HTMLButtonElement>("#reset"),
+  menu: exigir<HTMLButtonElement>("#menu"),
 });
 app.iniciar();
 

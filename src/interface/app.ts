@@ -25,7 +25,7 @@ import { telaDaConta } from "./telas/conta.ts";
 import { painelLateral, registroDaJornada } from "./telas/lateral.ts";
 import { telaDaMochila } from "./telas/mochila.ts";
 import { telaDoPerfil } from "./telas/perfil.ts";
-import { telaDeSala } from "./telas/salas.ts";
+import { jornadaEmAndamento, telaDeSala, telaDoMenu } from "./telas/salas.ts";
 import { ehIdDeTorre } from "../dados/torres.ts";
 
 const ATRIBUTOS: readonly Atributo[] = ["atk", "def", "res"];
@@ -38,6 +38,7 @@ export interface Elementos {
   mochila: HTMLButtonElement;
   conta: HTMLButtonElement;
   recomecar: HTMLButtonElement;
+  menu: HTMLButtonElement;
 }
 
 export class Aplicacao {
@@ -60,12 +61,14 @@ export class Aplicacao {
     this.estado = carga.estado ?? estadoInicial();
     if (carga.erro) this.ui.aviso = "O save local estava corrompido e foi ignorado: " + carga.erro;
     if (carga.origem === "antigo") this.ui.aviso = "Seu save da versão anterior foi migrado para o novo formato.";
+    // O jogo sempre abre no menu; a jornada salva aparece lá como "Continuar".
+    this.ui.noMenu = true;
     this.sincronizador = new Sincronizador(api, {
       estadoAtual: () => this.estado,
       adotarEstado: (estado) => {
         this.estado = estado;
         salvarLocal(estado);
-        this.ui = { ...interfaceInicial(), conta: this.ui.conta };
+        this.ui = { ...interfaceInicial(), conta: this.ui.conta, noMenu: this.ui.noMenu };
         this.desenhar();
       },
       aoMudar: () => this.desenharLateral(),
@@ -79,6 +82,7 @@ export class Aplicacao {
     document.addEventListener("submit", (evento) => void this.aoEnviar(evento));
     this.el.mochila.addEventListener("click", () => this.acaoDaInterface("mochila"));
     this.el.recomecar.addEventListener("click", () => this.acaoDaInterface("recomecar"));
+    this.el.menu.addEventListener("click", () => this.acaoDaInterface("menu"));
     this.desenhar();
     void this.sincronizador.iniciar();
   }
@@ -147,6 +151,10 @@ export class Aplicacao {
       this.pularAnimacao();
       return;
     }
+    if (acao === "iniciar" && this.ui.noMenu && jornadaEmAndamento(this.estado)) {
+      const aviso = `Começar uma jornada nova encerra a atual (andar ${this.estado.andar}). Continuar?`;
+      if (!confirm(aviso)) return;
+    }
     const comando = this.paraComando(acao, arg);
     if (comando) void this.comandar(comando);
     else this.acaoDaInterface(acao, arg);
@@ -191,7 +199,7 @@ export class Aplicacao {
   private acaoDaInterface(acao: string, arg = ""): void {
     if (this.ocupado) return;
     const ui = this.ui;
-    const emJornada = !["titulo", "derrota"].includes(this.estado.tela);
+    const emJornada = !ui.noMenu && !["titulo", "derrota"].includes(this.estado.tela);
     switch (acao) {
       case "mochila":
         if (!emJornada) return;
@@ -234,11 +242,16 @@ export class Aplicacao {
         void this.comandar({ tipo: "iniciar", torre: this.estado.torre });
         return;
       case "escolher-torre":
-        ui.escolhendoTorre = true;
+      case "menu":
+        ui.noMenu = true;
         ui.mochila = false;
         ui.perfil = false;
         ui.conta = false;
-        this.focarDepois = true;
+        ui.inspecionado = null;
+        break;
+      case "continuar-jornada":
+        if (!jornadaEmAndamento(this.estado)) return;
+        ui.noMenu = false;
         break;
       case "exportar":
         this.exportar();
@@ -359,7 +372,8 @@ export class Aplicacao {
   }
 
   private desenharLateral(): void {
-    this.el.lateral.innerHTML = painelLateral(this.estado, this.sincronizador.status, this.sincronizador.usuario);
+    const estado = this.ui.noMenu ? { ...this.estado, tela: "titulo" as const } : this.estado;
+    this.el.lateral.innerHTML = painelLateral(estado, this.sincronizador.status, this.sincronizador.usuario);
     const ativo = document.activeElement;
     const digitando = ativo instanceof HTMLInputElement && ativo.type !== "radio" && this.el.palco.contains(ativo);
     if (this.ui.conta && !this.ocupado && !digitando) this.el.palco.innerHTML = this.telaDaConta();
@@ -380,8 +394,10 @@ export class Aplicacao {
   desenhar(): void {
     const e = this.estado;
     const ui = this.ui;
-    const comecou = e.tela !== "titulo";
+    const noMenu = ui.noMenu || e.tela === "titulo";
+    const comecou = e.tela !== "titulo" && !noMenu;
     const emJornada = comecou && e.tela !== "derrota";
+    this.el.menu.hidden = noMenu && !ui.conta;
     this.el.perfil.hidden = !emJornada;
     this.el.perfil.innerHTML =
       `<span class="ico" aria-hidden="true">◆</span>${ui.perfil ? "Fechar perfil" : "Perfil"}` +
@@ -399,9 +415,11 @@ export class Aplicacao {
     else if (ui.mochila) this.el.palco.innerHTML = telaDaMochila(e, ui);
     else {
       const comRegistro = !["titulo", "vitoria", "derrota"].includes(e.tela);
-      this.el.palco.innerHTML = (e.tela === "combate" ? telaDeCombate(e) : telaDeSala(e, ui.escolhendoTorre)) + (comRegistro ? registroDaJornada(e) : "");
+      this.el.palco.innerHTML = noMenu
+        ? telaDoMenu(e)
+        : (e.tela === "combate" ? telaDeCombate(e) : telaDeSala(e)) + (comRegistro ? registroDaJornada(e) : "");
     }
-    this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : ui.escolhendoTorre && (e.tela === "vitoria" || e.tela === "derrota") ? "titulo" : e.tela;
+    this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : noMenu ? "titulo" : e.tela;
     this.desenharLateral();
     this.revelar();
 

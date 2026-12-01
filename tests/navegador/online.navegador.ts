@@ -68,6 +68,8 @@ async function principal() {
 
   // B joga e sincroniza (revisão 3). A, desatualizado, joga e tenta enviar → conflito.
   await b.click('[data-acao="conta"]');
+  // O aparelho B abriu no menu: a jornada sincronizada aparece como "Continuar".
+  await b.click('[data-acao="continuar-jornada"]');
   await b.click('[data-arg="defender"]');
   await esperarStatus(b, "Sincronizado");
   await a.click('[data-arg="soco"]');

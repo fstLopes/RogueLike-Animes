@@ -55,7 +55,7 @@ async function carregar(pagina: Page, estado: EstadoDaPartida): Promise<void> {
   await pagina.evaluate((e) => {
     const app = (globalThis as any).torre;
     app.estado = e;
-    app.ui.mochila = app.ui.perfil = app.ui.conta = false;
+    app.ui.mochila = app.ui.perfil = app.ui.conta = app.ui.noMenu = false;
     app.desenhar();
   }, estado);
 }

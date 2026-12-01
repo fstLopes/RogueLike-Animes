@@ -33,6 +33,15 @@ async function fluxo(largura: number) {
   const yRegistro = (await p.locator(".log").boundingBox())!.y;
   assert.ok(yRegistro > yAcoes, "registro abaixo das ações");
 
+  // 1b. Menu: volta à escolha de torre sem perder a jornada; ao reabrir o site,
+  // o jogo abre no menu com a jornada salva para continuar.
+  await p.getByRole("button", { name: "Menu", exact: true }).click();
+  await p.getByRole("button", { name: /Continuar · Torre clássica/ }).waitFor();
+  assert.ok(await p.getByRole("button", { name: "Torre de Naruto: iniciar jornada" }).isVisible(), "torres no menu");
+  await p.reload();
+  await p.getByRole("button", { name: /Continuar · Torre clássica/ }).click();
+  await p.getByRole("heading", { name: "Marinheiro" }).waitFor();
+
   // 2. Lutar: socos até vencer (o Marinheiro tem 40 PV).
   for (let i = 0; i < 12 && (await p.locator('[data-acao="turno"][data-arg="soco"]').count()); i++) {
     await p.locator('[data-acao="turno"][data-arg="soco"]').click();
