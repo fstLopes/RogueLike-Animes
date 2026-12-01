@@ -7,7 +7,7 @@ const URL_DO_JOGO = process.env.URL_DO_JOGO ?? "http://localhost:4173/";
 const navegador = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 
 async function filtrarIndice(p: Page) {
-  await p.click('[data-acao="abrir-indice"]');
+  await p.click('.barra-lateral [data-acao="indice"]');
   await p.selectOption('[data-acao="filtro-obra"]', "Solo Leveling");
   await p.selectOption('[data-acao="filtro-raridade"]', "4");
   const noIndice = await p.locator(".carta-indice").count();
@@ -56,7 +56,7 @@ for (const largura of [1440, 390]) {
   // E o índice mantém os filtros dele.
   await p.click("#bag");
   await p.click("#menu");
-  await p.click('[data-acao="abrir-indice"]');
+  await p.click('.barra-lateral [data-acao="indice"]');
   assert.equal(await p.locator('[data-acao="filtro-raridade"]').inputValue(), "4", "o índice lembra os próprios filtros");
   console.log(`ok  ${largura}px: filtros do índice não escondem os ${itens} itens da mochila`);
   await ctx.close();

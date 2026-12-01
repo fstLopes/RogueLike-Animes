@@ -472,21 +472,6 @@ button.card:not(:disabled):hover {
 .historico-sala {
   color: var(--texto-2);
 }
-.fatos-titulo {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--texto-2);
-}
-.fatos-titulo strong {
-  font: 800 22px/1 var(--fonte-titulo);
-  color: var(--ouro);
-  margin-right: 4px;
-}
 .centro {
   text-align: center;
 }
