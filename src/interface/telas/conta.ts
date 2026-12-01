@@ -1,7 +1,6 @@
 import { inimigoDaPartida, torreDe } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { descreverStatus, type StatusDaSincronizacao } from "../../online/sincronizacao.ts";
-import type { ModoDeAnimacao } from "../../salvamento/save.ts";
 import { botao, esc } from "../html.ts";
 
 function resumo(estado: EstadoDaPartida): string {
@@ -20,9 +19,8 @@ export interface DadosDaConta {
   usuario: string | null;
   servidorDisponivel: boolean;
   contasOnline: boolean;
-  modoDeAnimacao: ModoDeAnimacao;
-  modoSalvo: ModoDeAnimacao | null;
   aviso: string | null;
+  voltar: string;
 }
 
 export function telaDaConta(d: DadosDaConta): string {
@@ -58,23 +56,8 @@ export function telaDaConta(d: DadosDaConta): string {
       `<small>${esc(remoto.atualizadoEm)}</small>${botao("usar-remoto", null, "Usar o da conta")}</article></div>` +
       `<p class="help">O progresso que você não escolher será substituído.</p></section>`;
   }
-  const opcoes: [ModoDeAnimacao, string][] = [
-    ["completas", "Completas"],
-    ["reduzidas", "Reduzidas (sem movimento)"],
-    ["desligadas", "Desligadas"],
-  ];
-  const animacoes =
-    `<fieldset class="opcoes-animacao"><legend>Animações de combate</legend>` +
-    opcoes
-      .map(
-        ([valor, texto]) =>
-          `<label><input type="radio" name="animacoes" value="${valor}" data-acao="modo-animacao" data-arg="${valor}"${d.modoDeAnimacao === valor ? " checked" : ""}> ${texto}</label>`,
-      )
-      .join("") +
-    (d.modoSalvo === null ? `<p class="help">Seguindo a preferência de movimento do sistema.</p>` : "") +
-    `<p class="help">Durante uma animação, toque em <strong>Pular</strong> ou aperte Esc.</p></fieldset>`;
   return (
-    `<div class="bag-head"><div class="eyebrow">Conta e save</div><div class="row"><h2 tabindex="-1">Seu progresso</h2>${botao("conta", null, "Voltar à jornada", "button secundario")}</div>` +
+    `<div class="bag-head"><div class="eyebrow">Conta e save</div><div class="row"><h2 tabindex="-1">Seu progresso</h2>${botao("conta", null, esc(d.voltar), "button secundario")}</div>` +
     `<p>${esc(resumo(d.estado))}</p></div>` +
     `<div class="bag-body painel-conta">` +
     (d.aviso ? `<p class="aviso" role="alert">${esc(d.aviso)}</p>` : "") +
@@ -84,7 +67,7 @@ export function telaDaConta(d: DadosDaConta): string {
     `A importação aceita saves desta versão e o save do jogo original.</p>` +
     `<div class="row-start">${botao("exportar", null, "Exportar save (.json)", "button", d.estado.tela === "titulo")}` +
     `<label class="button arquivo">Importar save<input type="file" accept="application/json,.json" data-importar hidden></label></div></section>` +
-    `<section>${animacoes}</section>` +
+    `<p class="help">As animações agora ficam em <strong>Configurações</strong>, na barra lateral.</p>` +
     `</div>`
   );
 }

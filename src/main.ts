@@ -10,6 +10,7 @@ import "./estilos/conta.css";
 import "./estilos/torres.css";
 import "./estilos/astral.css";
 import "./estilos/movimento.css";
+import "./estilos/barra-lateral.css";
 import { Aplicacao } from "./interface/app.ts";
 
 function exigir<T extends HTMLElement>(seletor: string): T {
@@ -23,7 +24,7 @@ const app = new Aplicacao({
   lateral: exigir("#side"),
   perfil: exigir<HTMLButtonElement>("#profile"),
   mochila: exigir<HTMLButtonElement>("#bag"),
-  conta: exigir<HTMLButtonElement>("#account"),
+  barra: exigir("#barra"),
   recomecar: exigir<HTMLButtonElement>("#reset"),
   menu: exigir<HTMLButtonElement>("#menu"),
 });
