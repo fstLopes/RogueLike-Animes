@@ -20,3 +20,7 @@
 .item-art.reference {
   background-image: url("../assets/atlas/reference.jpg");
 }
+.item-art.item-ilustrado {
+  background-image: none;
+  object-fit: cover;
+}

@@ -3,6 +3,7 @@
 import { posicaoDoRecorte, recorteDoIcone } from "../dados/arte.ts";
 import { iconesDoArsenal } from "../dados/arsenal/index.ts";
 import { iconesDaExpansao } from "../dados/expansao.ts";
+import { iconeIlustradoDoItem } from "../dados/icones-ilustrados.ts";
 
 const ENTIDADES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
@@ -30,11 +31,19 @@ export function medidor(rotulo: string, atual: number, maximo: number, estilo = 
   );
 }
 
-export function arteDoItem(chave: string): string {
+/**
+ * Arte de um item: a ilustração de public/icones (quando existe), o ícone de
+ * símbolo das torres ou o recorte do atlas original. `extra` acrescenta classes.
+ */
+export function arteDoItem(chave: string, extra = ""): string {
+  const mais = extra ? " " + extra : "";
+  const imagem = iconeIlustradoDoItem(chave);
+  if (imagem)
+    return `<img class="item-art item-ilustrado${mais}" src="${esc(imagem)}" alt="" width="54" height="54" loading="lazy" decoding="async" draggable="false">`;
   const icone = iconesDaExpansao.get(chave) ?? iconesDoArsenal.get(chave);
-  if (icone) return `<span class="item-art icone-expansao" aria-hidden="true" style="--tom-icone:${icone.cor}">${esc(icone.simbolo)}</span>`;
+  if (icone) return `<span class="item-art icone-expansao${mais}" aria-hidden="true" style="--tom-icone:${icone.cor}">${esc(icone.simbolo)}</span>`;
   const { folha, quadro } = recorteDoIcone(chave);
-  const classe = folha === "base" ? "item-art" : "item-art " + folha;
+  const classe = (folha === "base" ? "item-art" : "item-art " + folha) + mais;
   return `<span class="${classe}" aria-hidden="true" style="background-position:${posicaoDoRecorte(quadro)}"></span>`;
 }
 

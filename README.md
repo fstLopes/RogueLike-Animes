@@ -29,6 +29,20 @@ Na tela inicial você escolhe a torre:
 - Nível máximo 30 nas torres de anime, com XP crescente por nível.
 - Saves antigos continuam funcionando e abrem na torre clássica (save v3).
 
+### Ícones e retratos
+
+- `public/icones/` tem 221 ícones de itens e 120 retratos de inimigos (WebP,
+  176 × 176), listados em `public/icones/manifesto.json`. `public/icones/index.html`
+  é uma galeria para conferir tudo no navegador. Veja `docs/icones-v2.2.md`.
+- Os ícones aparecem nas recompensas, na mochila, na ficha, no perfil e nos botões
+  de ação do combate. Itens sem ilustração usam o recorte do atlas original.
+- Os retratos ficam no lugar do símbolo do inimigo, no disco do eclipse. O inimigo
+  comum que volta nos andares 6–9 do arco usa o mesmo retrato. Na torre clássica,
+  quem também aparece nas torres de anime (Buggy, Zabuza, Kokushibo, Vegeta…)
+  usa o mesmo retrato; os demais mantêm o símbolo.
+- `src/dados/icones-ilustrados.ts` liga os IDs às imagens; `tests/icones.test.ts`
+  confere o manifesto contra o catálogo, as torres e os arquivos.
+
 ## Expansão v2.1
 
 - **11–15 · Castelo Infinito:** capítulo de Demon Slayer com Kokushibo como chefe.
@@ -302,8 +316,9 @@ Para expandir:
 Veja o resumo em [`docs/testes.md`](docs/testes.md).
 
 ```bash
-npm run verificar           # tipos + 79 testes
+npm run verificar           # tipos + 83 testes
 npm run api:test            # 34 verificações da API
 npm run build && npm run preview          # e, em outro terminal:
+npm run test:icones         # ícones da recompensa ao perfil e retratos das torres (1440 e 390 px)
 npm run test:navegador      # 66 animações + 10 cenários no Chromium
 ```

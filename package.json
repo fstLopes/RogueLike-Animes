@@ -17,6 +17,7 @@
     "test:navegador": "tsx tests/navegador/animacoes.navegador.ts",
     "test:online": "tsx tests/navegador/online.navegador.ts",
     "test:formas": "tsx tests/navegador/formas-torres.navegador.ts",
+    "test:icones": "tsx tests/navegador/icones.navegador.ts",
     "servir:completo": "php -S localhost:8080 -t dist server/public/index.php",
     "test:fluxo": "tsx tests/navegador/fluxo.navegador.ts",
     "capturar-telas": "tsx tests/navegador/capturar-telas.ts"
