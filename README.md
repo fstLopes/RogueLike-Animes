@@ -3,6 +3,8 @@
 Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
 rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
 
+**[Jogue no navegador](https://fstlopes.github.io/RogueLike-Animes/)**
+
 ## Jogue localmente
 
 Na raiz do projeto, instale as dependências e inicie o servidor de desenvolvimento.
