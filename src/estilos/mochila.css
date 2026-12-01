@@ -395,9 +395,29 @@
   display: grid;
   gap: 12px;
 }
+.indice-total {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-pequeno);
+  background: var(--painel);
+}
+.indice-total .meter-label strong {
+  color: var(--ouro);
+}
+/* As barras do índice não estão numa carta de raridade: usam o ouro do tema. */
+.indice-progresso,
+.indice-obras .mastery {
+  --rarity: var(--ouro);
+}
 .indice-progresso {
-  height: 8px;
-  margin-top: 6px;
+  height: 12px;
+  margin-top: 0;
+}
+.indice-progresso i {
+  background: linear-gradient(90deg, var(--ouro-forte), var(--ouro-claro));
 }
 .indice-obras {
   display: grid;
@@ -426,7 +446,6 @@
   gap: 10px;
 }
 .carta-indice {
-  --rarity: var(--r-comum);
   position: relative;
   display: grid;
   justify-items: center;
@@ -437,7 +456,7 @@
   border: 1px solid color-mix(in srgb, var(--rarity) 40%, var(--borda));
   border-bottom: 3px solid var(--rarity);
   border-radius: 12px;
-  background: linear-gradient(170deg, var(--painel-2), var(--painel));
+  background: linear-gradient(170deg, color-mix(in srgb, var(--rarity) 12%, var(--painel-2)), var(--painel));
   text-align: center;
   color: var(--texto);
   font: inherit;
@@ -463,8 +482,23 @@ button.carta-indice:focus-visible {
 .carta-indice .selo-raridade {
   font-size: 10.5px;
 }
-.carta-indice.faltando .indice-arte {
-  filter: brightness(0) opacity(0.5);
+.carta-indice.faltando {
+  border-color: color-mix(in srgb, var(--rarity) 25%, var(--borda));
+  border-bottom-color: color-mix(in srgb, var(--rarity) 55%, var(--borda));
+  background: linear-gradient(170deg, color-mix(in srgb, var(--rarity) 6%, var(--painel)), var(--painel));
+}
+/* Item ainda não obtido: moldura com a cor da raridade e um "?" no lugar da arte. */
+.carta-indice.faltando .indice-arte .indice-oculto {
+  display: grid;
+  place-items: center;
+  border: 2px dashed color-mix(in srgb, var(--rarity) 55%, transparent);
+  border-radius: 10px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--rarity) 18%, var(--noite)), var(--noite));
+  color: color-mix(in srgb, var(--rarity) 70%, var(--texto-3));
+  font-family: var(--fonte-titulo);
+  font-size: 34px;
+  clip-path: none;
+  box-shadow: none;
 }
 .carta-indice.faltando strong {
   color: var(--texto-2);

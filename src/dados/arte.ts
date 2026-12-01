@@ -82,6 +82,7 @@ const unicosNaBase: Record<string, number> = {
   senbon: 6,
   grimoire: 15,
   haki: 13,
+  super: 12,
   armament: 12,
 };
 const porSlotNaBase: Record<Slot, number> = { arma: 4, poder: 12, passiva: 13, cabeca: 8, tronco: 9, calca: 10, pes: 11, consumivel: 14 };

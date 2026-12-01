@@ -69,7 +69,7 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
       if (!obtidos.has(chave))
         return (
           `<article class="carta-indice faltando r${item.raridade}" aria-label="Item não obtido: ${esc(raridades[item.raridade])} de ${esc(item.obra)}">` +
-          `<div class="indice-arte" aria-hidden="true">${arteDoItem(chave)}</div><strong>???</strong>` +
+          `<div class="indice-arte" aria-hidden="true"><span class="item-art indice-oculto">?</span></div><strong>???</strong>` +
           `<small>${esc(item.obra)} · ${nomesDosSlots[item.slot]}</small>${seloDeRaridade(item.raridade)}</article>`
         );
       return botao(
@@ -95,11 +95,16 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
     )
     .join("");
   const percentual = Math.round((100 * obtidos.size) / total);
+  const barraTotal =
+    `<div class="indice-total"><div class="meter-label"><span>Progresso total</span><strong>${obtidos.size} / ${total} · ${percentual}%</strong></div>` +
+    `<div class="mastery indice-progresso" role="progressbar" aria-label="Itens obtidos no total" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${obtidos.size}">` +
+    `<i style="width:${(100 * obtidos.size) / total}%"></i></div></div>`;
   return (
     `<section class="indice-itens" aria-labelledby="titulo-indice">` +
     `<div class="bag-head"><div class="eyebrow">Coleção de todas as jornadas</div><div class="row"><h2 id="titulo-indice" tabindex="-1">Índice de itens</h2>${botao("fechar-indice", null, "Voltar ao menu", "button secundario")}</div>` +
     `<p>${obtidos.size} de ${total} itens obtidos (${percentual}%). Itens que você pega em qualquer torre ficam salvos aqui, mesmo depois de perder ou recomeçar.</p>` +
-    `<div class="mastery indice-progresso" aria-hidden="true"><i style="width:${percentual}%"></i></div></div>` +
+    barraTotal +
+    `</div>` +
     `<div class="bag-body">` +
     `<ul class="indice-obras">${destaques.map(linhaDeObra).join("")}</ul>` +
     `<details class="indice-outras"><summary>Outros animes · ${outrasObtidas}/${outrasTotal}</summary><ul class="indice-obras">${outras.map(linhaDeObra).join("")}</ul></details>` +
