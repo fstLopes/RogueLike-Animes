@@ -23,7 +23,10 @@ export interface EstadoDaInterface {
   filtroObraIndice: string;
   filtroRaridadeIndice: string;
   ordem: OrdemDaMochila;
-  /** Índice de itens aberto (menu principal). */
+  /** Painéis da barra lateral. */
+  configuracoes: boolean;
+  conquistas: boolean;
+  /** Índice de itens aberto (menu principal ou barra lateral). */
   indice: boolean;
   /** No índice: mostrar só os obtidos, só os que faltam ou todos. */
   filtroIndice: "todos" | "obtidos" | "faltando";
@@ -48,6 +51,8 @@ export function interfaceInicial(): EstadoDaInterface {
     filtroRaridadeIndice: "todas",
     ordem: "raridade-desc",
     indice: false,
+    configuracoes: false,
+    conquistas: false,
     filtroIndice: "todos",
     fichaDoIndice: null,
   };

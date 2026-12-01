@@ -1,0 +1,250 @@
+/* Barra lateral de atalhos (src/interface/barra-lateral.ts): coluna estreita de
+   botões só com ícone, presa à esquerda da tela. No celular vira uma faixa no
+   rodapé. Cores e medidas saem de tema.css. */
+:root {
+  --barra-botao: 44px;
+  --barra-respiro: 12px;
+  --barra-largura: calc(var(--barra-botao) + 2 * var(--espaco-2) + 2px + var(--barra-respiro));
+}
+
+body {
+  padding-left: var(--barra-largura);
+}
+
+.barra-lateral {
+  position: fixed;
+  z-index: 30;
+  left: var(--barra-respiro);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  padding: var(--espaco-2);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: linear-gradient(180deg, var(--painel-2), var(--painel));
+  box-shadow: var(--sombra);
+}
+
+.botao-barra {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--barra-botao);
+  height: var(--barra-botao);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--raio-pequeno);
+  background: transparent;
+  color: var(--texto-2);
+  cursor: pointer;
+  transition:
+    background var(--duracao-rapida),
+    border-color var(--duracao-rapida),
+    color var(--duracao-rapida);
+}
+.botao-barra[hidden] {
+  display: none;
+}
+.botao-barra svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.botao-barra:hover {
+  background: var(--painel-3);
+  border-color: var(--borda-forte);
+  color: var(--ouro-claro);
+}
+.botao-barra:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 2px;
+  color: var(--ouro-claro);
+}
+.botao-barra[aria-expanded="true"],
+.botao-barra[aria-pressed="true"] {
+  background: var(--magia-escura);
+  border-color: var(--magia);
+  color: var(--texto);
+}
+/* Marca de "aberto": um filete dourado na borda de fora. */
+.botao-barra[aria-expanded="true"]::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--espaco-2) - 1px);
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ouro);
+  box-shadow: 0 0 10px var(--ouro);
+}
+/* Separa a tela cheia (uma ação) dos painéis. */
+.botao-barra[data-acao="tela-cheia"] {
+  margin-top: var(--espaco-2);
+}
+.botao-barra[data-acao="tela-cheia"]::after {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--espaco-2) / 2 - 3px);
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--borda);
+}
+
+/* Dica com o nome do botão, à direita da barra. */
+.botao-barra .dica {
+  position: absolute;
+  left: calc(100% + var(--espaco-3));
+  top: 50%;
+  transform: translate(-4px, -50%);
+  padding: 5px 10px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-pequeno);
+  background: var(--painel-3);
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  box-shadow: var(--sombra);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duracao-rapida),
+    transform var(--duracao-rapida) var(--curva-hover);
+}
+.botao-barra:hover .dica,
+.botao-barra:focus-visible .dica {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Movimento reduzido: sem deslizar nem esmaecer. */
+:root:not([data-animacoes="completas"]) .botao-barra,
+:root:not([data-animacoes="completas"]) .botao-barra .dica {
+  transition: none;
+}
+:root:not([data-animacoes="completas"]) .botao-barra .dica {
+  transform: translate(0, -50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .botao-barra,
+  .botao-barra .dica {
+    transition: none;
+  }
+}
+
+/* O grupo do topo some quando não tem botão visível (no menu, sem jornada). */
+.grupo-nav:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+/* Celular: a barra vira uma faixa no rodapé, sem dicas (o nome fica no aria-label). */
+@media (max-width: 560px) {
+  body {
+    padding-left: 0;
+    padding-bottom: calc(var(--barra-botao) + 2 * var(--espaco-2) + 20px + env(safe-area-inset-bottom, 0px));
+  }
+  .barra-lateral {
+    left: 50%;
+    top: auto;
+    bottom: calc(var(--espaco-2) + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    flex-direction: row;
+  }
+  .botao-barra .dica,
+  .botao-barra[aria-expanded="true"]::before {
+    display: none;
+  }
+  .botao-barra[data-acao="tela-cheia"] {
+    margin-top: 0;
+    margin-left: var(--espaco-2);
+  }
+  .botao-barra[data-acao="tela-cheia"]::after {
+    top: 8px;
+    bottom: 8px;
+    left: calc(-1 * var(--espaco-2) / 2 - 3px);
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+}
+
+/* ---- Painel de conquistas ---- */
+.lista-conquistas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conquista {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espaco-3);
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--painel);
+  color: var(--texto-2);
+}
+.conquista-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--borda);
+  background: var(--noite);
+  color: var(--texto-3);
+}
+.conquista-ico svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.conquista-texto {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.conquista-texto strong {
+  color: var(--texto);
+}
+.conquista-texto small {
+  color: var(--texto-3);
+}
+.conquista-texto .mastery {
+  margin-top: 4px;
+}
+.conquista-conta {
+  font-family: var(--fonte-numero);
+  font-size: 13px;
+  color: var(--texto-3);
+}
+.conquista.obtida {
+  border-color: color-mix(in srgb, var(--ouro) 55%, var(--borda));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ouro-escuro) 70%, var(--painel)), var(--painel));
+  box-shadow: var(--brilho-ouro);
+}
+.conquista.obtida .conquista-ico {
+  border-color: var(--ouro);
+  background: var(--ouro-escuro);
+  color: var(--ouro-claro);
+}
+.conquista.obtida .conquista-conta {
+  color: var(--ouro);
+  font-size: 18px;
+}

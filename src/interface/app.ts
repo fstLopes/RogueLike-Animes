@@ -22,6 +22,9 @@ import {
 import { abasDaMochila, interfaceInicial, type EstadoDaInterface, type OrdemDaMochila } from "./estado-da-interface.ts";
 import { type MenuDeCombate, telaDeCombate } from "./telas/combate.ts";
 import { telaDaConta } from "./telas/conta.ts";
+import { telaDasConfiguracoes } from "./telas/configuracoes.ts";
+import { conquistasDa, telaDasConquistas } from "./telas/conquistas.ts";
+import { atualizarBarra, barraLateral, type PainelDaBarra } from "./barra-lateral.ts";
 import { painelLateral, registroDaJornada } from "./telas/lateral.ts";
 import { telaDaMochila } from "./telas/mochila.ts";
 import { telaDoPerfil } from "./telas/perfil.ts";
@@ -37,7 +40,7 @@ export interface Elementos {
   lateral: HTMLElement;
   perfil: HTMLButtonElement;
   mochila: HTMLButtonElement;
-  conta: HTMLButtonElement;
+  barra: HTMLElement;
   recomecar: HTMLButtonElement;
   menu: HTMLButtonElement;
 }
@@ -50,6 +53,7 @@ export class Aplicacao {
   ocupado = false;
   private diretor: Diretor | null = null;
   private focarDepois = false;
+  private focarNaBarra: PainelDaBarra | null = null;
   private readonly revelados = new Set<string>();
   readonly sincronizador: Sincronizador;
 
@@ -84,6 +88,8 @@ export class Aplicacao {
     this.el.mochila.addEventListener("click", () => this.acaoDaInterface("mochila"));
     this.el.recomecar.addEventListener("click", () => this.acaoDaInterface("recomecar"));
     this.el.menu.addEventListener("click", () => this.acaoDaInterface("menu"));
+    this.el.barra.innerHTML = barraLateral();
+    document.addEventListener("fullscreenchange", () => this.desenhar());
     this.desenhar();
     void this.sincronizador.iniciar();
   }
@@ -207,31 +213,35 @@ export class Aplicacao {
     const emJornada = !ui.noMenu && !["titulo", "derrota"].includes(this.estado.tela);
     switch (acao) {
       case "mochila":
+      case "perfil": {
         if (!emJornada) return;
-        ui.mochila = !ui.mochila;
-        ui.perfil = false;
-        ui.conta = false;
-        ui.inspecionado = null;
+        const abrir = !ui[acao];
+        this.fecharPaineis();
+        ui[acao] = abrir;
         break;
-      case "perfil":
-        if (!emJornada) return;
-        ui.perfil = !ui.perfil;
-        ui.mochila = false;
-        ui.conta = false;
-        ui.inspecionado = null;
-        break;
+      }
       case "conta":
-        ui.conta = !ui.conta;
-        ui.mochila = false;
-        ui.perfil = false;
-        ui.aviso = ui.conta ? ui.aviso : null;
+      case "indice":
+      case "configuracoes":
+      case "conquistas": {
+        // Botões da barra lateral: abrem o painel ou, se já aberto, fecham.
+        const abrir = this.painelDaBarra() !== acao;
+        this.fecharPaineis();
+        ui[acao] = abrir;
+        if (acao === "conta" && !abrir) ui.aviso = null;
+        if (!abrir) this.focarNaBarra = acao;
         break;
+      }
+      case "tela-cheia":
+        void this.alternarTelaCheia();
+        return;
       case "aba-perfil":
         if (arg === "equipados" || arg === "atributos") ui.abaDoPerfil = arg;
         this.desenhar();
         this.el.palco.querySelector<HTMLElement>(`#perfil-${arg}`)?.focus({ preventScroll: true });
         return;
       case "abrir-indice":
+        this.fecharPaineis();
         ui.indice = true;
         ui.fichaDoIndice = null;
         this.focarDepois = true;
@@ -283,11 +293,7 @@ export class Aplicacao {
       case "escolher-torre":
       case "menu":
         ui.noMenu = true;
-        ui.indice = false;
-        ui.mochila = false;
-        ui.perfil = false;
-        ui.conta = false;
-        ui.inspecionado = null;
+        this.fecharPaineis();
         break;
       case "continuar-jornada":
         if (!jornadaEmAndamento(this.estado)) return;
@@ -325,9 +331,17 @@ export class Aplicacao {
       this.pularAnimacao();
       return;
     }
+    // Esc fecha o painel aberto pela barra lateral e devolve o foco ao botão dele.
+    const painel = this.painelDaBarra();
+    const digitandoAqui = (evento.target as Element | null)?.closest("input:not([type=radio]), textarea, select");
+    if (!this.ocupado && evento.key === "Escape" && painel && !digitandoAqui && !document.fullscreenElement) {
+      evento.preventDefault();
+      this.acaoDaInterface(painel);
+      return;
+    }
     // Esc ou Backspace voltam do submenu do combate para o menu principal.
     const digitando = (evento.target as Element | null)?.closest("input, textarea, select");
-    if (!this.ocupado && !digitando && (evento.key === "Escape" || evento.key === "Backspace") && this.estado.tela === "combate" && this.ui.menuDeCombate !== "principal" && !this.ui.mochila && !this.ui.conta) {
+    if (!this.ocupado && !digitando && (evento.key === "Escape" || evento.key === "Backspace") && this.estado.tela === "combate" && this.ui.menuDeCombate !== "principal" && !this.ui.mochila && !this.painelDaBarra()) {
       evento.preventDefault();
       this.acaoDaInterface("menu-combate", "principal");
       return;
@@ -349,8 +363,42 @@ export class Aplicacao {
 
   /** O índice de itens está na tela (os filtros dele são separados dos da mochila). */
   private noIndice(): boolean {
+    return this.painelDaBarra() === "indice";
+  }
+
+  /** Painel da barra lateral que está na tela (a conta tem prioridade, como no desenho). */
+  private painelDaBarra(): PainelDaBarra | null {
     const ui = this.ui;
-    return ui.indice && (ui.noMenu || this.estado.tela === "titulo") && !ui.conta;
+    if (ui.conta) return "conta";
+    if (ui.configuracoes) return "configuracoes";
+    if (ui.conquistas) return "conquistas";
+    if (ui.indice && !ui.perfil && !ui.mochila) return "indice";
+    return null;
+  }
+
+  private fecharPaineis(): void {
+    const ui = this.ui;
+    ui.conta = ui.indice = ui.configuracoes = ui.conquistas = ui.mochila = ui.perfil = false;
+    ui.fichaDoIndice = null;
+    ui.inspecionado = null;
+  }
+
+  /** Texto do botão que fecha um painel: volta ao menu ou à jornada. */
+  private get rotuloDeVoltar(): string {
+    return this.ui.noMenu || this.estado.tela === "titulo" ? "Voltar ao menu" : "Voltar à jornada";
+  }
+
+  private get telaCheiaDisponivel(): boolean {
+    return typeof document.documentElement.requestFullscreen === "function" && document.fullscreenEnabled !== false;
+  }
+
+  private async alternarTelaCheia(): Promise<void> {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+    } catch {
+      // O navegador recusou (por exemplo, dentro de um iframe sem permissão).
+    }
   }
 
   private aoMudar(evento: Event): void {
@@ -449,9 +497,8 @@ export class Aplicacao {
       usuario: this.sincronizador.usuario,
       servidorDisponivel: this.sincronizador.servidorDisponivel,
       contasOnline: this.sincronizador.contasOnline,
-      modoDeAnimacao: this.modoDeAnimacao,
-      modoSalvo: this.preferencias.animacoes,
       aviso: this.ui.aviso,
+      voltar: this.rotuloDeVoltar,
     });
   }
 
@@ -463,7 +510,8 @@ export class Aplicacao {
     const noMenu = ui.noMenu || e.tela === "titulo";
     const comecou = e.tela !== "titulo" && !noMenu;
     const emJornada = comecou && e.tela !== "derrota";
-    this.el.menu.hidden = noMenu && !ui.conta;
+    const painel = this.painelDaBarra();
+    this.el.menu.hidden = noMenu && !painel;
     this.el.perfil.hidden = !emJornada;
     this.el.perfil.innerHTML =
       `<span class="ico" aria-hidden="true">◆</span>${ui.perfil ? "Fechar perfil" : "Perfil"}` +
@@ -472,32 +520,51 @@ export class Aplicacao {
     this.el.mochila.hidden = !emJornada;
     this.el.mochila.innerHTML = `<span class="ico" aria-hidden="true">⬡</span>${ui.mochila ? "Fechar mochila" : "Mochila"}`;
     this.el.mochila.setAttribute("aria-expanded", String(ui.mochila));
-    this.el.conta.innerHTML = `<span class="ico" aria-hidden="true">⛁</span>${ui.conta ? "Fechar conta" : "Conta e save"}`;
-    this.el.conta.setAttribute("aria-expanded", String(ui.conta));
+    const conquistas = conquistasDa(e.colecao);
+    atualizarBarra(this.el.barra, {
+      aberto: painel,
+      telaCheiaDisponivel: this.telaCheiaDisponivel,
+      emTelaCheia: Boolean(document.fullscreenElement),
+      resumoDasConquistas: `${conquistas.filter((c) => c.obtida).length} de ${conquistas.length}`,
+    });
     this.el.recomecar.hidden = !comecou;
 
-    if (ui.conta) this.el.palco.innerHTML = this.telaDaConta();
+    if (painel === "conta") this.el.palco.innerHTML = this.telaDaConta();
+    else if (painel === "configuracoes")
+      this.el.palco.innerHTML = telaDasConfiguracoes({
+        modoDeAnimacao: this.modoDeAnimacao,
+        modoSalvo: this.preferencias.animacoes,
+        telaCheiaDisponivel: this.telaCheiaDisponivel,
+        emTelaCheia: Boolean(document.fullscreenElement),
+        voltar: this.rotuloDeVoltar,
+      });
+    else if (painel === "conquistas") this.el.palco.innerHTML = telaDasConquistas(e, this.rotuloDeVoltar);
+    else if (painel === "indice") this.el.palco.innerHTML = telaDoIndice(e, ui, ui.fichaDoIndice, this.rotuloDeVoltar);
     else if (ui.perfil) this.el.palco.innerHTML = telaDoPerfil(e, ui);
     else if (ui.mochila) this.el.palco.innerHTML = telaDaMochila(e, ui);
     else {
       const comRegistro = !["titulo", "vitoria", "derrota"].includes(e.tela);
       this.el.palco.innerHTML = noMenu
-        ? ui.indice
-          ? telaDoIndice(e, ui, ui.fichaDoIndice)
-          : telaDoMenu(e)
+        ? telaDoMenu(e)
         : (e.tela === "combate" ? telaDeCombate(e, ui.menuDeCombate) : telaDeSala(e)) + (comRegistro ? registroDaJornada(e) : "");
     }
-    this.el.palco.dataset.tela = ui.conta ? "conta" : ui.perfil ? "perfil" : ui.mochila ? "mochila" : noMenu ? "titulo" : e.tela;
+    this.el.palco.dataset.tela = painel ?? (ui.perfil ? "perfil" : ui.mochila ? "mochila" : noMenu ? "titulo" : e.tela);
     // Acento visual da torre atual (no menu, o acento neutro do Eclipse).
     document.body.dataset.torre = noMenu ? "menu" : e.torre;
     this.desenharLateral();
     this.revelar();
 
+    if (this.focarNaBarra) {
+      // Painel fechado pelo próprio botão ou por Esc: o foco volta para a barra.
+      this.el.barra.querySelector<HTMLElement>(`[data-acao="${this.focarNaBarra}"]`)?.focus({ preventScroll: true });
+      this.focarNaBarra = null;
+      this.focarDepois = false;
+    }
     if (this.focarDepois) {
       // No combate: a primeira ação liberada do submenu, ou "Atacar" no menu principal.
       const seletores = ui.perfil
         ? ['[role="tab"][aria-selected="true"]']
-        : e.tela === "combate" && !ui.mochila && !ui.conta
+        : e.tela === "combate" && !ui.mochila && !painel
           ? [".submenu .action:not(:disabled)", "[data-foco-menu]", ".action:not(:disabled)"]
           : ["h2"];
       for (const seletor of seletores) {

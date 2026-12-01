@@ -38,7 +38,7 @@ function fichaDoIndice(chave: string): string {
   );
 }
 
-export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, aberto: string | null): string {
+export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, aberto: string | null, voltar = "Voltar ao menu"): string {
   if (aberto && estado.colecao.includes(aberto)) return fichaDoIndice(aberto);
   const todas = Object.keys(catalogo);
   const obtidos = new Set(estado.colecao);
@@ -101,7 +101,7 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
     `<i style="width:${(100 * obtidos.size) / total}%"></i></div></div>`;
   return (
     `<section class="indice-itens" aria-labelledby="titulo-indice">` +
-    `<div class="bag-head"><div class="eyebrow">Coleção de todas as jornadas</div><div class="row"><h2 id="titulo-indice" tabindex="-1">Índice de itens</h2>${botao("fechar-indice", null, "Voltar ao menu", "button secundario")}</div>` +
+    `<div class="bag-head"><div class="eyebrow">Coleção de todas as jornadas</div><div class="row"><h2 id="titulo-indice" tabindex="-1">Índice de itens</h2>${botao("fechar-indice", null, voltar, "button secundario")}</div>` +
     `<p>${obtidos.size} de ${total} itens obtidos (${percentual}%). Itens que você pega em qualquer torre ficam salvos aqui, mesmo depois de perder ou recomeçar.</p>` +
     barraTotal +
     `</div>` +
