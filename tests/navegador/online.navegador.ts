@@ -45,12 +45,14 @@ async function principal() {
   console.log("ok  servidor encontrado; sem conta, o jogo salva só no aparelho");
 
   await a.click('[data-acao="iniciar"][data-arg="classica"]');
+  await a.click('[data-acao="menu-combate"][data-arg="atacar"]');
   await a.click('[data-arg="soco"]');
   await entrar(a, "cadastrar");
   await esperarStatus(a, "Sincronizado");
   console.log("ok  cadastro envia o progresso local para a conta (revisão 1)");
 
   await a.click('[data-acao="conta"]');
+  await a.click('[data-acao="menu-combate"][data-arg="atacar"]');
   await a.click('[data-arg="soco"]');
   assert.match(await status(a), /aguardando envio|Sincronizando/);
   await esperarStatus(a, "Sincronizado");
@@ -72,6 +74,7 @@ async function principal() {
   await b.click('[data-acao="continuar-jornada"]');
   await b.click('[data-arg="defender"]');
   await esperarStatus(b, "Sincronizado");
+  await a.click('[data-acao="menu-combate"][data-arg="atacar"]');
   await a.click('[data-arg="soco"]');
   await esperarStatus(a, "Conflito");
   await a.click('[data-acao="conta"]');
@@ -91,6 +94,7 @@ async function principal() {
   await a.click('[data-acao="sair-da-conta"]');
   await esperarStatus(a, "Salvo neste aparelho");
   await a.click('[data-acao="conta"]');
+  await a.click('[data-acao="menu-combate"][data-arg="atacar"]');
   await a.click('[data-arg="soco"]');
   assert.equal(await status(a), "Salvo neste aparelho");
   console.log("ok  depois de sair, o jogo continua salvando localmente");

@@ -599,3 +599,119 @@
   background: radial-gradient(ellipse at 75% 35%, #ffc16b70, transparent 53%), repeating-conic-gradient(at 72% 42%, transparent 0 17deg, #ffcd7b10 17deg 19deg), linear-gradient(152deg, #45213b, #171528 65%);
   border-bottom-color: #ffc779;
 }
+
+/* ---- Menu de combate por categorias ---- */
+.menu-principal {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.categoria-combate {
+  --cor-categoria: var(--ouro);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 78px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--cor-categoria) 45%, var(--borda));
+  background:
+    radial-gradient(ellipse at 0% 50%, color-mix(in srgb, var(--cor-categoria) 18%, transparent), transparent 65%),
+    linear-gradient(160deg, var(--painel-2), var(--painel));
+  text-align: left;
+}
+.categoria-combate:hover,
+.categoria-combate:focus-visible {
+  border-color: var(--cor-categoria);
+  box-shadow: 0 0 0 1px var(--cor-categoria), 0 8px 22px color-mix(in srgb, var(--cor-categoria) 22%, transparent);
+}
+.categoria-icone {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-categoria);
+  color: var(--cor-categoria);
+  font-size: 22px;
+  background: color-mix(in srgb, var(--cor-categoria) 12%, transparent);
+}
+.categoria-combate strong {
+  font: 800 21px/1 var(--fonte-titulo);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+.categoria-combate small {
+  color: var(--texto-2);
+  font-size: 12.5px;
+}
+.categoria-atacar {
+  --cor-categoria: #ff8a5c;
+}
+.categoria-forma {
+  --cor-categoria: #ffc779;
+}
+.categoria-consumivel {
+  --cor-categoria: #8efdc7;
+}
+.categoria-especial {
+  --cor-categoria: #9fd8ff;
+}
+.categoria-combate.vazia {
+  opacity: 0.55;
+}
+.menu-principal .action.acao-defesa {
+  grid-column: 1 / -1;
+  min-height: 0;
+  justify-items: start;
+  justify-content: start;
+  text-align: left;
+}
+.submenu .painel-cabecalho {
+  align-items: center;
+  justify-content: flex-start;
+}
+.submenu .painel-cabecalho h3 {
+  margin-right: auto;
+}
+.voltar-menu {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.chances-heroi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.chances-heroi span {
+  padding: 2px 8px;
+  border-radius: 99px;
+  border: 1px solid var(--borda);
+  font-size: 11.5px;
+  color: #ffe08a;
+  background: #ffffff08;
+}
+.chances-heroi span + span {
+  color: #9fd8ff;
+}
+@media (max-width: 520px) {
+  .categoria-combate {
+    min-height: 68px;
+    padding: 10px 12px;
+    column-gap: 9px;
+  }
+  .categoria-icone {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+  .categoria-combate strong {
+    font-size: 17px;
+  }
+}

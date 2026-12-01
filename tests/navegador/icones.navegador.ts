@@ -20,6 +20,7 @@ async function caminhoDoItem(p: Page, largura: number) {
   await p.goto(URL_DO_JOGO);
   await p.getByRole("button", { name: "Torre de One Piece: iniciar jornada" }).click();
   await p.evaluate(() => ((globalThis as any).torre.estado.batalha.pvInimigo = 1));
+  await p.locator('[data-acao="menu-combate"][data-arg="atacar"]').click();
   await p.locator('[data-acao="turno"][data-arg="soco"]').click();
   await p.getByRole("heading", { name: "Vitória" }).waitFor();
   // Escolhe a primeira recompensa com arte ilustrada.

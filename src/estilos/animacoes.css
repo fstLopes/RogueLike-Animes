@@ -274,6 +274,14 @@
     0 2px 0 #10283a,
     0 0 12px #8bdfff;
 }
+.fx-numero.critico {
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: #ffe08a;
+  text-shadow:
+    0 2px 0 #2a1420,
+    0 0 14px #ffb347;
+}
 .fx-numero.esquiva,
 .fx-numero.evitado {
   font-size: 22px;

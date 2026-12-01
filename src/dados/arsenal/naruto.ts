@@ -39,8 +39,8 @@ export const arsenalNaruto: readonly DefinicaoDeItem[] = [
   { chave: "nt_rinnegan", nome: "Rinnegan", slot: "poder", raridade: 4, simbolo: "輪", cor: "#c9a8ff", habilidade: ["Chibaku Tensei", 12, 55, "energia", "explosao"], especial: ["Shinra Tensei", 10, "escudo"], exclusivo: true, frase: "O olho dos Seis Caminhos." },
 
   // ---- Passivas ----
-  { chave: "nt_sharingan", nome: "Sharingan", slot: "passiva", raridade: 2, simbolo: "⦿", cor: "#ff3d4f", atk: 3, previsao: true, frase: "Copia e prevê movimentos." },
-  { chave: "nt_byakugan", nome: "Byakugan", slot: "passiva", raridade: 2, simbolo: "◌", cor: "#e9e4ff", res: 6, previsao: true, frase: "Visão de quase 360 graus." },
+  { chave: "nt_sharingan", nome: "Sharingan", slot: "passiva", raridade: 2, simbolo: "⦿", cor: "#ff3d4f", atk: 3, previsao: true, esquiva: 10, frase: "Copia e prevê movimentos." },
+  { chave: "nt_byakugan", nome: "Byakugan", slot: "passiva", raridade: 2, simbolo: "◌", cor: "#e9e4ff", res: 6, critico: 15, frase: "Vê os pontos de chakra: golpes certeiros." },
   { chave: "nt_pergaminho", nome: "Pergaminho Proibido", slot: "passiva", raridade: 2, simbolo: "巻", cor: "#ffd98a", atk: 4, res: 8, frase: "Técnicas seladas do Hokage." },
   { chave: "nt_sapo", nome: "Contrato dos Sapos", slot: "passiva", raridade: 2, simbolo: "蛙", cor: "#ffb15c", def: 3, res: 10, frase: "Invoque o Monte Myoboku." },
   { chave: "nt_colar", nome: "Colar do Primeiro Hokage", slot: "passiva", raridade: 3, simbolo: "◇", cor: "#7cf0c8", res: 12, barreira: 12, frase: "Cristal que Tsunade deu a Naruto." },

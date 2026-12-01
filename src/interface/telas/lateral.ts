@@ -1,3 +1,4 @@
+import { chancesDoHeroi } from "./combate.ts";
 import { torreDe } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { atributos } from "../../motor/consultas.ts";
@@ -65,7 +66,7 @@ export function painelLateral(estado: EstadoDaPartida, status: StatusDaSincroniz
       `<div class="atributo"><small>Defesa</small><strong>${s.def}</strong></div>` +
       `<div class="atributo"><small>Resist.</small><strong>${s.res}</strong></div>` +
       `<div class="atributo moedas"><small>Moedas</small><strong>${estado.moedas}</strong></div>` +
-      `</div></section>`;
+      `</div>${chancesDoHeroi(estado)}</section>`;
   }
   html +=
     `<section class="panel pad" aria-label="Torre"><div class="hud-titulo"><h3>${esc(comecou ? torreDe(estado).nome : "Torre")}</h3><span class="tag">${comecou ? `Andar ${estado.andar} de ${torreDe(estado).total}` : `${torreDe(estado).total} andares`}</span></div>` +

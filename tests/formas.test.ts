@@ -64,7 +64,7 @@ describe("ciclo da transformação", () => {
       r.eventos.find((e) => e.tipo === "formaAtivada"),
       { tipo: "formaAtivada", formaId: "forma:gear-2", turnos: 3 },
     );
-    assert.equal(r.estado.batalha!.forma?.turnos, 3);
+    assert.equal(r.estado.batalha!.formas[0]?.turnos, 3);
     estado = r.estado;
     estado.batalha!.pvInimigo = 999;
     const golpes: number[] = [];
@@ -76,10 +76,10 @@ describe("ciclo da transformação", () => {
     }
     assert.deepEqual(golpes, [10 + 1 + 7, 10 + 1 + 7, 10 + 1 + 7]);
     assert.equal(r.eventos.at(-1)?.tipo, "formaEncerrada");
-    assert.equal(estado.batalha!.forma, null);
+    assert.deepEqual(estado.batalha!.formas, []);
   });
 
-  test("só uma transformação por luta", () => {
+  test("o mesmo item não transforma duas vezes na luta", () => {
     const estado = cenario({ nivel: 3, itens: [{ chave: "gum", xp: 7 }] });
     const id = idDoItem(estado, "gum");
     const r = resolverTurno(estado, `forma:${id}:forma:gear-2`, rng);

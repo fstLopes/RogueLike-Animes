@@ -2,7 +2,7 @@
 // são dados externos: nada é aceito sem passar por aqui.
 import { catalogo } from "../dados/catalogo.ts";
 import { ehIdDeTorre, torres } from "../dados/torres.ts";
-import type { Batalha, EstadoDaPartida, ItemDoInventario, Sala, SlotEquipavel, Tela, TipoDeSala } from "../dominio/tipos.ts";
+import type { Batalha, EstadoDaPartida, FormaAtiva, ItemDoInventario, Sala, SlotEquipavel, Tela, TipoDeSala } from "../dominio/tipos.ts";
 
 const TELAS: readonly Tela[] = ["titulo", "combate", "recompensa", "rota", "evento", "loja", "descanso", "vitoria", "derrota"];
 const TIPOS_DE_SALA: readonly TipoDeSala[] = ["combate", "evento", "loja", "descanso", "chefe"];
@@ -71,24 +71,25 @@ function validarBatalha(valor: unknown, itens: ItemDoInventario[]): Batalha {
     if (!/^\d+$/.test(id)) throw new SaveInvalido("batalha.pratica tem chave inválida.");
     pratica[id] = inteiro(n, "batalha.pratica", 0, 4);
   }
-  let forma: Batalha["forma"] = null;
-  if (o.forma !== null) {
-    const f = objeto(o.forma, "batalha.forma");
-    const itemId = inteiro(f.itemId, "batalha.forma.itemId", 1);
+  const formas: FormaAtiva[] = lista(o.formas, "batalha.formas", 2).map((valorDaForma) => {
+    const f = objeto(valorDaForma, "batalha.formas");
+    const itemId = inteiro(f.itemId, "batalha.formas.itemId", 1);
     const item = itens.find((i) => i.id === itemId);
-    const id = texto(f.id, "batalha.forma.id", 60);
-    if (!item || !catalogo[item.chave]?.efeitos.formas?.some((definida) => definida.id === id)) {
-      throw new SaveInvalido("batalha.forma não pertence a um item da mochila.");
-    }
-    forma = {
+    const id = texto(f.id, "batalha.formas.id", 60);
+    const definida = item ? catalogo[item.chave]?.efeitos.formas?.find((d) => d.id === id) : undefined;
+    if (!definida) throw new SaveInvalido("batalha.formas tem forma que não pertence a um item da mochila.");
+    const ativa: FormaAtiva = {
       id,
-      nome: texto(f.nome, "batalha.forma.nome", 60),
-      atk: inteiro(f.atk, "batalha.forma.atk", 0, 100),
-      def: inteiro(f.def, "batalha.forma.def", 0, 100),
-      turnos: inteiro(f.turnos, "batalha.forma.turnos", 0, 6),
+      nome: texto(f.nome, "batalha.formas.nome", 60),
+      atk: inteiro(f.atk, "batalha.formas.atk", 0, 100),
+      def: inteiro(f.def, "batalha.formas.def", 0, 100),
+      turnos: inteiro(f.turnos, "batalha.formas.turnos", 0, 6),
       itemId,
     };
-  }
+    if (definida.critico) ativa.critico = definida.critico;
+    if (definida.esquiva) ativa.esquiva = definida.esquiva;
+    return ativa;
+  });
   const veu = o.veu === null ? null : texto(o.veu, "batalha.veu", 60);
   return {
     pv: inteiro(o.pv, "batalha.pv", 0, 10_000),
@@ -99,8 +100,8 @@ function validarBatalha(valor: unknown, itens: ItemDoInventario[]): Batalha {
     primeiroGolpe: booleano(o.primeiroGolpe, "batalha.primeiroGolpe"),
     defendeuAntes: booleano(o.defendeuAntes, "batalha.defendeuAntes"),
     combo: inteiro(o.combo, "batalha.combo", 0, 3),
-    forma,
-    formaUsada: booleano(o.formaUsada, "batalha.formaUsada"),
+    formas,
+    formasUsadas: lista(o.formasUsadas, "batalha.formasUsadas", 50).map((id) => inteiro(id, "batalha.formasUsadas", 1)),
     especiaisUsados: lista(o.especiaisUsados, "batalha.especiaisUsados", 50).map((id) => inteiro(id, "batalha.especiaisUsados", 1)),
     veu,
   };
@@ -130,7 +131,7 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
   const equipados: EstadoDaPartida["equipados"] = {};
   for (const [slot, valorDoSlot] of Object.entries(objeto(o.equipados, "equipados"))) {
     if (!(SLOTS_EQUIPAVEIS as readonly string[]).includes(slot)) throw new SaveInvalido("slot de equipamento desconhecido.");
-    const idsDoSlot = lista(valorDoSlot, "equipados." + slot, slot === "passiva" ? 3 : 1).map((id) => inteiro(id, "equipados." + slot, 1));
+    const idsDoSlot = lista(valorDoSlot, "equipados." + slot, slot === "passiva" || slot === "poder" ? 3 : 1).map((id) => inteiro(id, "equipados." + slot, 1));
     for (const id of idsDoSlot) {
       const item = itens.find((i) => i.id === id);
       if (!item || item.slot !== slot) throw new SaveInvalido(`equipados.${slot} aponta para item inválido.`);
@@ -151,6 +152,8 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
   });
   const obtidos = lista(o.obtidos, "obtidos", 600).map((c) => chaveDeItem(c, "obtidos"));
   for (const item of itens) if (!obtidos.includes(item.chave)) throw new SaveInvalido("item da mochila fora de obtidos.");
+  // Itens que saíram do catálogo numa versão futura são ignorados no índice, sem invalidar o save.
+  const colecao = [...new Set(lista(o.colecao, "colecao", 2000).filter((c): c is string => typeof c === "string" && !!catalogo[c]))];
 
   const estado: EstadoDaPartida = {
     torre: torre.id,
@@ -172,6 +175,7 @@ export function validarEstado(valor: unknown): EstadoDaPartida {
     registro: lista(o.registro, "registro", 20).map((linha) => texto(linha, "registro", 200)),
     ultimoDerrotado: o.ultimoDerrotado === null ? null : texto(o.ultimoDerrotado, "ultimoDerrotado", 60),
     obtidos,
+    colecao,
     sala: validarSala(o.sala),
     batalha: o.batalha === null ? null : validarBatalha(o.batalha, itens),
   };

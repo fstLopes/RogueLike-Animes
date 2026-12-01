@@ -1,7 +1,9 @@
 // Equipar, retirar e montar a melhor build automaticamente.
 import type { EstadoDaPartida, ItemDoInventario, SlotEquipavel } from "../dominio/tipos.ts";
+import { regras } from "./regras.ts";
 import {
   LIMITE_DE_PASSIVAS,
+  espacosDoSlot,
   SLOTS_DE_ARMADURA,
   atributos,
   dadosDoItem,
@@ -13,20 +15,21 @@ import {
 } from "./consultas.ts";
 import { anotar } from "./registro.ts";
 
-/** Equipa ou retira. Passivas têm 3 espaços; os outros slots, 1. Não funciona em combate. */
+/** Equipa ou retira. Passivas e poderes têm 3 espaços; os outros slots, 1. Não funciona em combate. */
 export function alternarEquipamento(estado: EstadoDaPartida, itemId: number): boolean {
   const item = itemPorId(estado, itemId);
   if (!item || item.slot === "consumivel" || estado.tela === "combate") return false;
   const slot: SlotEquipavel = item.slot;
   const atuais = estado.equipados[slot] ?? [];
+  const espacos = espacosDoSlot(slot);
   if (atuais.includes(itemId)) {
     estado.equipados[slot] = atuais.filter((id) => id !== itemId);
-  } else if (slot === "passiva") {
-    if (atuais.length >= LIMITE_DE_PASSIVAS) {
-      anotar(estado, "Retire uma passiva para liberar um dos 3 espaços.");
+  } else if (espacos > 1) {
+    if (atuais.length >= espacos) {
+      anotar(estado, `Retire ${slot === "poder" ? "um poder" : "uma passiva"} para liberar um dos ${espacos} espaços.`);
       return false;
     }
-    estado.equipados.passiva = [...atuais, itemId];
+    estado.equipados[slot] = [...atuais, itemId];
   } else {
     estado.equipados[slot] = [itemId];
   }
@@ -39,6 +42,13 @@ function valorDaForma(estado: EstadoDaPartida, item: ItemDoInventario): number {
     .filter((f) => maestria(item) >= f.maestriaMinima && estado.nivel >= f.nivelMinimo && energia >= f.custo)
     .map((f) => f.atk + f.def * 0.9 - f.custo * 0.2);
   return Math.max(0, ...valores);
+}
+
+/** Valor das melhores transformações do conjunto (1 nas regras originais, até 2 nas atuais). */
+function valorDasFormas(estado: EstadoDaPartida, conjunto: ItemDoInventario[]): number {
+  const valores = conjunto.map((i) => valorDaForma(estado, i)).sort((a, b) => b - a);
+  if (regras().formasSimultaneas <= 1) return Math.max(0, ...valores);
+  return valores.slice(0, regras().formasSimultaneas).reduce((a, b) => a + b, 0);
 }
 
 /** Pontuação heurística de um item para a build equilibrada (mesmos pesos do original). */
@@ -59,6 +69,7 @@ export function valorDoEquipamento(item: ItemDoInventario): number {
     (e.contra ?? 0) * 0.4 +
     (e.sequencia ? 3 : 0) +
     (e.previsao ? 4 : 0) +
+    (regras().criticoEEsquiva ? (e.critico ?? 0) * 0.45 + (e.esquiva ?? 0) * 0.5 + (e.regeneracao ?? 0) * 1.2 : 0) +
     (e.especial && nivel >= 2 ? 5 : 0)
   );
 }
@@ -81,20 +92,26 @@ export function equiparMelhores(estado: EstadoDaPartida): boolean {
 
   let melhorPontuacao = Number.NEGATIVE_INFINITY;
   let melhorDesempate = -1;
-  for (const poder of [null, ...doSlot("poder")]) {
+  // Regras originais: 1 poder, testando cada um. Regras atuais: os melhores poderes
+  // preenchem os 3 espaços (cada candidato a "principal" + os 2 melhores restantes).
+  const poderes = doSlot("poder").sort((a, b) => valorDoEquipamento(b) + valorDaForma(estado, b) - valorDoEquipamento(a) - valorDaForma(estado, a));
+  const espacos = regras().espacosDePoder;
+  const gruposDePoder: ItemDoInventario[][] =
+    espacos <= 1 ? [[], ...doSlot("poder").map((p) => [p])] : [[], ...poderes.map((p) => [p, ...poderes.filter((o) => o !== p).slice(0, espacos - 1)])];
+  for (const grupo of gruposDePoder) {
     const candidatas = doSlot("passiva").filter((p) => {
       const exige = efeitos(p).exige;
-      return !exige || exige === poder?.chave;
+      return !exige || grupo.some((poder) => poder.chave === exige);
     });
     const comparar = (selecionadas: ItemDoInventario[], inicio: number): void => {
-      const conjunto = poder ? [poder, ...selecionadas] : selecionadas;
+      const conjunto = [...grupo, ...selecionadas];
       const pontuacao =
-        conjunto.reduce((soma, i) => soma + valorDoEquipamento(i), 0) + Math.max(0, ...conjunto.map((i) => valorDaForma(estado, i)));
+        conjunto.reduce((soma, i) => soma + valorDoEquipamento(i), 0) + valorDasFormas(estado, conjunto);
       const desempate = conjunto.filter(equipadoAgora).length + conjunto.length * 0.01;
       if (pontuacao > melhorPontuacao || (pontuacao === melhorPontuacao && desempate > melhorDesempate)) {
         melhorPontuacao = pontuacao;
         melhorDesempate = desempate;
-        montagem.poder = poder ? [poder.id] : [];
+        montagem.poder = grupo.map((p) => p.id);
         montagem.passiva = selecionadas.map((i) => i.id);
       }
       if (selecionadas.length < LIMITE_DE_PASSIVAS) {

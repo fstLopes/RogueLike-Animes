@@ -1,7 +1,8 @@
+import { regras } from "../../motor/regras.ts";
 import { nomesDosAtributos } from "../../dados/andares.ts";
 import { nomesDosSlots, slotsDeEquipamento } from "../../dados/catalogo.ts";
 import type { Atributo, EstadoDaPartida } from "../../dominio/tipos.ts";
-import { atributos, dadosDoItem, equipadosNoSlot } from "../../motor/consultas.ts";
+import { atributos, dadosDoItem, equipadosNoSlot, espacosDoSlot } from "../../motor/consultas.ts";
 import { ganhoDoAtributo } from "../../motor/progressao.ts";
 import type { EstadoDaInterface } from "../estado-da-interface.ts";
 import { arteDoItem, botao, esc } from "../html.ts";
@@ -32,7 +33,7 @@ export function telaDoPerfil(estado: EstadoDaPartida, ui: EstadoDaInterface): st
             `<div class="peca r${dadosDoItem(item).raridade}">${arteDoItem(item.chave)}<strong>${esc(dadosDoItem(item).nome)}</strong></div>`,
         )
         .join("");
-      return `<article class="card slot-perfil${lista.length ? "" : " vazio"}"><small>${nomesDosSlots[slot]}${slot === "passiva" ? " · " + lista.length + "/3" : ""}</small>${pecas || '<span class="soft">Espaço vazio</span>'}</article>`;
+      return `<article class="card slot-perfil${lista.length ? "" : " vazio"}"><small>${nomesDosSlots[slot]}${espacosDoSlot(slot) > 1 ? " · " + lista.length + "/" + espacosDoSlot(slot) : ""}</small>${pecas || '<span class="soft">Espaço vazio</span>'}</article>`;
     })
     .join("");
   const pontos =
@@ -42,6 +43,9 @@ export function telaDoPerfil(estado: EstadoDaPartida, ui: EstadoDaInterface): st
       .map(
         ([chave, rotulo]) =>
           `<article class="card atributo-perfil"><small>${rotulo}</small><strong class="valor">${s[chave]}</strong><small>+${estado.bonus[chave]} por pontos distribuídos</small>` +
+          (chave === "def" && regras().pvPorPontoDeDefesa
+            ? `<small class="extra-defesa">Cada ponto também dá +${regras().pvPorPontoDeDefesa} de vida e +${regras().energiaPorPontoDeDefesa} de energia máximas (${s.pv} PV · ${s.energia} energia).</small>`
+            : "") +
           botao("atributo", chave, "Melhorar +" + ganhoDoAtributo(chave), "button", emCombate || !estado.pontos) +
           `</article>`,
       )

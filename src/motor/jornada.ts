@@ -27,6 +27,7 @@ export function estadoInicial(torre: IdDaTorre = "classica"): EstadoDaPartida {
     registro: [],
     ultimoDerrotado: null,
     obtidos: [],
+    colecao: [],
     sala: {},
     batalha: null,
   };
@@ -48,8 +49,8 @@ export function entrarNaSala(estado: EstadoDaPartida, tipo: TipoDeSala, aleatori
       primeiroGolpe: true,
       defendeuAntes: false,
       combo: 0,
-      forma: null,
-      formaUsada: false,
+      formas: [],
+      formasUsadas: [],
       especiaisUsados: [],
       veu: null,
     };
@@ -88,7 +89,8 @@ function pegar(estado: EstadoDaPartida, chave: string): boolean {
 export function aplicarComando(estado: EstadoDaPartida, comando: Comando, aleatorio: Aleatorio, eventos: EventoDoTurno[]): string | null {
   switch (comando.tipo) {
     case "iniciar": {
-      Object.assign(estado, novaPartida(aleatorio, comando.torre ?? "classica"));
+      // O índice de itens atravessa as jornadas.
+      Object.assign(estado, { ...novaPartida(aleatorio, comando.torre ?? "classica"), colecao: estado.colecao });
       return null;
     }
     case "turno":

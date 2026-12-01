@@ -14,6 +14,7 @@ export function adicionarItem(estado: EstadoDaPartida, chave: string): ItemDoInv
   estado.proximoId += 1;
   estado.itens.push(item);
   estado.obtidos.push(chave);
+  if (!estado.colecao.includes(chave)) estado.colecao.push(chave);
   return item;
 }
 

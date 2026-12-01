@@ -3,6 +3,36 @@
 Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
 rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
 
+## Novidades da v2.3
+
+- **Defesa:** cada ponto de atributo em defesa dá +2 de defesa, +10 de vida máxima
+  e +3 de energia máxima.
+- **Três poderes:** o slot de poder tem 3 espaços (como as passivas). Todas as
+  habilidades, especiais e transformações dos poderes equipados ficam no combate.
+- **Duas transformações ao mesmo tempo:** de itens diferentes (ex.: Selo
+  Amaldiçoado + Modo Sábio); os bônus somam. Cada item transforma uma vez por luta.
+- **Combate em menus:** primeiro a categoria (Atacar, Transformar, Consumível,
+  Especial; Defender fica direto no menu), depois a ação. Esc ou Backspace volta.
+- **Crítico, esquiva e regeneração:** Haki da Observação (15% de esquiva),
+  Sharingan (10% de esquiva), Byakugan (15% de crítico), Mundo Transparente (20%
+  de crítico e 8% de esquiva), Óculos de Atirador e Scouter (crítico), Rokushiki e
+  Teletransporte (esquiva), Células de Regeneração (8 PV por turno), Marca do
+  Caçador e Kaioken x20 (crítico na forma), Ultra Instinto (30% de esquiva na
+  forma). Cada nível de maestria soma +2%. Crítico até 50% (1,5× de dano),
+  esquiva até 40%. As chances aparecem no painel do personagem.
+- **Mochila:** filtros por anime e raridade e ordem por raridade (maior → menor
+  ou o contrário).
+- **Ficha de arma e poder:** lista todas as habilidades (ataque, técnica,
+  especial, transformações e efeitos passivos), se já estão liberadas e como
+  desbloquear (maestria, nível).
+- **Índice de itens** no menu principal: todos os 277 itens, os já obtidos em
+  qualquer jornada revelados e os que faltam como silhuetas, com progresso por
+  anime, filtros e ficha. O índice fica no save (e na conta online) e não zera.
+- **Save v4:** `formas`/`formasUsadas` no combate e `colecao` (índice). Saves
+  antigos migram sozinhos; o índice começa com os itens da jornada salva.
+- As regras novas ficam em `src/motor/regras.ts`. O teste de equivalência roda com
+  as regras originais e confere que o resto do motor ainda bate com o jogo original.
+
 ## Torres de anime (v2.2)
 
 Na tela inicial você escolhe a torre:
@@ -192,8 +222,9 @@ O motor já é isolado do DOM (`src/motor/`), o que facilita esse passo no futur
 ## Saves
 
 - O save fica em `localStorage["torre-do-eclipse:save"]` no formato versionado
-  `{ formato: "torre-do-eclipse", versao: 3, salvoEm, estado }` (o estado guarda a
-  torre da jornada; saves v2 são migrados para a torre clássica).
+  `{ formato: "torre-do-eclipse", versao: 4, salvoEm, estado }` (o estado guarda a
+  torre da jornada, as transformações ativas e o índice de itens; saves v2 e v3
+  são migrados).
 - **Conta e save → Exportar save** baixa um `.json`; **Importar save** aceita esse
   arquivo e também o save do jogo original.
 - Todo save carregado, importado ou vindo do servidor é migrado e validado
@@ -316,7 +347,7 @@ Para expandir:
 Veja o resumo em [`docs/testes.md`](docs/testes.md).
 
 ```bash
-npm run verificar           # tipos + 83 testes
+npm run verificar           # tipos + 96 testes
 npm run api:test            # 34 verificações da API
 npm run build && npm run preview          # e, em outro terminal:
 npm run test:icones         # ícones da recompensa ao perfil e retratos das torres (1440 e 390 px)

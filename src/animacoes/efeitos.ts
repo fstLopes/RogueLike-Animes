@@ -387,7 +387,7 @@ export function reacaoDoHeroi(c: Cena, forca = 1): Promise<void> {
   );
 }
 
-export type TipoDeNumero = "dano" | "forte" | "cura" | "energia" | "bloqueio" | "absorvido" | "esquiva" | "evitado" | "nevoa" | "aviso";
+export type TipoDeNumero = "dano" | "forte" | "critico" | "cura" | "energia" | "bloqueio" | "absorvido" | "esquiva" | "evitado" | "nevoa" | "aviso";
 
 /** Número ou palavra que salta no ponto do impacto. Não precisa ser esperado. */
 export function numero(c: Cena, p: Ponto, texto: string, tipo: TipoDeNumero = "dano", atraso = 0): Promise<void> {

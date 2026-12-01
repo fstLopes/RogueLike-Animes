@@ -25,9 +25,15 @@ async function fluxo(largura: number) {
   await p.getByRole("button", { name: "Torre clássica: iniciar jornada" }).click();
   await p.getByRole("heading", { name: "Marinheiro" }).waitFor();
   await semRolagemHorizontal(p, "combate");
-  const ataque = p.getByRole("button", { name: /^Ataque: Soco/ });
-  assert.ok(await ataque.isVisible(), "ação de ataque com rótulo");
-  assert.ok(await p.getByRole("button", { name: /^Defesa: Defender/ }).isVisible(), "ação de defesa com rótulo");
+  // Menu de combate: categorias primeiro (Atacar, Transformar, Consumível, Especial) e Defender direto.
+  for (const nome of [/^Atacar:/, /^Transformar:/, /^Consumível:/, /^Especial:/, /^Defesa: Defender/]) {
+    assert.ok(await p.getByRole("button", { name: nome }).isVisible(), "menu de combate: " + nome);
+  }
+  await p.getByRole("button", { name: /^Atacar:/ }).click();
+  assert.ok(await p.getByRole("button", { name: /^Ataque: Soco/ }).isVisible(), "ação de ataque com rótulo");
+  assert.equal(await p.evaluate(() => document.activeElement?.getAttribute("data-arg")), "soco", "foco na primeira ação do submenu");
+  await p.getByRole("button", { name: /^Voltar ao menu de combate/ }).click();
+  assert.equal(await p.evaluate(() => document.activeElement?.getAttribute("data-arg")), "atacar", "foco volta para Atacar");
   // O registro fica logo abaixo das ações.
   const yAcoes = (await p.locator(".painel-acoes").boundingBox())!.y;
   const yRegistro = (await p.locator(".log").boundingBox())!.y;
@@ -42,8 +48,15 @@ async function fluxo(largura: number) {
   await p.getByRole("button", { name: /Continuar · Torre clássica/ }).click();
   await p.getByRole("heading", { name: "Marinheiro" }).waitFor();
 
-  // 2. Lutar: socos até vencer (o Marinheiro tem 40 PV).
-  for (let i = 0; i < 12 && (await p.locator('[data-acao="turno"][data-arg="soco"]').count()); i++) {
+  // 2. Lutar: socos até vencer (o Marinheiro tem 40 PV). O combate abre no menu de
+  // categorias; "Atacar" mostra os ataques, e depois do turno volta ao menu.
+  for (let i = 0; i < 12 && (await p.locator('[data-acao="menu-combate"][data-arg="atacar"]').count()); i++) {
+    await p.locator('[data-acao="menu-combate"][data-arg="atacar"]').click();
+    if (i === 0) {
+      await p.keyboard.press("Escape");
+      await p.locator('[data-acao="menu-combate"][data-arg="atacar"]').waitFor();
+      await p.locator('[data-acao="menu-combate"][data-arg="atacar"]').click();
+    }
     await p.locator('[data-acao="turno"][data-arg="soco"]').click();
   }
   await p.getByRole("heading", { name: "Vitória" }).waitFor();

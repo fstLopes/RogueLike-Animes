@@ -56,6 +56,7 @@ async function carregar(pagina: Page, estado: EstadoDaPartida): Promise<void> {
     const app = (globalThis as any).torre;
     app.estado = e;
     app.ui.mochila = app.ui.perfil = app.ui.conta = app.ui.noMenu = false;
+    app.ui.menuDeCombate = "principal";
     app.desenhar();
   }, estado);
 }
@@ -169,7 +170,7 @@ async function principal(): Promise<void> {
     const vapor = await pagina.evaluate(() => getComputedStyle(document.querySelector(".acc-vapor")!).display);
     assert.notEqual(vapor, "none", "o vapor do Gear 2 deve aparecer com a arena parada");
     await pagina.locator(".arena").screenshot({ path: CAPTURAS + "forma-gear2-ativa.png" });
-    const turnos = await pagina.evaluate(() => (globalThis as any).torre.estado.batalha.forma.turnos);
+    const turnos = await pagina.evaluate(() => (globalThis as any).torre.estado.batalha.formas[0]?.turnos);
     for (let i = 0; i < turnos; i++) {
       await pagina.evaluate(() => ((globalThis as any).torre.estado.batalha.pv = 999));
       const ultimo = i === turnos - 1;
@@ -222,6 +223,7 @@ async function principal(): Promise<void> {
   {
     const e = emCombate([{ chave: "mera" }]);
     await carregar(pagina, e);
+    await pagina.locator('[data-acao="menu-combate"][data-arg="atacar"]').click();
     const botao = pagina.locator(`[data-acao="turno"][data-arg="habilidade:${idDoItem(e, "mera")}"]`);
     await botao.evaluate((b) => {
       (b as HTMLElement).click();

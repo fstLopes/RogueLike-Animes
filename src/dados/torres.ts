@@ -121,10 +121,10 @@ export type Papel = "comum" | "subchefe" | "chefe";
  */
 export const ESCALA = {
   pvInicial: 42,
-  pvPorAndar: 8.2,
-  pvQuadratico: 0.025,
+  pvPorAndar: 9.0,
+  pvQuadratico: 0.036,
   ataqueInicial: 8,
-  ataquePorAndar: 0.82,
+  ataquePorAndar: 0.92,
   pesadoSobreAtaque: 2.2,
   papel: {
     comum: { pv: 1, ataque: 1, pesado: 1 },

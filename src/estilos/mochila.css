@@ -311,3 +311,201 @@
     padding: 6px 9px;
   }
 }
+
+/* ---- Filtros e ordem (mochila e índice) ---- */
+.filtros-itens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.filtros-itens label {
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+  flex: 1 1 150px;
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.filtros-itens select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--borda);
+  background: var(--painel-2);
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+}
+.filtros-itens select:focus-visible {
+  outline: 2px solid var(--ouro);
+  outline-offset: 1px;
+}
+.limpar-filtros {
+  min-height: 40px;
+}
+
+/* ---- Habilidades e desbloqueio (ficha) ---- */
+.habilidades-do-item .habilidade {
+  display: grid;
+  gap: 3px;
+  border-left: 3px solid var(--borda);
+}
+.habilidades-do-item .habilidade.liberada {
+  border-left-color: var(--cura);
+}
+.habilidades-do-item .habilidade.bloqueada {
+  border-left-color: #8a5a6c;
+}
+.habilidades-do-item .habilidade.bloqueada strong {
+  color: var(--texto-2);
+}
+.hab-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+}
+.hab-tipo {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+.hab-selo {
+  padding: 1px 8px;
+  border-radius: 99px;
+  border: 1px solid #8a5a6c;
+  color: #ffc2cc;
+}
+.hab-selo.livre {
+  border-color: #2b5a4e;
+  color: var(--cura);
+}
+.habilidades-do-item small {
+  color: var(--texto-2);
+}
+.extra-defesa {
+  color: #9fd8ff;
+}
+
+/* ---- Índice de itens ---- */
+.indice-itens {
+  display: grid;
+  gap: 12px;
+}
+.indice-progresso {
+  height: 8px;
+  margin-top: 6px;
+}
+.indice-obras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.indice-obras li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  background: var(--painel);
+  font-size: 13px;
+}
+.indice-obras .mastery {
+  grid-column: 1 / -1;
+}
+.grade-indice {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+}
+.carta-indice {
+  --rarity: var(--r-comum);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  min-height: 0;
+  padding: 12px 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--rarity) 40%, var(--borda));
+  border-bottom: 3px solid var(--rarity);
+  border-radius: 12px;
+  background: linear-gradient(170deg, var(--painel-2), var(--painel));
+  text-align: center;
+  color: var(--texto);
+  font: inherit;
+}
+button.carta-indice:hover,
+button.carta-indice:focus-visible {
+  border-color: var(--rarity);
+  box-shadow: 0 0 0 1px var(--rarity);
+}
+.carta-indice .indice-arte .item-art {
+  width: 72px;
+  height: 72px;
+  font-size: 30px;
+}
+.carta-indice strong {
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+.carta-indice small {
+  color: var(--texto-2);
+  font-size: 11px;
+}
+.carta-indice .selo-raridade {
+  font-size: 10.5px;
+}
+.carta-indice.faltando .indice-arte {
+  filter: brightness(0) opacity(0.5);
+}
+.carta-indice.faltando strong {
+  color: var(--texto-2);
+  letter-spacing: 0.2em;
+}
+.acoes-menu {
+  display: flex;
+  justify-content: center;
+}
+.botao-indice b {
+  margin-left: 6px;
+  color: var(--ouro);
+}
+.indice-itens .bag-tab[aria-pressed="true"] {
+  border-color: var(--ouro);
+  color: var(--ouro);
+}
+@media (max-width: 520px) {
+  .grade-indice {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.habilidades-do-item .help {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--texto-2);
+}
+.indice-itens .bag-body {
+  display: grid;
+  gap: 12px;
+}
+.indice-outras summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  background: var(--painel);
+  font-size: 13px;
+  color: var(--texto-2);
+}
+.indice-outras[open] summary {
+  margin-bottom: 8px;
+}

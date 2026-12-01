@@ -5,13 +5,25 @@ import { test } from "node:test";
 import type { EventoDoTurno } from "../src/dominio/tipos.ts";
 import { aleatorioComSemente } from "../src/motor/aleatorio.ts";
 import { aplicarComando, estadoInicial } from "../src/motor/jornada.ts";
+import { REGRAS_ORIGINAIS, usarRegras } from "../src/motor/regras.ts";
 import { proximoComando } from "./ajudantes/jogador.ts";
 import { carregarOriginal, projetarNovo, projetarOriginal } from "./ajudantes/original.ts";
 
 const PARTIDAS = 700;
 const PASSOS = 600;
 
-test("o motor novo reproduz o jogo original passo a passo", () => {
+test("com as regras originais, o motor novo reproduz o jogo original passo a passo", () => {
+  // Regras que mudaram depois (vida por defesa, 3 poderes, 2 formas, crítico/esquiva)
+  // ficam desligadas aqui; o resto do motor tem de bater com o original.
+  const anteriores = usarRegras(REGRAS_ORIGINAIS);
+  try {
+    jogarComparando();
+  } finally {
+    usarRegras(anteriores);
+  }
+});
+
+function jogarComparando(): void {
   const cobertura = { andarMaximo: 0, vitorias: 0, formas: new Set<string>(), habilidades: new Set<string>(), comandos: 0 };
   for (let partida = 0; partida < PARTIDAS; partida++) {
     const semente = 1000 + partida;
@@ -51,4 +63,4 @@ test("o motor novo reproduz o jogo original passo a passo", () => {
       `${cobertura.formas.size} formas e ${cobertura.habilidades.size} habilidades exercitadas`,
   );
   assert.ok(cobertura.andarMaximo >= 5, "as partidas de teste precisam passar do primeiro chefe");
-});
+}

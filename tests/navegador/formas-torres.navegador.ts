@@ -31,7 +31,7 @@ for (const item of itensDoArsenal) {
     assert.ok((await p.getAttribute("[data-heroi]", "data-forma-gerada")) !== null, f.id + " sem visual gerado");
     // gasta os turnos até a forma acabar
     for (let i = 0; i < 8; i++) {
-      const ativa = await p.evaluate(() => (globalThis as any).torre.estado.batalha?.forma);
+      const ativa = await p.evaluate(() => (globalThis as any).torre.estado.batalha?.formas.length);
       if (!ativa) break;
       await p.evaluate(() => { const b = (globalThis as any).torre.estado.batalha; b.pv = 999; b.pvInimigo = 99999; });
       await p.evaluate(() => (globalThis as any).torre.comandar({ tipo: "turno", acaoId: "defender" }));

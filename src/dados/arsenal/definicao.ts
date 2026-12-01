@@ -69,7 +69,16 @@ export interface VisualDeForma {
   particula: "faisca" | "brasa" | "fumaca" | "ponto" | "floco" | "folha" | "estilhaco" | "bolha";
 }
 
-export type DefinicaoDeForma = readonly [nome: string, custo: number, atk: number, def: number, maestria: number, nivel: number, visual: VisualDeForma];
+export type DefinicaoDeForma = readonly [
+  nome: string,
+  custo: number,
+  atk: number,
+  def: number,
+  maestria: number,
+  nivel: number,
+  visual: VisualDeForma,
+  extra?: { critico?: number; esquiva?: number },
+];
 
 export interface DefinicaoDeItem {
   chave: string;
@@ -86,6 +95,12 @@ export interface DefinicaoDeItem {
   previsao?: boolean;
   sequencia?: boolean;
   contra?: number;
+  /** Chance (%) de crítico. */
+  critico?: number;
+  /** Chance (%) de esquiva. */
+  esquiva?: number;
+  /** PV por turno. */
+  regeneracao?: number;
   exige?: string;
   cura?: number;
   carga?: number;
@@ -144,9 +159,19 @@ function descrever(d: DefinicaoDeItem): string {
   if (d.previsao) partes.push("Revela a intenção do turno seguinte.");
   if (d.sequencia) partes.push("Acertos seguidos somam +2 de dano, até +6.");
   if (d.contra) partes.push(`+${d.contra} de dano depois de defender.`);
+  if (d.critico) partes.push(`${d.critico}% de chance de crítico (+2% por maestria).`);
+  if (d.esquiva) partes.push(`${d.esquiva}% de chance de esquivar de ataques (+2% por maestria).`);
+  if (d.regeneracao) partes.push(`Recupera ${d.regeneracao} PV ao fim de cada turno.`);
   if (d.cura || d.carga) partes.push(`Recupera ${d.cura ?? 0} PV e ${d.carga ?? 0} de energia.`);
   if (d.especial) partes.push(`${d.especial[0]}: evita uma ação inimiga (maestria II).`);
-  if (d.formas?.length) partes.push("Transformações: " + d.formas.map((f) => f[0]).join(", ") + ".");
+  if (d.formas?.length)
+    partes.push(
+      "Transformações: " +
+        d.formas
+          .map((f) => f[0] + (f[7]?.esquiva ? ` (${f[7].esquiva}% de esquiva)` : f[7]?.critico ? ` (${f[7].critico}% de crítico)` : ""))
+          .join(", ") +
+        ".",
+    );
   return partes.join(" ");
 }
 
@@ -163,7 +188,7 @@ export function montarArsenal(obra: string, definicoes: readonly DefinicaoDeItem
   const m: ArsenalMontado = { itens: [], icones: new Map(), exclusivos: new Set(), acoes: new Map(), formas: new Map() };
   for (const d of definicoes) {
     const efeitos: EfeitosDoItem = {};
-    for (const campo of ["atk", "def", "res", "guarda", "barreira", "contra", "cura", "carga"] as const) {
+    for (const campo of ["atk", "def", "res", "guarda", "barreira", "contra", "critico", "esquiva", "regeneracao", "cura", "carga"] as const) {
       const v = d[campo];
       if (v) efeitos[campo] = v;
     }
@@ -187,10 +212,13 @@ export function montarArsenal(obra: string, definicoes: readonly DefinicaoDeItem
       m.acoes.set(efeitos.especial.id, { cor: d.cor, desenho: "explosao", preparo: 200, tipo: "energia", peso, estilo });
     }
     if (d.formas?.length) {
-      efeitos.formas = d.formas.map(([nome, custo, atk, def, maestriaMinima, nivelMinimo, visual]): Forma => {
+      efeitos.formas = d.formas.map(([nome, custo, atk, def, maestriaMinima, nivelMinimo, visual, extra]): Forma => {
         const id = "forma:" + lesmaDeId(nome);
         m.formas.set(id, { ...visual, cor: d.cor });
-        return { id, nome, custo, atk, def, maestriaMinima, nivelMinimo };
+        const forma: Forma = { id, nome, custo, atk, def, maestriaMinima, nivelMinimo };
+        if (extra?.critico) forma.critico = extra.critico;
+        if (extra?.esquiva) forma.esquiva = extra.esquiva;
+        return forma;
       });
     }
     if (d.slot === "consumivel") m.acoes.set("consumivel:" + d.chave, { cor: d.cor, desenho: "explosao", preparo: 120, tipo: "energia", peso });
