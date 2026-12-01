@@ -151,6 +151,10 @@
   --torre-1: #2f6bff;
   --torre-2: #ffc531;
 }
+[data-torre="jujutsu-kaisen"] {
+  --torre-1: #9d6bff;
+  --torre-2: #3fd0ff;
+}
 
 /* O atributo hidden vence o display das classes (.button, .card…). */
 [hidden] {

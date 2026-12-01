@@ -3,29 +3,9 @@
 // mais forte), o 5º andar é o subchefe e o 10º é o chefe do arco.
 // Os atributos vêm da curva em src/dados/torres.ts; aqui ficam nome, símbolo,
 // drop, história e mecânica especial.
-import type { ArcoDeTorre, DefinicaoDeTorre, InimigoDoArco, Regiao } from "../torres.ts";
-
-function regiao(nome: string, tema: string, evento: string, evento2: string, loja: string, descanso: string): Regiao {
-  return { nome, tema, evento, historias: { evento: evento2, loja, descanso } };
-}
-
-function inimigo(
-  nome: string,
-  simbolo: string,
-  drop: string,
-  chance: number,
-  lugar: string,
-  texto: string,
-  mecanica?: InimigoDoArco["mecanica"],
-): InimigoDoArco {
-  const i: InimigoDoArco = { nome, simbolo, drop, chance, historia: [lugar, texto] };
-  if (mecanica) i.mecanica = mecanica;
-  return i;
-}
-
-const tecnica = (nome: string) => ({ tipo: "tecnica", nome }) as const;
-const esquiva = (aviso: string, mensagem: string, ...tiposQueFalham: ("corte" | "projetil" | "impacto" | "energia" | "fogo" | "sombra")[]) =>
-  ({ tipo: "esquiva", tiposQueFalham, aviso, mensagem }) as const;
+import type { ArcoDeTorre, DefinicaoDeTorre } from "../torres.ts";
+import { esquiva, inimigo, regiao, tecnica } from "./construtores.ts";
+import { jujutsuKaisen } from "./jujutsu-kaisen.ts";
 
 // ---- One Piece -----------------------------------------------------------------
 
@@ -292,4 +272,5 @@ export const arcosDaTorre: readonly DefinicaoDeTorre[] = [
   { id: "naruto", nome: "Torre de Naruto", obra: "Naruto", descricao: "Da ponte de Tazuna à Quarta Guerra: Zabuza, Gaara, Sasuke, Itachi e Madara.", simbolo: "渦", cor: "#ff9a4d", arcos: naruto, forca: { pv: 0.94, ataque: 0.99 } },
   { id: "demon-slayer", nome: "Torre de Demon Slayer", obra: "Demon Slayer", descricao: "Da seleção final ao Castelo Infinito: Kyogai, Rui, Akaza, Gyutaro e Muzan.", simbolo: "滅", cor: "#f3a8ce", arcos: demonSlayer },
   { id: "dragon-ball", nome: "Torre de Dragon Ball", obra: "Dragon Ball", descricao: "Do Exército Red Ribbon a Majin Buu: Piccolo, Vegeta, Freeza, Cell e Buu.", simbolo: "★", cor: "#ffc779", arcos: dragonBall, forca: { pv: 1.1, ataque: 1.08 } },
+  { id: "jujutsu-kaisen", nome: "Torre de Jujutsu Kaisen", obra: "Jujutsu Kaisen", descricao: "Do Ventre Amaldiçoado ao Jogo do Abate: Mahito, Hanami, Toji, Kenjaku e Sukuna.", simbolo: "呪", cor: "#b18cff", arcos: jujutsuKaisen, forca: { pv: 1.14, ataque: 1.1 } },
 ];

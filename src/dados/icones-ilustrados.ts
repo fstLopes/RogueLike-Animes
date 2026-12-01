@@ -1,5 +1,5 @@
 import type { IdDaTorre } from "../dominio/tipos.ts";
-import { torres } from "./torres.ts";
+import { idsDasTorres, torres } from "./torres.ts";
 
 const itensIlustrados: ReadonlySet<string> = new Set([
   "db_agua_karin",
@@ -108,6 +108,46 @@ const itensIlustrados: ReadonlySet<string> = new Set([
   "ds_uniforme",
   "ds_waraji",
   "ds_yoriichi",
+  "jk_boogie",
+  "jk_botas_kyoto",
+  "jk_caes",
+  "jk_cafe",
+  "jk_calca_toji",
+  "jk_calca_uniforme",
+  "jk_corrente",
+  "jk_cutelo_nanami",
+  "jk_dedo_sukuna",
+  "jk_divergente",
+  "jk_energia",
+  "jk_espada_exterminio",
+  "jk_espada_okkotsu",
+  "jk_faca",
+  "jk_fala",
+  "jk_flores",
+  "jk_ilimitado",
+  "jk_katana_miwa",
+  "jk_kikufuku",
+  "jk_kokusen",
+  "jk_lanca",
+  "jk_manipulacao",
+  "jk_martelo",
+  "jk_oculos_maki",
+  "jk_onigiri",
+  "jk_reino_prisao",
+  "jk_ressonancia",
+  "jk_restricao",
+  "jk_reversa",
+  "jk_revolver",
+  "jk_sangue",
+  "jk_santuario",
+  "jk_shoko",
+  "jk_tenis",
+  "jk_terno_nanami",
+  "jk_transfiguracao",
+  "jk_uniforme",
+  "jk_vassoura",
+  "jk_venda",
+  "jk_vulcao",
   "nt_amaterasu",
   "nt_areia",
   "nt_bandana",
@@ -235,7 +275,8 @@ let retratosPorNome: Map<string, string> | null = null;
 function retratoPorNome(nome: string): string | undefined {
   if (!retratosPorNome) {
     retratosPorNome = new Map();
-    for (const id of ["one-piece", "naruto", "demon-slayer", "dragon-ball"] as const) {
+    for (const id of idsDasTorres) {
+      if (id === "classica") continue;
       for (const andar of torres[id].andares) {
         const caminho = retratoDoAndar(id, andar.numero);
         if (caminho && !retratosPorNome.has(andar.inimigo.nome)) retratosPorNome.set(andar.inimigo.nome, caminho);

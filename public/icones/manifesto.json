@@ -1767,6 +1767,366 @@
       "slot": "consumivel",
       "raridade": 3,
       "arquivo": "itens/db_agua_ultra.webp"
+    },
+    "jk_faca": {
+      "chave": "jk_faca",
+      "nome": "Faca Amaldiçoada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/jk_faca.webp",
+      "provisorio": true
+    },
+    "jk_martelo": {
+      "chave": "jk_martelo",
+      "nome": "Martelo e Pregos de Nobara",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/jk_martelo.webp",
+      "provisorio": true
+    },
+    "jk_revolver": {
+      "chave": "jk_revolver",
+      "nome": "Revólver de Mai",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/jk_revolver.webp",
+      "provisorio": true
+    },
+    "jk_vassoura": {
+      "chave": "jk_vassoura",
+      "nome": "Vassoura de Momo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jk_vassoura.webp",
+      "provisorio": true
+    },
+    "jk_katana_miwa": {
+      "chave": "jk_katana_miwa",
+      "nome": "Katana de Kasumi Miwa",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jk_katana_miwa.webp",
+      "provisorio": true
+    },
+    "jk_cutelo_nanami": {
+      "chave": "jk_cutelo_nanami",
+      "nome": "Cutelo de Nanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jk_cutelo_nanami.webp",
+      "provisorio": true
+    },
+    "jk_espada_okkotsu": {
+      "chave": "jk_espada_okkotsu",
+      "nome": "Katana de Yuta",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/jk_espada_okkotsu.webp",
+      "provisorio": true
+    },
+    "jk_corrente": {
+      "chave": "jk_corrente",
+      "nome": "Corrente dos Mil Metros",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/jk_corrente.webp",
+      "provisorio": true
+    },
+    "jk_lanca": {
+      "chave": "jk_lanca",
+      "nome": "Lança Invertida do Céu",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/jk_lanca.webp",
+      "provisorio": true
+    },
+    "jk_espada_exterminio": {
+      "chave": "jk_espada_exterminio",
+      "nome": "Espada de Extermínio",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/jk_espada_exterminio.webp",
+      "provisorio": true
+    },
+    "jk_divergente": {
+      "chave": "jk_divergente",
+      "nome": "Punho Divergente",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/jk_divergente.webp",
+      "provisorio": true
+    },
+    "jk_caes": {
+      "chave": "jk_caes",
+      "nome": "Dez Sombras: Cães Divinos",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/jk_caes.webp",
+      "provisorio": true
+    },
+    "jk_ressonancia": {
+      "chave": "jk_ressonancia",
+      "nome": "Ressonância",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_ressonancia.webp",
+      "provisorio": true
+    },
+    "jk_fala": {
+      "chave": "jk_fala",
+      "nome": "Fala Amaldiçoada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_fala.webp",
+      "provisorio": true
+    },
+    "jk_boogie": {
+      "chave": "jk_boogie",
+      "nome": "Boogie Woogie",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_boogie.webp",
+      "provisorio": true
+    },
+    "jk_sangue": {
+      "chave": "jk_sangue",
+      "nome": "Manipulação de Sangue",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_sangue.webp",
+      "provisorio": true
+    },
+    "jk_transfiguracao": {
+      "chave": "jk_transfiguracao",
+      "nome": "Transfiguração Ociosa",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_transfiguracao.webp",
+      "provisorio": true
+    },
+    "jk_flores": {
+      "chave": "jk_flores",
+      "nome": "Botões de Hanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_flores.webp",
+      "provisorio": true
+    },
+    "jk_vulcao": {
+      "chave": "jk_vulcao",
+      "nome": "Vulcão de Jogo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_vulcao.webp",
+      "provisorio": true
+    },
+    "jk_manipulacao": {
+      "chave": "jk_manipulacao",
+      "nome": "Manipulação de Maldições",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_manipulacao.webp",
+      "provisorio": true
+    },
+    "jk_ilimitado": {
+      "chave": "jk_ilimitado",
+      "nome": "Técnica Ilimitada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/jk_ilimitado.webp",
+      "provisorio": true
+    },
+    "jk_santuario": {
+      "chave": "jk_santuario",
+      "nome": "Santuário Malevolente",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/jk_santuario.webp",
+      "provisorio": true
+    },
+    "jk_energia": {
+      "chave": "jk_energia",
+      "nome": "Energia Amaldiçoada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/jk_energia.webp",
+      "provisorio": true
+    },
+    "jk_restricao": {
+      "chave": "jk_restricao",
+      "nome": "Restrição Celestial",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/jk_restricao.webp",
+      "provisorio": true
+    },
+    "jk_reversa": {
+      "chave": "jk_reversa",
+      "nome": "Técnica Amaldiçoada Reversa",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/jk_reversa.webp",
+      "provisorio": true
+    },
+    "jk_kokusen": {
+      "chave": "jk_kokusen",
+      "nome": "Raio Negro",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/jk_kokusen.webp",
+      "provisorio": true
+    },
+    "jk_dedo_sukuna": {
+      "chave": "jk_dedo_sukuna",
+      "nome": "Dedo de Sukuna",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/jk_dedo_sukuna.webp",
+      "provisorio": true
+    },
+    "jk_reino_prisao": {
+      "chave": "jk_reino_prisao",
+      "nome": "Reino da Prisão",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/jk_reino_prisao.webp",
+      "provisorio": true
+    },
+    "jk_oculos_maki": {
+      "chave": "jk_oculos_maki",
+      "nome": "Óculos de Maki",
+      "obra": "Jujutsu Kaisen",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/jk_oculos_maki.webp",
+      "provisorio": true
+    },
+    "jk_venda": {
+      "chave": "jk_venda",
+      "nome": "Venda de Gojo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/jk_venda.webp",
+      "provisorio": true
+    },
+    "jk_uniforme": {
+      "chave": "jk_uniforme",
+      "nome": "Uniforme da Escola Jujutsu",
+      "obra": "Jujutsu Kaisen",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/jk_uniforme.webp",
+      "provisorio": true
+    },
+    "jk_terno_nanami": {
+      "chave": "jk_terno_nanami",
+      "nome": "Terno de Nanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/jk_terno_nanami.webp",
+      "provisorio": true
+    },
+    "jk_calca_uniforme": {
+      "chave": "jk_calca_uniforme",
+      "nome": "Calça do Uniforme",
+      "obra": "Jujutsu Kaisen",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/jk_calca_uniforme.webp",
+      "provisorio": true
+    },
+    "jk_calca_toji": {
+      "chave": "jk_calca_toji",
+      "nome": "Calça de Toji",
+      "obra": "Jujutsu Kaisen",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/jk_calca_toji.webp",
+      "provisorio": true
+    },
+    "jk_tenis": {
+      "chave": "jk_tenis",
+      "nome": "Tênis de Yuji",
+      "obra": "Jujutsu Kaisen",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/jk_tenis.webp",
+      "provisorio": true
+    },
+    "jk_botas_kyoto": {
+      "chave": "jk_botas_kyoto",
+      "nome": "Botas da Escola de Kyoto",
+      "obra": "Jujutsu Kaisen",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/jk_botas_kyoto.webp",
+      "provisorio": true
+    },
+    "jk_onigiri": {
+      "chave": "jk_onigiri",
+      "nome": "Onigiri de Salmão",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/jk_onigiri.webp",
+      "provisorio": true
+    },
+    "jk_cafe": {
+      "chave": "jk_cafe",
+      "nome": "Café de Nanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/jk_cafe.webp",
+      "provisorio": true
+    },
+    "jk_kikufuku": {
+      "chave": "jk_kikufuku",
+      "nome": "Kikufuku de Gojo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/jk_kikufuku.webp",
+      "provisorio": true
+    },
+    "jk_shoko": {
+      "chave": "jk_shoko",
+      "nome": "Cura de Shoko",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/jk_shoko.webp",
+      "provisorio": true
     }
   },
   "inimigos": [
@@ -3169,6 +3529,386 @@
       ],
       "papel": "chefe",
       "arquivo": "inimigos/dragon-ball/50.webp"
+    },
+    {
+      "nome": "Maldição de Grau 4",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/01.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Maldição de Sugisawa",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/02.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Maldição do Dedo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/03.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Junpei Yoshino",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/04.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Útero Amaldiçoado",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/05.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Mahito",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/10.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Mai Zen'in",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/11.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Momo Nishimiya",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/12.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Noritoshi Kamo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/13.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Mechamaru",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/14.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Aoi Todo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/15.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Hanami",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/20.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Bayer do Grupo Q",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/21.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Kokun",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/22.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Dragão Arco-Íris",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/23.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Assassino da Recompensa",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/24.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Suguru Geto",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/25.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Toji Fushiguro",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/30.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Haruta Shigemo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/31.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Dagon",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/32.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Choso",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/33.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Jogo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/34.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Mahoraga",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/35.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Kenjaku",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/40.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Reggie Star",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/41.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Hajime Kashimo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/42.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Hiromi Higuruma",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/43.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Takako Uro",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/44.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Yorozu",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/45.webp",
+      "provisorio": true
+    },
+    {
+      "nome": "Ryomen Sukuna",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/50.webp",
+      "provisorio": true
     }
   ]
 }

@@ -2,7 +2,7 @@
 // qualquer jornada revelados e os que faltam como silhuetas.
 import { catalogo, nomesDosSlots, raridades } from "../../dados/catalogo.ts";
 import { itensSoDasTorres } from "../../dados/arsenal/index.ts";
-import { origensDoDrop } from "../../dados/torres.ts";
+import { obrasDasTorres, origensDoDrop } from "../../dados/torres.ts";
 import type { EstadoDaPartida } from "../../dominio/tipos.ts";
 import { precoNaLoja } from "../../motor/consultas.ts";
 import type { EstadoDaInterface } from "../estado-da-interface.ts";
@@ -47,8 +47,8 @@ export function telaDoIndice(estado: EstadoDaPartida, ui: EstadoDaInterface, abe
     const daObra = todas.filter((c) => catalogo[c]?.obra === obra);
     return { obra, total: daObra.length, obtidos: daObra.filter((c) => obtidos.has(c)).length };
   });
-  // As quatro obras das torres em destaque; as outras ficam num bloco que abre.
-  const principais = ["One Piece", "Naruto", "Demon Slayer", "Dragon Ball"];
+  // As obras com torre própria em destaque; as outras ficam num bloco que abre.
+  const principais = obrasDasTorres;
   const destaques = porObra.filter((o) => principais.includes(o.obra)).sort((a, b) => principais.indexOf(a.obra) - principais.indexOf(b.obra));
   const outras = porObra.filter((o) => !principais.includes(o.obra));
   const outrasObtidas = outras.reduce((soma, o) => soma + o.obtidos, 0);

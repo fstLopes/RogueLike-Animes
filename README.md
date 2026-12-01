@@ -1,7 +1,7 @@
 # Torre do Eclipse
 
-Roguelike de navegador com combate por turnos: cinco torres (220 andares no total),
-rotas, eventos, lojas, descanso, maestria de itens, transformações e 277 itens.
+Roguelike de navegador com combate por turnos: seis torres (270 andares no total),
+rotas, eventos, lojas, descanso, maestria de itens, transformações e 317 itens.
 
 **[Jogue no navegador](https://fstlopes.github.io/RogueLike-Animes/)**
 
@@ -15,6 +15,21 @@ npm run dev
 ```
 
 Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requisitos](#requisitos) para ver as versões e dependências.
+
+## Torres novas
+
+| Torre | Arcos (chefe de cada um) | Itens |
+|---|---|---|
+| **Jujutsu Kaisen** | Ventre Amaldiçoado (Mahito) · Intercâmbio de Kyoto (Hanami) · Inventário Oculto (Toji) · Incidente de Shibuya (Kenjaku) · Jogo do Abate (Sukuna) | 40 novos + Nuvem Brincalhona |
+
+- Mesma estrutura das outras torres de anime: 50 andares, 5 arcos, subchefe no 5º e
+  chefe no 10º andar de cada arco, nível máximo 30.
+- Os itens que a obra já tinha na torre clássica continuam com as mesmas chaves e
+  agora também contam para o "Mestre de …" e para a barra da obra no índice.
+- Transformações novas: Receptáculo de Sukuna e Rei das Maldições (Dedo de Sukuna).
+- **Ícones provisórios:** os itens e retratos das torres novas são emblemas gerados
+  por `ferramentas/icones/provisorios.ts` (marcados com `"provisorio": true` no
+  manifesto). Para trocar por uma ilustração, sobrescreva o `.webp` com o mesmo nome.
 
 ## Ajustes de equilíbrio
 
@@ -83,7 +98,7 @@ IDs de itens, regras de combate e saves não mudaram.
 - **Ficha de arma e poder:** lista todas as habilidades (ataque, técnica,
   especial, transformações e efeitos passivos), se já estão liberadas e como
   desbloquear (maestria, nível).
-- **Índice de itens** no menu principal: todos os 277 itens, os já obtidos em
+- **Índice de itens** no menu principal: todos os itens, os já obtidos em
   qualquer jornada revelados e os que faltam como silhuetas, com progresso por
   anime, filtros e ficha. O índice fica no save (e na conta online) e não zera.
 - **Save v4:** `formas`/`formasUsadas` no combate e `colecao` (índice). Saves
@@ -119,7 +134,7 @@ Na tela inicial você escolhe a torre:
 
 ### Ícones e retratos
 
-- `public/icones/` tem 221 ícones de itens e 120 retratos de inimigos (WebP,
+- `public/icones/` tem 261 ícones de itens e 150 retratos de inimigos (WebP,
   176 × 176), listados em `public/icones/manifesto.json`. `public/icones/index.html`
   é uma galeria para conferir tudo no navegador. Veja `docs/icones-v2.2.md`.
 - Os ícones aparecem nas recompensas, na mochila, na ficha, no perfil e nos botões
@@ -324,7 +339,7 @@ torre-do-eclipse/
 ├── src/
 │   ├── main.ts                 ponto de entrada
 │   ├── dominio/tipos.ts        Item, Inimigo, AcaoDeCombate, ResultadoDoTurno, EstadoDaPartida…
-│   ├── dados/                  catálogo, torres (torres.ts + torres/conteudo.ts), arsenal das torres de anime, textos
+│   ├── dados/                  catálogo, torres (torres.ts + torres/conteudo.ts e um arquivo por torre nova), arsenal das torres de anime, textos
 │   ├── motor/                  regras sem DOM
 │   │   ├── combate.ts          turnos, dano, energia, formas, vitória e derrota → eventos
 │   │   ├── jornada.ts          salas, rotas, loja, evento, descanso e despachante de comandos
