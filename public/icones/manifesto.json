@@ -2800,22 +2800,6 @@
       "raridade": 3,
       "arquivo": "itens/at_anti_pessoal.webp"
     },
-    "at_martelo": {
-      "chave": "at_martelo",
-      "nome": "Martelo de Cristal",
-      "obra": "Attack on Titan",
-      "slot": "arma",
-      "raridade": 4,
-      "arquivo": "itens/at_martelo.webp"
-    },
-    "at_giro": {
-      "chave": "at_giro",
-      "nome": "Ataque Giratório",
-      "obra": "Attack on Titan",
-      "slot": "poder",
-      "raridade": 1,
-      "arquivo": "itens/at_giro.webp"
-    },
     "at_sinalizador": {
       "chave": "at_sinalizador",
       "nome": "Sinalizador de Fumaça",
@@ -2823,14 +2807,6 @@
       "slot": "poder",
       "raridade": 1,
       "arquivo": "itens/at_sinalizador.webp"
-    },
-    "at_plano_armin": {
-      "chave": "at_plano_armin",
-      "nome": "Plano de Armin",
-      "obra": "Attack on Titan",
-      "slot": "poder",
-      "raridade": 2,
-      "arquivo": "itens/at_plano_armin.webp"
     },
     "at_titan_carroca": {
       "chave": "at_titan_carroca",
@@ -2896,6 +2872,14 @@
       "raridade": 4,
       "arquivo": "itens/at_titan_bestial.webp"
     },
+    "at_titan_martelo": {
+      "chave": "at_titan_martelo",
+      "nome": "Titã Martelo de Guerra",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/at_titan_martelo.webp"
+    },
     "at_titan_fundador": {
       "chave": "at_titan_fundador",
       "nome": "Titã Fundador",
@@ -2916,7 +2900,7 @@
       "chave": "at_manobra",
       "nome": "Equipamento de Manobra 3D",
       "obra": "Attack on Titan",
-      "slot": "passiva",
+      "slot": "arma",
       "raridade": 2,
       "arquivo": "itens/at_manobra.webp"
     },

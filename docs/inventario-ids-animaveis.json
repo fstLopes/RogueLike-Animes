@@ -19,10 +19,10 @@
   "count": {
     "basic": 2,
     "weapon": 105,
-    "power": 144,
+    "power": 143,
     "special": 43,
     "weapon_skill": 55,
-    "form": 51,
+    "form": 52,
     "consumable": 37,
     "enemy": 948,
     "reveal": 2
@@ -4394,36 +4394,6 @@
       "animationId": "habilidade:at_anti_pessoal"
     },
     {
-      "id": "weapon.at_martelo.basic",
-      "category": "weapon",
-      "name": "Martelo de Cristal",
-      "trigger": "Ação resolvida",
-      "catalogKey": "at_martelo",
-      "item": "Martelo de Cristal",
-      "damageType": "impact",
-      "animationId": "golpe:at_martelo"
-    },
-    {
-      "id": "weapon.at_martelo.lanca_de_cristal",
-      "category": "weapon_skill",
-      "name": "Lança de Cristal",
-      "trigger": "Ação resolvida",
-      "catalogKey": "at_martelo",
-      "item": "Martelo de Cristal",
-      "damageType": "cut",
-      "animationId": "habilidade:at_martelo"
-    },
-    {
-      "id": "power.at_giro.ataque_giratorio",
-      "category": "power",
-      "name": "Ataque Giratório",
-      "trigger": "Ação resolvida",
-      "catalogKey": "at_giro",
-      "item": "Ataque Giratório",
-      "damageType": "cut",
-      "animationId": "habilidade:at_giro"
-    },
-    {
       "id": "power.at_sinalizador.disparo_de_sinalizador",
       "category": "power",
       "name": "Disparo de Sinalizador",
@@ -4441,16 +4411,6 @@
       "catalogKey": "at_sinalizador",
       "item": "Sinalizador de Fumaça",
       "animationId": "especial:at_sinalizador"
-    },
-    {
-      "id": "power.at_plano_armin.plano_arriscado",
-      "category": "power",
-      "name": "Plano Arriscado",
-      "trigger": "Ação resolvida",
-      "catalogKey": "at_plano_armin",
-      "item": "Plano de Armin",
-      "damageType": "fire",
-      "animationId": "habilidade:at_plano_armin"
     },
     {
       "id": "power.at_titan_carroca.canhao_nas_costas",
@@ -4640,6 +4600,45 @@
       "catalogKey": "at_remedio_hange",
       "item": "Remédio Experimental de Hange",
       "animationId": "consumivel:at_remedio_hange"
+    },
+    {
+      "id": "weapon.at_manobra.basic",
+      "category": "weapon",
+      "name": "Equipamento de Manobra 3D",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_manobra",
+      "item": "Equipamento de Manobra 3D",
+      "damageType": "cut",
+      "animationId": "golpe:at_manobra"
+    },
+    {
+      "id": "weapon.at_manobra.ataque_giratorio",
+      "category": "weapon_skill",
+      "name": "Ataque Giratório",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_manobra",
+      "item": "Equipamento de Manobra 3D",
+      "damageType": "cut",
+      "animationId": "habilidade:at_manobra"
+    },
+    {
+      "id": "power.at_titan_martelo.lanca_de_cristal",
+      "category": "power",
+      "name": "Lança de Cristal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "at_titan_martelo",
+      "item": "Titã Martelo de Guerra",
+      "damageType": "cut",
+      "animationId": "habilidade:at_titan_martelo"
+    },
+    {
+      "id": "form.at_titan_martelo.tita_martelo_de_guerra",
+      "category": "form",
+      "name": "Titã Martelo de Guerra",
+      "trigger": "Forma ativada",
+      "catalogKey": "at_titan_martelo",
+      "item": "Titã Martelo de Guerra",
+      "animationId": "forma:tita-martelo-de-guerra"
     },
     {
       "id": "enemy.one_piece.01_alvida.basic",

@@ -20,7 +20,7 @@ const manifesto = JSON.parse(readFileSync(new URL("icones/manifesto.json", PUBLI
 
 test("cada ícone do manifesto existe e pertence ao item certo do catálogo", () => {
   const itens = Object.values(manifesto.itens);
-  assert.equal(itens.length, 381);
+  assert.equal(itens.length, 379);
   for (const m of itens) {
     const item = catalogo[m.chave];
     assert.ok(item, m.chave);
