@@ -9,13 +9,17 @@
 //
 // Versão 4: até duas transformações ao mesmo tempo e o índice de itens (`colecao`).
 //
-// Para criar a versão 5: aumente VERSAO_ATUAL, escreva `migrarV4ParaV5` e registre em `migracoes`.
+// Versão 5: arsenal de Attack on Titan revisto. O Equipamento de Manobra 3D virou arma
+// (com o Ataque Giratório), o Martelo de Cristal virou o poder Titã Martelo de Guerra
+// e o Ataque Giratório (poder) e o Plano de Armin saíram do catálogo.
+//
+// Para criar a versão 6: aumente VERSAO_ATUAL, escreva `migrarV5ParaV6` e registre em `migracoes`.
 import { catalogo } from "../dados/catalogo.ts";
 import type { EstadoDaPartida, FormaAtiva, Slot, Tela, TipoDeSala } from "../dominio/tipos.ts";
 import { SaveInvalido } from "./validacao.ts";
 
 export const FORMATO = "torre-do-eclipse";
-export const VERSAO_ATUAL = 4;
+export const VERSAO_ATUAL = 5;
 
 export interface ArquivoDeSave {
   formato: typeof FORMATO;
@@ -141,11 +145,73 @@ export function migrarV1(antigo: Objeto): EstadoDaPartida {
 const migracoes: Record<number, (estado: unknown) => unknown> = {
   2: (estado) => migrarV2ParaV3(estado),
   3: (estado) => migrarV3ParaV4(estado),
+  4: (estado) => migrarV4ParaV5(estado),
 };
 
 function equipadosV1(antigo: Objeto): number[] {
   const e = (antigo.equipped ?? {}) as Record<string, unknown>;
   return Object.values(e).flatMap((v) => (Array.isArray(v) ? v : v == null ? [] : [v])).filter((v): v is number => typeof v === "number");
+}
+
+/** Itens que mudaram de chave ou de slot na v5; `null` = saiu do catálogo. */
+const MUDANCAS_V5: Record<string, { chave: string; slot: Slot } | null> = {
+  at_manobra: { chave: "at_manobra", slot: "arma" },
+  at_martelo: { chave: "at_titan_martelo", slot: "poder" },
+  at_giro: null,
+  at_plano_armin: null,
+};
+
+/**
+ * v4 → v5: aplica MUDANCAS_V5. Itens removidos somem da mochila e das listas; itens
+ * que trocaram de slot continuam na mochila, mas saem do equipamento (o jogador
+ * equipa de novo no slot novo).
+ */
+export function migrarV4ParaV5(estado: unknown): unknown {
+  if (!estado || typeof estado !== "object" || Array.isArray(estado)) return estado;
+  const e = { ...(estado as Objeto) };
+  const trocar = (chave: unknown): unknown => {
+    if (typeof chave !== "string" || !Object.hasOwn(MUDANCAS_V5, chave)) return chave;
+    return MUDANCAS_V5[chave]?.chave ?? null;
+  };
+  const trocarLista = (valor: unknown): unknown =>
+    Array.isArray(valor) ? [...new Set(valor.map(trocar).filter((c) => c !== null))] : valor;
+
+  const tirarDoEquipamento = new Set<unknown>();
+  if (Array.isArray(e.itens)) {
+    e.itens = e.itens.flatMap((valor: unknown) => {
+      if (!valor || typeof valor !== "object") return [valor];
+      const item = valor as Objeto;
+      if (typeof item.chave !== "string" || !Object.hasOwn(MUDANCAS_V5, item.chave)) return [item];
+      tirarDoEquipamento.add(item.id);
+      const destino = MUDANCAS_V5[item.chave];
+      return destino ? [{ ...item, chave: destino.chave, slot: destino.slot }] : [];
+    });
+  }
+  const restantes = new Set(Array.isArray(e.itens) ? e.itens.map((i: Objeto) => i?.id) : []);
+  if (e.equipados && typeof e.equipados === "object" && !Array.isArray(e.equipados)) {
+    e.equipados = Object.fromEntries(
+      Object.entries(e.equipados as Objeto).map(([slot, ids]) => [slot, Array.isArray(ids) ? ids.filter((id) => !tirarDoEquipamento.has(id)) : ids]),
+    );
+  }
+  e.obtidos = trocarLista(e.obtidos);
+  e.colecao = trocarLista(e.colecao);
+  if (e.sala && typeof e.sala === "object" && !Array.isArray(e.sala)) {
+    const sala = { ...(e.sala as Objeto) };
+    if (Array.isArray(sala.itens)) sala.itens = trocarLista(sala.itens);
+    if (sala.drop !== undefined && sala.drop !== null) sala.drop = trocar(sala.drop);
+    e.sala = sala;
+  }
+  const b = e.batalha as Objeto | null | undefined;
+  if (b && typeof b === "object" && !Array.isArray(b)) {
+    const existe = (id: unknown) => restantes.has(id);
+    e.batalha = {
+      ...b,
+      pratica: b.pratica && typeof b.pratica === "object" ? Object.fromEntries(Object.entries(b.pratica as Objeto).filter(([id]) => existe(Number(id)))) : b.pratica,
+      formasUsadas: Array.isArray(b.formasUsadas) ? b.formasUsadas.filter(existe) : b.formasUsadas,
+      especiaisUsados: Array.isArray(b.especiaisUsados) ? b.especiaisUsados.filter(existe) : b.especiaisUsados,
+    };
+  }
+  return e;
 }
 
 /**

@@ -164,6 +164,41 @@ describe("formato versionado, importação e exportação", () => {
     assert.equal(importarSave(JSON.stringify(negativo)).ok, false);
   });
 
+  test("v4 → v5: arsenal revisto de Attack on Titan carrega sem perder a jornada", () => {
+    const base = estadoInicial("attack-on-titan");
+    const estado = {
+      ...base,
+      tela: "rota",
+      proximoId: 6,
+      itens: [
+        { id: 1, chave: "at_manobra", slot: "passiva", xp: 3, melhoria: 1 },
+        { id: 2, chave: "at_martelo", slot: "arma", xp: 0, melhoria: 0 },
+        { id: 3, chave: "at_giro", slot: "poder", xp: 0, melhoria: 0 },
+        { id: 4, chave: "at_plano_armin", slot: "poder", xp: 0, melhoria: 0 },
+        { id: 5, chave: "at_lamina", slot: "arma", xp: 0, melhoria: 0 },
+      ],
+      equipados: { passiva: [1], arma: [2], poder: [3, 4] },
+      obtidos: ["at_manobra", "at_martelo", "at_giro", "at_plano_armin", "at_lamina"],
+      colecao: ["at_manobra", "at_martelo", "at_giro", "at_plano_armin", "at_lamina"],
+      sala: { itens: ["at_giro", "at_lamina"], drop: "at_martelo" },
+    };
+    const lido = importarSave(JSON.stringify({ formato: "torre-do-eclipse", versao: 4, salvoEm: "", estado }));
+    assert.equal(lido.ok, true);
+    if (!lido.ok) return;
+    assert.deepEqual(
+      lido.estado.itens.map((i) => [i.id, i.chave, i.slot, i.xp, i.melhoria]),
+      [
+        [1, "at_manobra", "arma", 3, 1],
+        [2, "at_titan_martelo", "poder", 0, 0],
+        [5, "at_lamina", "arma", 0, 0],
+      ],
+    );
+    assert.deepEqual(lido.estado.equipados, { passiva: [], arma: [], poder: [] });
+    assert.deepEqual(lido.estado.obtidos, ["at_manobra", "at_titan_martelo", "at_lamina"]);
+    assert.deepEqual(lido.estado.colecao, ["at_manobra", "at_titan_martelo", "at_lamina"]);
+    assert.deepEqual(lido.estado.sala, { itens: ["at_lamina"], drop: "at_titan_martelo" });
+  });
+
   test("save local corrompido não derruba o jogo", () => {
     disco.setItem(CHAVE_DO_SAVE, "não é json");
     const carga = carregarLocal();

@@ -32,7 +32,7 @@ export const attackOnTitan: ArcoDeTorre[] = [
     comuns: [
       inimigo("Esquadrão Anti-Pessoal", "銃", "at_anti_pessoal", 0.15, "Telhados de Trost", "Soldados de Kenny com escopetas no equipamento de manobra."),
       inimigo("Policial Militar", "憲", "at_cintos", 0.2, "Distrito de Stohess", "A Polícia Militar tem ordem de prender a Tropa de Exploração."),
-      inimigo("Djel Sannes", "拷", "at_plano_armin", 0.2, "Porão da Polícia", "O interrogador jura que tudo foi pela paz das muralhas."),
+      inimigo("Djel Sannes", "拷", "at_sinalizador", 0.2, "Porão da Polícia", "O interrogador jura que tudo foi pela paz das muralhas."),
       inimigo("Traute Carven", "影", "at_lamina_mikasa", 0.2, "Floresta de Orvud", "A vice de Kenny ataca de cima, sem fazer barulho."),
     ],
     subchefe: inimigo("Kenny Ackerman", "鬼", "at_escopeta_kenny", 0.7, "Bar de Trost", "O Estripador sorri e carrega as escopetas.", tecnica("Rajada de Escopeta")),
@@ -59,7 +59,7 @@ export const attackOnTitan: ArcoDeTorre[] = [
       inimigo("Titã da Muralha", "壁", "at_lanca_trovao", 0.15, "Planície de Paradis", "Um dos milhões de colossais que saíram das muralhas."),
       inimigo("Yelena", "黄", "at_botas_levi", 0.2, "Floresta de Paradis", "A seguidora de Zeke sorri e aponta a arma."),
     ],
-    subchefe: inimigo("Titã Martelo de Guerra", "槌", "at_martelo", 0.7, "Praça do festival", "Armas de cristal brotam do chão.", tecnica("Lança de Cristal")),
+    subchefe: inimigo("Titã Martelo de Guerra", "槌", "at_titan_martelo", 0.7, "Praça do festival", "Armas de cristal brotam do chão.", tecnica("Lança de Cristal")),
     chefe: inimigo("Titã Fundador", "始", "at_titan_fundador", 1, "Caminhos", "Eren avança à frente de todos os titãs da muralha.", tecnica("O Estrondo")),
     treino: [2, "at_coordenada"],
   },
