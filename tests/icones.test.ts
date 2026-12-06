@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { itensDoArsenal } from "../src/dados/arsenal/index.ts";
+import { itensDoArsenal, itensDosOutrosAnimes } from "../src/dados/arsenal/index.ts";
 import { catalogo } from "../src/dados/catalogo.ts";
 import { iconeIlustradoDoItem, retratoDoAndar } from "../src/dados/icones-ilustrados.ts";
 import { idsDasTorres, torres } from "../src/dados/torres.ts";
@@ -20,7 +20,7 @@ const manifesto = JSON.parse(readFileSync(new URL("icones/manifesto.json", PUBLI
 
 test("cada ícone do manifesto existe e pertence ao item certo do catálogo", () => {
   const itens = Object.values(manifesto.itens);
-  assert.equal(itens.length, 379);
+  assert.equal(itens.length, 549);
   for (const m of itens) {
     const item = catalogo[m.chave];
     assert.ok(item, m.chave);
@@ -32,8 +32,8 @@ test("cada ícone do manifesto existe e pertence ao item certo do catálogo", ()
   }
 });
 
-test("todo item das torres de anime tem ícone ilustrado", () => {
-  assert.deepEqual(itensDoArsenal.filter((i) => !iconeIlustradoDoItem(i.chave)).map((i) => i.chave), []);
+test("todo item das torres de anime e dos outros animes tem ícone ilustrado", () => {
+  assert.deepEqual([...itensDoArsenal, ...itensDosOutrosAnimes].filter((i) => !iconeIlustradoDoItem(i.chave)).map((i) => i.chave), []);
 });
 
 test("retratos: o inimigo do andar é o do manifesto e o arquivo existe", () => {
@@ -53,7 +53,8 @@ test("retratos: o inimigo do andar é o do manifesto e o arquivo existe", () => 
 test("inimigo comum que reaparece usa o mesmo retrato; a torre clássica reaproveita retratos pelo nome", () => {
   assert.equal(retratoDoAndar("one-piece", 3), retratoDoAndar("one-piece", 8));
   assert.notEqual(retratoDoAndar("one-piece", 5), retratoDoAndar("one-piece", 10));
-  assert.equal(retratoDoAndar("classica", 15), retratoDoAndar("demon-slayer", 45));
-  assert.equal(retratoDoAndar("classica", 20), retratoDoAndar("dragon-ball", 20));
+  assert.equal(retratoDoAndar("classica", 60), retratoDoAndar("demon-slayer", 45));
+  assert.equal(retratoDoAndar("classica", 65), retratoDoAndar("dragon-ball", 20));
+  assert.equal(retratoDoAndar("classica", 160), retratoDoAndar("attack-on-titan", 50));
   assert.equal(retratoDoAndar("classica", 1), undefined);
 });

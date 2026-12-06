@@ -30,11 +30,10 @@ export interface Regras {
   imuneAoTransformar: boolean;
   curaAoTransformar: number;
   /**
-   * Força dos inimigos da torre clássica no último andar (1 = original). Cresce aos poucos
-   * a partir do 1º andar, que fica igual ao original. As curas da v2.5 deixaram a jornada
-   * de 20 andares fácil demais; as torres de anime têm a própria escala.
+   * Usa a jornada original de 20 andares na Torre clássica, com os inimigos do jogo v1.
+   * Nas regras atuais a Torre clássica tem 20 andares de cada anime (160 no total).
    */
-  forcaDaTorreClassica: { pv: number; ataque: number };
+  torreClassicaOriginal: boolean;
 }
 
 export const REGRAS_ATUAIS: Readonly<Regras> = {
@@ -51,7 +50,7 @@ export const REGRAS_ATUAIS: Readonly<Regras> = {
   energiaPorRaridade: 1,
   imuneAoTransformar: true,
   curaAoTransformar: 0.3,
-  forcaDaTorreClassica: { pv: 1.85, ataque: 1.7 },
+  torreClassicaOriginal: false,
 };
 
 export const REGRAS_ORIGINAIS: Readonly<Regras> = {
@@ -68,7 +67,7 @@ export const REGRAS_ORIGINAIS: Readonly<Regras> = {
   energiaPorRaridade: 0,
   imuneAoTransformar: false,
   curaAoTransformar: 0,
-  forcaDaTorreClassica: { pv: 1, ataque: 1 },
+  torreClassicaOriginal: true,
 };
 
 let atuais: Readonly<Regras> = REGRAS_ATUAIS;

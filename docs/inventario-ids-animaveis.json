@@ -15,15 +15,15 @@
     "reactionRule": "Use a reação como parâmetro do efeito quando o motor fornecer esse resultado.",
     "implementation": "Os IDs enemy.* são pontos de integração para ações já presentes na lógica. O HTML atual não tem animação própria para cada inimigo."
   },
-  "total": 1387,
+  "total": 1521,
   "count": {
     "basic": 2,
-    "weapon": 105,
-    "power": 143,
-    "special": 43,
-    "weapon_skill": 55,
-    "form": 52,
-    "consumable": 37,
+    "weapon": 145,
+    "power": 191,
+    "special": 50,
+    "weapon_skill": 67,
+    "form": 62,
+    "consumable": 54,
     "enemy": 948,
     "reveal": 2
   },
@@ -4639,6 +4639,1312 @@
       "catalogKey": "at_titan_martelo",
       "item": "Titã Martelo de Guerra",
       "animationId": "forma:tita-martelo-de-guerra"
+    },
+    {
+      "id": "weapon.mha_faixa.basic",
+      "category": "weapon",
+      "name": "Faixa de Captura",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mha_faixa",
+      "item": "Faixa de Captura",
+      "damageType": "impact",
+      "animationId": "golpe:mha_faixa"
+    },
+    {
+      "id": "weapon.mha_manoplas.basic",
+      "category": "weapon",
+      "name": "Manoplas de Granada",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mha_manoplas",
+      "item": "Manoplas de Granada",
+      "damageType": "fire",
+      "animationId": "golpe:mha_manoplas"
+    },
+    {
+      "id": "weapon.mha_manoplas.tiro_de_granada",
+      "category": "weapon_skill",
+      "name": "Tiro de Granada",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mha_manoplas",
+      "item": "Manoplas de Granada",
+      "damageType": "fire",
+      "animationId": "habilidade:mha_manoplas"
+    },
+    {
+      "id": "power.mha_explosao.howitzer_impact",
+      "category": "power",
+      "name": "Howitzer Impact",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mha_explosao",
+      "item": "Quirk: Explosão",
+      "damageType": "fire",
+      "animationId": "habilidade:mha_explosao"
+    },
+    {
+      "id": "power.mha_meio_a_meio.muralha_de_gelo",
+      "category": "power",
+      "name": "Muralha de Gelo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mha_meio_a_meio",
+      "item": "Metade Fria, Metade Quente",
+      "damageType": "energy",
+      "animationId": "habilidade:mha_meio_a_meio"
+    },
+    {
+      "id": "power.mha_one_for_all.united_states_of_smash",
+      "category": "power",
+      "name": "United States of Smash",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mha_one_for_all",
+      "item": "One For All",
+      "damageType": "impact",
+      "animationId": "habilidade:mha_one_for_all"
+    },
+    {
+      "id": "form.mha_one_for_all.full_cowl_100",
+      "category": "form",
+      "name": "Full Cowl 100%",
+      "trigger": "Forma ativada",
+      "catalogKey": "mha_one_for_all",
+      "item": "One For All",
+      "animationId": "forma:full-cowl-100"
+    },
+    {
+      "id": "form.mha_full_cowl.full_cowl_8",
+      "category": "form",
+      "name": "Full Cowl 8%",
+      "trigger": "Forma ativada",
+      "catalogKey": "mha_full_cowl",
+      "item": "Full Cowl",
+      "animationId": "forma:full-cowl-8"
+    },
+    {
+      "id": "consumable.mha_almoco.use",
+      "category": "consumable",
+      "name": "Almoço do Lunch Rush",
+      "trigger": "Consumível usado",
+      "catalogKey": "mha_almoco",
+      "item": "Almoço do Lunch Rush",
+      "animationId": "consumivel:mha_almoco"
+    },
+    {
+      "id": "weapon.tg_maleta.basic",
+      "category": "weapon",
+      "name": "Maleta de Quinque",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_maleta",
+      "item": "Maleta de Quinque",
+      "damageType": "impact",
+      "animationId": "golpe:tg_maleta"
+    },
+    {
+      "id": "weapon.tg_narukami.basic",
+      "category": "weapon",
+      "name": "Narukami",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_narukami",
+      "item": "Narukami",
+      "damageType": "energy",
+      "animationId": "golpe:tg_narukami"
+    },
+    {
+      "id": "weapon.tg_narukami.descarga_narukami",
+      "category": "weapon_skill",
+      "name": "Descarga Narukami",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_narukami",
+      "item": "Narukami",
+      "damageType": "energy",
+      "animationId": "habilidade:tg_narukami"
+    },
+    {
+      "id": "weapon.tg_ixa.basic",
+      "category": "weapon",
+      "name": "IXA",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_ixa",
+      "item": "IXA",
+      "damageType": "cut",
+      "animationId": "golpe:tg_ixa"
+    },
+    {
+      "id": "power.tg_ukaku.chuva_de_cristais",
+      "category": "power",
+      "name": "Chuva de Cristais",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_ukaku",
+      "item": "Ukaku",
+      "damageType": "projectile",
+      "animationId": "habilidade:tg_ukaku"
+    },
+    {
+      "id": "power.tg_koukaku.lamina_koukaku",
+      "category": "power",
+      "name": "Lâmina Koukaku",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_koukaku",
+      "item": "Koukaku",
+      "damageType": "cut",
+      "animationId": "habilidade:tg_koukaku"
+    },
+    {
+      "id": "technique.tg_koukaku.escudo_koukaku",
+      "category": "special",
+      "name": "Escudo Koukaku",
+      "trigger": "Ação resolvida",
+      "catalogKey": "tg_koukaku",
+      "item": "Koukaku",
+      "animationId": "especial:tg_koukaku"
+    },
+    {
+      "id": "form.tg_kakuja.kakuja_centopeia",
+      "category": "form",
+      "name": "Kakuja Centopeia",
+      "trigger": "Forma ativada",
+      "catalogKey": "tg_kakuja",
+      "item": "Kakuja",
+      "animationId": "forma:kakuja-centopeia"
+    },
+    {
+      "id": "consumable.tg_cafe.use",
+      "category": "consumable",
+      "name": "Café do Anteiku",
+      "trigger": "Consumível usado",
+      "catalogKey": "tg_cafe",
+      "item": "Café do Anteiku",
+      "animationId": "consumivel:tg_cafe"
+    },
+    {
+      "id": "weapon.fma_automail.basic",
+      "category": "weapon",
+      "name": "Braço de Automail",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fma_automail",
+      "item": "Braço de Automail",
+      "damageType": "impact",
+      "animationId": "golpe:fma_automail"
+    },
+    {
+      "id": "weapon.fma_automail.lamina_de_automail",
+      "category": "weapon_skill",
+      "name": "Lâmina de Automail",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fma_automail",
+      "item": "Braço de Automail",
+      "damageType": "cut",
+      "animationId": "habilidade:fma_automail"
+    },
+    {
+      "id": "weapon.fma_rifle.basic",
+      "category": "weapon",
+      "name": "Rifle de Riza Hawkeye",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fma_rifle",
+      "item": "Rifle de Riza Hawkeye",
+      "damageType": "projectile",
+      "animationId": "golpe:fma_rifle"
+    },
+    {
+      "id": "power.fma_circulo.transmutacao",
+      "category": "power",
+      "name": "Transmutação",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fma_circulo",
+      "item": "Círculo de Transmutação",
+      "damageType": "impact",
+      "animationId": "habilidade:fma_circulo"
+    },
+    {
+      "id": "power.fma_terra.lancas_de_pedra",
+      "category": "power",
+      "name": "Lanças de Pedra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fma_terra",
+      "item": "Alquimia da Terra",
+      "damageType": "impact",
+      "animationId": "habilidade:fma_terra"
+    },
+    {
+      "id": "power.fma_carmesim.explosao_carmesim",
+      "category": "power",
+      "name": "Explosão Carmesim",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fma_carmesim",
+      "item": "Alquimia Carmesim",
+      "damageType": "fire",
+      "animationId": "habilidade:fma_carmesim"
+    },
+    {
+      "id": "form.fma_portao.transmutacao_sem_circulo",
+      "category": "form",
+      "name": "Transmutação sem Círculo",
+      "trigger": "Forma ativada",
+      "catalogKey": "fma_portao",
+      "item": "Portão da Verdade",
+      "animationId": "forma:transmutacao-sem-circulo"
+    },
+    {
+      "id": "consumable.fma_kit.use",
+      "category": "consumable",
+      "name": "Kit Médico do Exército",
+      "trigger": "Consumível usado",
+      "catalogKey": "fma_kit",
+      "item": "Kit Médico do Exército",
+      "animationId": "consumivel:fma_kit"
+    },
+    {
+      "id": "weapon.bk_facas.basic",
+      "category": "weapon",
+      "name": "Facas de Arremesso",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bk_facas",
+      "item": "Facas de Arremesso",
+      "damageType": "projectile",
+      "animationId": "golpe:bk_facas"
+    },
+    {
+      "id": "weapon.bk_besta.basic",
+      "category": "weapon",
+      "name": "Besta de Repetição",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bk_besta",
+      "item": "Besta de Repetição",
+      "damageType": "projectile",
+      "animationId": "golpe:bk_besta"
+    },
+    {
+      "id": "weapon.bk_canhao.basic",
+      "category": "weapon",
+      "name": "Canhão do Braço",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bk_canhao",
+      "item": "Canhão do Braço",
+      "damageType": "projectile",
+      "animationId": "golpe:bk_canhao"
+    },
+    {
+      "id": "weapon.bk_canhao.disparo_do_canhao",
+      "category": "weapon_skill",
+      "name": "Disparo do Canhão",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bk_canhao",
+      "item": "Canhão do Braço",
+      "damageType": "fire",
+      "animationId": "habilidade:bk_canhao"
+    },
+    {
+      "id": "form.bk_armadura.furia_do_berserker",
+      "category": "form",
+      "name": "Fúria do Berserker",
+      "trigger": "Forma ativada",
+      "catalogKey": "bk_armadura",
+      "item": "Armadura Berserker",
+      "animationId": "forma:furia-do-berserker"
+    },
+    {
+      "id": "consumable.bk_po_elfo.use",
+      "category": "consumable",
+      "name": "Pó de Elfo",
+      "trigger": "Consumível usado",
+      "catalogKey": "bk_po_elfo",
+      "item": "Pó de Elfo",
+      "animationId": "consumivel:bk_po_elfo"
+    },
+    {
+      "id": "weapon.fate_kanshou.basic",
+      "category": "weapon",
+      "name": "Kanshō e Bakuya",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fate_kanshou",
+      "item": "Kanshō e Bakuya",
+      "damageType": "cut",
+      "animationId": "golpe:fate_kanshou"
+    },
+    {
+      "id": "weapon.fate_ea.basic",
+      "category": "weapon",
+      "name": "Ea",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fate_ea",
+      "item": "Ea",
+      "damageType": "energy",
+      "animationId": "golpe:fate_ea"
+    },
+    {
+      "id": "weapon.fate_ea.enuma_elish",
+      "category": "weapon_skill",
+      "name": "Enuma Elish",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fate_ea",
+      "item": "Ea",
+      "damageType": "energy",
+      "animationId": "habilidade:fate_ea"
+    },
+    {
+      "id": "power.fate_gate.chuva_de_tesouros",
+      "category": "power",
+      "name": "Chuva de Tesouros",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fate_gate",
+      "item": "Gate of Babylon",
+      "damageType": "projectile",
+      "animationId": "habilidade:fate_gate"
+    },
+    {
+      "id": "power.fate_ubw.chuva_de_laminas",
+      "category": "power",
+      "name": "Chuva de Lâminas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fate_ubw",
+      "item": "Unlimited Blade Works",
+      "damageType": "cut",
+      "animationId": "habilidade:fate_ubw"
+    },
+    {
+      "id": "consumable.fate_gema.use",
+      "category": "consumable",
+      "name": "Gema de Mana",
+      "trigger": "Consumível usado",
+      "catalogKey": "fate_gema",
+      "item": "Gema de Mana",
+      "animationId": "consumivel:fate_gema"
+    },
+    {
+      "id": "weapon.jo_emperor.basic",
+      "category": "weapon",
+      "name": "Emperor",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_emperor",
+      "item": "Emperor",
+      "damageType": "projectile",
+      "animationId": "golpe:jo_emperor"
+    },
+    {
+      "id": "weapon.jo_anubis.basic",
+      "category": "weapon",
+      "name": "Anubis",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_anubis",
+      "item": "Anubis",
+      "damageType": "cut",
+      "animationId": "golpe:jo_anubis"
+    },
+    {
+      "id": "power.jo_hamon.overdrive_do_sol",
+      "category": "power",
+      "name": "Overdrive do Sol",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_hamon",
+      "item": "Hamon",
+      "damageType": "energy",
+      "animationId": "habilidade:jo_hamon"
+    },
+    {
+      "id": "power.jo_crazy_diamond.dora_dora",
+      "category": "power",
+      "name": "Dora Dora!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_crazy_diamond",
+      "item": "Crazy Diamond",
+      "damageType": "impact",
+      "animationId": "habilidade:jo_crazy_diamond"
+    },
+    {
+      "id": "power.jo_gold_experience.muda_muda_da_vida",
+      "category": "power",
+      "name": "Muda Muda da Vida",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_gold_experience",
+      "item": "Gold Experience",
+      "damageType": "impact",
+      "animationId": "habilidade:jo_gold_experience"
+    },
+    {
+      "id": "power.jo_the_world.muda_muda",
+      "category": "power",
+      "name": "Muda Muda!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_the_world",
+      "item": "The World",
+      "damageType": "impact",
+      "animationId": "habilidade:jo_the_world"
+    },
+    {
+      "id": "technique.jo_the_world.za_warudo",
+      "category": "special",
+      "name": "Za Warudo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "jo_the_world",
+      "item": "The World",
+      "animationId": "especial:jo_the_world"
+    },
+    {
+      "id": "consumable.jo_pizza.use",
+      "category": "consumable",
+      "name": "Pizza Mozzarella",
+      "trigger": "Consumível usado",
+      "catalogKey": "jo_pizza",
+      "item": "Pizza Mozzarella",
+      "animationId": "consumivel:jo_pizza"
+    },
+    {
+      "id": "weapon.sl_kasaka.basic",
+      "category": "weapon",
+      "name": "Presa de Kasaka",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_kasaka",
+      "item": "Presa de Kasaka",
+      "damageType": "cut",
+      "animationId": "golpe:sl_kasaka"
+    },
+    {
+      "id": "weapon.sl_barca.basic",
+      "category": "weapon",
+      "name": "Adaga de Barca",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_barca",
+      "item": "Adaga de Barca",
+      "damageType": "cut",
+      "animationId": "golpe:sl_barca"
+    },
+    {
+      "id": "weapon.sl_kamish.basic",
+      "category": "weapon",
+      "name": "Fúria de Kamish",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_kamish",
+      "item": "Fúria de Kamish",
+      "damageType": "cut",
+      "animationId": "golpe:sl_kamish"
+    },
+    {
+      "id": "power.sl_furtividade.golpe_furtivo",
+      "category": "power",
+      "name": "Golpe Furtivo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_furtividade",
+      "item": "Furtividade",
+      "damageType": "shadow",
+      "animationId": "habilidade:sl_furtividade"
+    },
+    {
+      "id": "technique.sl_furtividade.furtividade",
+      "category": "special",
+      "name": "Furtividade",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_furtividade",
+      "item": "Furtividade",
+      "animationId": "especial:sl_furtividade"
+    },
+    {
+      "id": "power.sl_igris.corte_de_igris",
+      "category": "power",
+      "name": "Corte de Igris",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_igris",
+      "item": "Igris, o Cavaleiro Rubro",
+      "damageType": "shadow",
+      "animationId": "habilidade:sl_igris"
+    },
+    {
+      "id": "power.sl_beru.garras_de_beru",
+      "category": "power",
+      "name": "Garras de Beru",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sl_beru",
+      "item": "Beru, a Formiga Rei",
+      "damageType": "shadow",
+      "animationId": "habilidade:sl_beru"
+    },
+    {
+      "id": "consumable.sl_pocao.use",
+      "category": "consumable",
+      "name": "Poção de Recuperação",
+      "trigger": "Consumível usado",
+      "catalogKey": "sl_pocao",
+      "item": "Poção de Recuperação",
+      "animationId": "consumivel:sl_pocao"
+    },
+    {
+      "id": "weapon.bc_morada.basic",
+      "category": "weapon",
+      "name": "Espada Morada de Demônios",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_morada",
+      "item": "Espada Morada de Demônios",
+      "damageType": "cut",
+      "animationId": "golpe:bc_morada"
+    },
+    {
+      "id": "weapon.bc_morada.absorcao_de_magia",
+      "category": "weapon_skill",
+      "name": "Absorção de Magia",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_morada",
+      "item": "Espada Morada de Demônios",
+      "damageType": "energy",
+      "animationId": "habilidade:bc_morada"
+    },
+    {
+      "id": "weapon.bc_assassina.basic",
+      "category": "weapon",
+      "name": "Espada Assassina de Demônios",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_assassina",
+      "item": "Espada Assassina de Demônios",
+      "damageType": "cut",
+      "animationId": "golpe:bc_assassina"
+    },
+    {
+      "id": "power.bc_chamas.bola_de_fogo",
+      "category": "power",
+      "name": "Bola de Fogo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_chamas",
+      "item": "Magia de Chamas",
+      "damageType": "fire",
+      "animationId": "habilidade:bc_chamas"
+    },
+    {
+      "id": "power.bc_vento.tornado_de_sylph",
+      "category": "power",
+      "name": "Tornado de Sylph",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_vento",
+      "item": "Magia de Vento",
+      "damageType": "cut",
+      "animationId": "habilidade:bc_vento"
+    },
+    {
+      "id": "power.bc_espaco.portal_espacial",
+      "category": "power",
+      "name": "Portal Espacial",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_espaco",
+      "item": "Magia do Espaço",
+      "damageType": "energy",
+      "animationId": "habilidade:bc_espaco"
+    },
+    {
+      "id": "technique.bc_espaco.portal",
+      "category": "special",
+      "name": "Portal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_espaco",
+      "item": "Magia do Espaço",
+      "animationId": "especial:bc_espaco"
+    },
+    {
+      "id": "power.bc_luz.espadas_do_julgamento",
+      "category": "power",
+      "name": "Espadas do Julgamento",
+      "trigger": "Ação resolvida",
+      "catalogKey": "bc_luz",
+      "item": "Magia de Luz",
+      "damageType": "energy",
+      "animationId": "habilidade:bc_luz"
+    },
+    {
+      "id": "form.bc_liebe.forma_demonio_negro",
+      "category": "form",
+      "name": "Forma Demônio Negro",
+      "trigger": "Forma ativada",
+      "catalogKey": "bc_liebe",
+      "item": "Pacto com Liebe",
+      "animationId": "forma:forma-demonio-negro"
+    },
+    {
+      "id": "consumable.bc_comida.use",
+      "category": "consumable",
+      "name": "Comida da Charmy",
+      "trigger": "Consumível usado",
+      "catalogKey": "bc_comida",
+      "item": "Comida da Charmy",
+      "animationId": "consumivel:bc_comida"
+    },
+    {
+      "id": "weapon.sao_dark_repulser.basic",
+      "category": "weapon",
+      "name": "Dark Repulser",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sao_dark_repulser",
+      "item": "Dark Repulser",
+      "damageType": "cut",
+      "animationId": "golpe:sao_dark_repulser"
+    },
+    {
+      "id": "weapon.sao_lambent.basic",
+      "category": "weapon",
+      "name": "Lambent Light",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sao_lambent",
+      "item": "Lambent Light",
+      "damageType": "cut",
+      "animationId": "golpe:sao_lambent"
+    },
+    {
+      "id": "weapon.sao_ceu_noturno.basic",
+      "category": "weapon",
+      "name": "Espada do Céu Noturno",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sao_ceu_noturno",
+      "item": "Espada do Céu Noturno",
+      "damageType": "shadow",
+      "animationId": "golpe:sao_ceu_noturno"
+    },
+    {
+      "id": "weapon.sao_ceu_noturno.release_recollection",
+      "category": "weapon_skill",
+      "name": "Release Recollection",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sao_ceu_noturno",
+      "item": "Espada do Céu Noturno",
+      "damageType": "shadow",
+      "animationId": "habilidade:sao_ceu_noturno"
+    },
+    {
+      "id": "power.sao_starburst.starburst_stream",
+      "category": "power",
+      "name": "Starburst Stream",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sao_starburst",
+      "item": "Starburst Stream",
+      "damageType": "cut",
+      "animationId": "habilidade:sao_starburst"
+    },
+    {
+      "id": "power.sao_rosario.mother_s_rosario",
+      "category": "power",
+      "name": "Mother's Rosario",
+      "trigger": "Ação resolvida",
+      "catalogKey": "sao_rosario",
+      "item": "Mother's Rosario",
+      "damageType": "cut",
+      "animationId": "habilidade:sao_rosario"
+    },
+    {
+      "id": "consumable.sao_cristal.use",
+      "category": "consumable",
+      "name": "Cristal de Cura",
+      "trigger": "Consumível usado",
+      "catalogKey": "sao_cristal",
+      "item": "Cristal de Cura",
+      "animationId": "consumivel:sao_cristal"
+    },
+    {
+      "id": "weapon.nnt_gideon.basic",
+      "category": "weapon",
+      "name": "Gideon",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_gideon",
+      "item": "Gideon",
+      "damageType": "impact",
+      "animationId": "golpe:nnt_gideon"
+    },
+    {
+      "id": "weapon.nnt_chastiefol.basic",
+      "category": "weapon",
+      "name": "Chastiefol",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_chastiefol",
+      "item": "Chastiefol",
+      "damageType": "projectile",
+      "animationId": "golpe:nnt_chastiefol"
+    },
+    {
+      "id": "weapon.nnt_rhitta.basic",
+      "category": "weapon",
+      "name": "Rhitta",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_rhitta",
+      "item": "Rhitta",
+      "damageType": "impact",
+      "animationId": "golpe:nnt_rhitta"
+    },
+    {
+      "id": "weapon.nnt_rhitta.cruel_sun",
+      "category": "weapon_skill",
+      "name": "Cruel Sun",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_rhitta",
+      "item": "Rhitta",
+      "damageType": "fire",
+      "animationId": "habilidade:nnt_rhitta"
+    },
+    {
+      "id": "power.nnt_snatch.snatch",
+      "category": "power",
+      "name": "Snatch",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_snatch",
+      "item": "Snatch",
+      "damageType": "impact",
+      "animationId": "habilidade:nnt_snatch"
+    },
+    {
+      "id": "power.nnt_hellblaze.hellblaze",
+      "category": "power",
+      "name": "Hellblaze",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_hellblaze",
+      "item": "Chamas do Inferno",
+      "damageType": "fire",
+      "animationId": "habilidade:nnt_hellblaze"
+    },
+    {
+      "id": "power.nnt_full_counter.full_counter",
+      "category": "power",
+      "name": "Full Counter",
+      "trigger": "Ação resolvida",
+      "catalogKey": "nnt_full_counter",
+      "item": "Full Counter",
+      "damageType": "energy",
+      "animationId": "habilidade:nnt_full_counter"
+    },
+    {
+      "id": "form.nnt_cla_demonio.modo_assalto",
+      "category": "form",
+      "name": "Modo Assalto",
+      "trigger": "Forma ativada",
+      "catalogKey": "nnt_cla_demonio",
+      "item": "Marca do Clã dos Demônios",
+      "animationId": "forma:modo-assalto"
+    },
+    {
+      "id": "consumable.nnt_cerveja.use",
+      "category": "consumable",
+      "name": "Cerveja do Boar Hat",
+      "trigger": "Consumível usado",
+      "catalogKey": "nnt_cerveja",
+      "item": "Cerveja do Boar Hat",
+      "animationId": "consumivel:nnt_cerveja"
+    },
+    {
+      "id": "weapon.ga_tesoura.basic",
+      "category": "weapon",
+      "name": "Tesoura Gigante",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_tesoura",
+      "item": "Tesoura Gigante",
+      "damageType": "cut",
+      "animationId": "golpe:ga_tesoura"
+    },
+    {
+      "id": "weapon.ga_luvas.basic",
+      "category": "weapon",
+      "name": "Luvas de Rudo",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_luvas",
+      "item": "Luvas de Rudo",
+      "damageType": "impact",
+      "animationId": "golpe:ga_luvas"
+    },
+    {
+      "id": "weapon.ga_luvas.arma_viva",
+      "category": "weapon_skill",
+      "name": "Arma Viva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_luvas",
+      "item": "Luvas de Rudo",
+      "damageType": "impact",
+      "animationId": "habilidade:ga_luvas"
+    },
+    {
+      "id": "weapon.ga_corrente.basic",
+      "category": "weapon",
+      "name": "Corrente Vital",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_corrente",
+      "item": "Corrente Vital",
+      "damageType": "impact",
+      "animationId": "golpe:ga_corrente"
+    },
+    {
+      "id": "power.ga_sucata.tiro_de_sucata",
+      "category": "power",
+      "name": "Tiro de Sucata",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_sucata",
+      "item": "Arma de Sucata",
+      "damageType": "projectile",
+      "animationId": "habilidade:ga_sucata"
+    },
+    {
+      "id": "power.ga_jinki.golpe_do_jinki",
+      "category": "power",
+      "name": "Golpe do Jinki",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_jinki",
+      "item": "Jinki Despertado",
+      "damageType": "energy",
+      "animationId": "habilidade:ga_jinki"
+    },
+    {
+      "id": "power.ga_avalanche.avalanche_de_sucata",
+      "category": "power",
+      "name": "Avalanche de Sucata",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ga_avalanche",
+      "item": "Ressonância do Abismo",
+      "damageType": "impact",
+      "animationId": "habilidade:ga_avalanche"
+    },
+    {
+      "id": "consumable.ga_racao.use",
+      "category": "consumable",
+      "name": "Ração do Abismo",
+      "trigger": "Consumível usado",
+      "catalogKey": "ga_racao",
+      "item": "Ração do Abismo",
+      "animationId": "consumivel:ga_racao"
+    },
+    {
+      "id": "weapon.fr_cajado_fern.basic",
+      "category": "weapon",
+      "name": "Cajado de Fern",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_cajado_fern",
+      "item": "Cajado de Fern",
+      "damageType": "energy",
+      "animationId": "golpe:fr_cajado_fern"
+    },
+    {
+      "id": "weapon.fr_cajado_fern.rajada_rapida",
+      "category": "weapon_skill",
+      "name": "Rajada Rápida",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_cajado_fern",
+      "item": "Cajado de Fern",
+      "damageType": "energy",
+      "animationId": "habilidade:fr_cajado_fern"
+    },
+    {
+      "id": "weapon.fr_machado.basic",
+      "category": "weapon",
+      "name": "Machado de Stark",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_machado",
+      "item": "Machado de Stark",
+      "damageType": "impact",
+      "animationId": "golpe:fr_machado"
+    },
+    {
+      "id": "weapon.fr_espada_heroi.basic",
+      "category": "weapon",
+      "name": "Espada do Herói Himmel",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_espada_heroi",
+      "item": "Espada do Herói Himmel",
+      "damageType": "cut",
+      "animationId": "golpe:fr_espada_heroi"
+    },
+    {
+      "id": "power.fr_flores.campo_de_flores",
+      "category": "power",
+      "name": "Campo de Flores",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_flores",
+      "item": "Magia do Campo de Flores",
+      "damageType": "energy",
+      "animationId": "habilidade:fr_flores"
+    },
+    {
+      "id": "power.fr_raio.raio_magico",
+      "category": "power",
+      "name": "Raio Mágico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_raio",
+      "item": "Magia do Raio",
+      "damageType": "energy",
+      "animationId": "habilidade:fr_raio"
+    },
+    {
+      "id": "power.fr_ceu.chuva_celeste",
+      "category": "power",
+      "name": "Chuva Celeste",
+      "trigger": "Ação resolvida",
+      "catalogKey": "fr_ceu",
+      "item": "Magia do Céu Estrelado",
+      "damageType": "energy",
+      "animationId": "habilidade:fr_ceu"
+    },
+    {
+      "id": "consumable.fr_doces.use",
+      "category": "consumable",
+      "name": "Doces da Vila",
+      "trigger": "Consumível usado",
+      "catalogKey": "fr_doces",
+      "item": "Doces da Vila",
+      "animationId": "consumivel:fr_doces"
+    },
+    {
+      "id": "weapon.csm_laminas.basic",
+      "category": "weapon",
+      "name": "Lâminas de Motosserra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "csm_laminas",
+      "item": "Lâminas de Motosserra",
+      "damageType": "cut",
+      "animationId": "golpe:csm_laminas"
+    },
+    {
+      "id": "weapon.csm_katana.basic",
+      "category": "weapon",
+      "name": "Lâmina do Demônio Katana",
+      "trigger": "Ação resolvida",
+      "catalogKey": "csm_katana",
+      "item": "Lâmina do Demônio Katana",
+      "damageType": "cut",
+      "animationId": "golpe:csm_katana"
+    },
+    {
+      "id": "power.csm_raposa.kon",
+      "category": "power",
+      "name": "Kon!",
+      "trigger": "Ação resolvida",
+      "catalogKey": "csm_raposa",
+      "item": "Contrato da Raposa",
+      "damageType": "impact",
+      "animationId": "habilidade:csm_raposa"
+    },
+    {
+      "id": "power.csm_sangue.martelo_de_sangue",
+      "category": "power",
+      "name": "Martelo de Sangue",
+      "trigger": "Ação resolvida",
+      "catalogKey": "csm_sangue",
+      "item": "Demônio Sangue",
+      "damageType": "impact",
+      "animationId": "habilidade:csm_sangue"
+    },
+    {
+      "id": "power.csm_arma.rajada_de_mil_tiros",
+      "category": "power",
+      "name": "Rajada de Mil Tiros",
+      "trigger": "Ação resolvida",
+      "catalogKey": "csm_arma",
+      "item": "Demônio Arma de Fogo",
+      "damageType": "projectile",
+      "animationId": "habilidade:csm_arma"
+    },
+    {
+      "id": "form.csm_pochita.forma_hibrida",
+      "category": "form",
+      "name": "Forma Híbrida",
+      "trigger": "Forma ativada",
+      "catalogKey": "csm_pochita",
+      "item": "Coração de Pochita",
+      "animationId": "forma:forma-hibrida"
+    },
+    {
+      "id": "consumable.csm_pao.use",
+      "category": "consumable",
+      "name": "Pão com Geleia",
+      "trigger": "Consumível usado",
+      "catalogKey": "csm_pao",
+      "item": "Pão com Geleia",
+      "animationId": "consumivel:csm_pao"
+    },
+    {
+      "id": "weapon.mob_faca.basic",
+      "category": "weapon",
+      "name": "Faca de Choque da Garra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mob_faca",
+      "item": "Faca de Choque da Garra",
+      "damageType": "energy",
+      "animationId": "golpe:mob_faca"
+    },
+    {
+      "id": "weapon.mob_taco.basic",
+      "category": "weapon",
+      "name": "Taco Psíquico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mob_taco",
+      "item": "Taco Psíquico",
+      "damageType": "impact",
+      "animationId": "golpe:mob_taco"
+    },
+    {
+      "id": "power.mob_salt.salt_splash",
+      "category": "power",
+      "name": "Salt Splash",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mob_salt",
+      "item": "Salt Splash",
+      "damageType": "energy",
+      "animationId": "habilidade:mob_salt"
+    },
+    {
+      "id": "power.mob_teru.folha_psiquica",
+      "category": "power",
+      "name": "Folha Psíquica",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mob_teru",
+      "item": "Barreira de Teru",
+      "damageType": "cut",
+      "animationId": "habilidade:mob_teru"
+    },
+    {
+      "id": "technique.mob_teru.barreira_psiquica",
+      "category": "special",
+      "name": "Barreira Psíquica",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mob_teru",
+      "item": "Barreira de Teru",
+      "animationId": "especial:mob_teru"
+    },
+    {
+      "id": "power.mob_ritsu.laminas_psiquicas",
+      "category": "power",
+      "name": "Lâminas Psíquicas",
+      "trigger": "Ação resolvida",
+      "catalogKey": "mob_ritsu",
+      "item": "Telecinese de Ritsu",
+      "damageType": "cut",
+      "animationId": "habilidade:mob_ritsu"
+    },
+    {
+      "id": "form.mob_cem.modo_de_mob",
+      "category": "form",
+      "name": "Modo ???% de Mob",
+      "trigger": "Forma ativada",
+      "catalogKey": "mob_cem",
+      "item": "???%",
+      "animationId": "forma:modo-de-mob"
+    },
+    {
+      "id": "consumable.mob_ramen.use",
+      "category": "consumable",
+      "name": "Ramen do Reigen",
+      "trigger": "Consumível usado",
+      "catalogKey": "mob_ramen",
+      "item": "Ramen do Reigen",
+      "animationId": "consumivel:mob_ramen"
+    },
+    {
+      "id": "power.ygo_mago_negro.ataque_de_magia_negra",
+      "category": "power",
+      "name": "Ataque de Magia Negra",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ygo_mago_negro",
+      "item": "Mago Negro",
+      "damageType": "shadow",
+      "animationId": "habilidade:ygo_mago_negro"
+    },
+    {
+      "id": "power.ygo_dragao_branco.rajada_de_luz_destrutiva",
+      "category": "power",
+      "name": "Rajada de Luz Destrutiva",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ygo_dragao_branco",
+      "item": "Dragão Branco de Olhos Azuis",
+      "damageType": "energy",
+      "animationId": "habilidade:ygo_dragao_branco"
+    },
+    {
+      "id": "power.ygo_espadas.espadas_da_luz",
+      "category": "power",
+      "name": "Espadas da Luz",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ygo_espadas",
+      "item": "Espadas da Luz Reveladora",
+      "damageType": "energy",
+      "animationId": "habilidade:ygo_espadas"
+    },
+    {
+      "id": "technique.ygo_espadas.prisao_de_luz",
+      "category": "special",
+      "name": "Prisão de Luz",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ygo_espadas",
+      "item": "Espadas da Luz Reveladora",
+      "animationId": "especial:ygo_espadas"
+    },
+    {
+      "id": "consumable.ygo_pote.use",
+      "category": "consumable",
+      "name": "Pote da Ganância",
+      "trigger": "Consumível usado",
+      "catalogKey": "ygo_pote",
+      "item": "Pote da Ganância",
+      "animationId": "consumivel:ygo_pote"
+    },
+    {
+      "id": "weapon.ror_monohoshizao.basic",
+      "category": "weapon",
+      "name": "Monohoshizao",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_monohoshizao",
+      "item": "Monohoshizao",
+      "damageType": "cut",
+      "animationId": "golpe:ror_monohoshizao"
+    },
+    {
+      "id": "weapon.ror_tridente.basic",
+      "category": "weapon",
+      "name": "Tridente de Poseidon",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_tridente",
+      "item": "Tridente de Poseidon",
+      "damageType": "cut",
+      "animationId": "golpe:ror_tridente"
+    },
+    {
+      "id": "weapon.ror_mjolnir.basic",
+      "category": "weapon",
+      "name": "Mjölnir",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_mjolnir",
+      "item": "Mjölnir",
+      "damageType": "impact",
+      "animationId": "golpe:ror_mjolnir"
+    },
+    {
+      "id": "weapon.ror_mjolnir.geirrod_thor_hammer",
+      "category": "weapon_skill",
+      "name": "Geirröd Thor Hammer",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_mjolnir",
+      "item": "Mjölnir",
+      "damageType": "energy",
+      "animationId": "habilidade:ror_mjolnir"
+    },
+    {
+      "id": "power.ror_sumo.empurrao_de_sumo",
+      "category": "power",
+      "name": "Empurrão de Sumô",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_sumo",
+      "item": "Sumô de Raiden",
+      "damageType": "impact",
+      "animationId": "habilidade:ror_sumo"
+    },
+    {
+      "id": "power.ror_nevoa.faca_na_nevoa",
+      "category": "power",
+      "name": "Faca na Névoa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_nevoa",
+      "item": "Neblina de Londres",
+      "damageType": "cut",
+      "animationId": "habilidade:ror_nevoa"
+    },
+    {
+      "id": "technique.ror_nevoa.nevoa",
+      "category": "special",
+      "name": "Névoa",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_nevoa",
+      "item": "Neblina de Londres",
+      "animationId": "especial:ror_nevoa"
+    },
+    {
+      "id": "power.ror_olhos_adao.golpe_copiado",
+      "category": "power",
+      "name": "Golpe Copiado",
+      "trigger": "Ação resolvida",
+      "catalogKey": "ror_olhos_adao",
+      "item": "Olhos de Adão",
+      "damageType": "impact",
+      "animationId": "habilidade:ror_olhos_adao"
+    },
+    {
+      "id": "consumable.ror_hidromel.use",
+      "category": "consumable",
+      "name": "Hidromel do Valhalla",
+      "trigger": "Consumível usado",
+      "catalogKey": "ror_hidromel",
+      "item": "Hidromel do Valhalla",
+      "animationId": "consumivel:ror_hidromel"
+    },
+    {
+      "id": "weapon.opm_genos.basic",
+      "category": "weapon",
+      "name": "Canhão Incinerador de Genos",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_genos",
+      "item": "Canhão Incinerador de Genos",
+      "damageType": "fire",
+      "animationId": "golpe:opm_genos"
+    },
+    {
+      "id": "weapon.opm_atomic.basic",
+      "category": "weapon",
+      "name": "Espada do Samurai Atômico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_atomic",
+      "item": "Espada do Samurai Atômico",
+      "damageType": "cut",
+      "animationId": "golpe:opm_atomic"
+    },
+    {
+      "id": "weapon.opm_atomic.corte_atomico",
+      "category": "weapon_skill",
+      "name": "Corte Atômico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_atomic",
+      "item": "Espada do Samurai Atômico",
+      "damageType": "cut",
+      "animationId": "habilidade:opm_atomic"
+    },
+    {
+      "id": "power.opm_soco_normal.serie_normal_soco_normal",
+      "category": "power",
+      "name": "Série Normal: Soco Normal",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_soco_normal",
+      "item": "Soco Normal",
+      "damageType": "impact",
+      "animationId": "habilidade:opm_soco_normal"
+    },
+    {
+      "id": "power.opm_punho_agua.punho_da_rocha_esmagadora",
+      "category": "power",
+      "name": "Punho da Rocha Esmagadora",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_punho_agua",
+      "item": "Punho Fluindo da Água",
+      "damageType": "impact",
+      "animationId": "habilidade:opm_punho_agua"
+    },
+    {
+      "id": "power.opm_tatsumaki.tornado_psiquico",
+      "category": "power",
+      "name": "Tornado Psíquico",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_tatsumaki",
+      "item": "Telecinese de Tatsumaki",
+      "damageType": "energy",
+      "animationId": "habilidade:opm_tatsumaki"
+    },
+    {
+      "id": "power.opm_soco_serio.serie_seria_soco_serio",
+      "category": "power",
+      "name": "Série Séria: Soco Sério",
+      "trigger": "Ação resolvida",
+      "catalogKey": "opm_soco_serio",
+      "item": "Soco Sério",
+      "damageType": "impact",
+      "animationId": "habilidade:opm_soco_serio"
+    },
+    {
+      "id": "form.opm_garou.garou_monstro",
+      "category": "form",
+      "name": "Garou Monstro",
+      "trigger": "Forma ativada",
+      "catalogKey": "opm_garou",
+      "item": "Modo Monstro de Garou",
+      "animationId": "forma:garou-monstro"
+    },
+    {
+      "id": "consumable.opm_promocao.use",
+      "category": "consumable",
+      "name": "Promoção do Supermercado",
+      "trigger": "Consumível usado",
+      "catalogKey": "opm_promocao",
+      "item": "Promoção do Supermercado",
+      "animationId": "consumivel:opm_promocao"
     },
     {
       "id": "enemy.one_piece.01_alvida.basic",

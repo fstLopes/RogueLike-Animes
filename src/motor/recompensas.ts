@@ -1,11 +1,11 @@
 // Sorteio de recompensas, ofertas de loja e drops.
 import { catalogo, exclusivos, raridades } from "../dados/catalogo.ts";
-import { itensSoDasTorres } from "../dados/arsenal/index.ts";
+import { itensDosOutrosAnimes, itensSoDasTorres } from "../dados/arsenal/index.ts";
 import { andarInicialDoItem } from "../dados/expansao.ts";
 import { andarDeRaridade, torreDe } from "../dados/torres.ts";
 import type { Aleatorio, EstadoDaPartida, Inimigo } from "../dominio/tipos.ts";
 
-/** Chance de cada item de uma oferta vir do anime da torre (só nas torres de anime). */
+/** Chance de cada item de uma oferta vir do anime em destaque (o da torre ou da seção da clássica). */
 export const CHANCE_DO_ANIME = 0.6;
 
 /** Peso de cada raridade (Comum → Mítica) no andar (1 a 20). Soma sempre 100. */
@@ -14,24 +14,35 @@ export function chancesPorRaridade(andar: number): number[] {
   return [60 - 3 * n, 27 + n, 10 + n, 2.5 + 0.8 * n, 0.5 + 0.2 * n];
 }
 
+const chavesDosOutrosAnimes: ReadonlySet<string> = new Set(itensDosOutrosAnimes.map((i) => i.chave));
+
+/** Os itens da expansão (respirações, técnicas de ki…) só aparecem a partir da região da obra. */
+function inicioDoItem(torre: ReturnType<typeof torreDe>, chave: string): number {
+  if (!andarInicialDoItem.has(chave)) return 1;
+  return torre.inicioDaObra.get(catalogo[chave]?.obra ?? "") ?? andarInicialDoItem.get(chave) ?? 1;
+}
+
 /**
  * Sorteia até 3 itens diferentes que ainda não foram obtidos e não são exclusivos de inimigos.
  * Primeiro sorteia a raridade pelo peso do andar e depois o item dentro da raridade.
- * Nas torres de anime, cada item tem 60% de chance de vir do anime da torre.
+ * Cada item tem 60% de chance de vir do anime em destaque: o da torre de anime ou, na
+ * Torre clássica, o da seção atual (a clássica só oferece o arsenal desse anime).
  */
 export function sortearOferta(estado: EstadoDaPartida, andar: number, aleatorio: Aleatorio): string[] {
   const torre = torreDe(estado);
   const classica = torre.id === "classica";
+  const obra = torre.obraDoAndar(andar);
   const andarDaCurva = andarDeRaridade(estado, andar);
   const livres = Object.keys(catalogo).filter(
     (chave) =>
       !exclusivos.has(chave) &&
       !estado.obtidos.includes(chave) &&
-      (classica ? (andarInicialDoItem.get(chave) ?? 1) <= andar && !itensSoDasTorres.has(chave) : true),
+      !(torre.soCatalogoOriginal && chavesDosOutrosAnimes.has(chave)) &&
+      (classica ? inicioDoItem(torre, chave) <= andar && (!itensSoDasTorres.has(chave) || catalogo[chave]?.obra === obra) : true),
   );
   const porRaridade = (lista: string[]) => raridades.map((_, r) => lista.filter((chave) => catalogo[chave]?.raridade === r));
   const todos = porRaridade(livres);
-  const doAnime = classica ? null : porRaridade(livres.filter((chave) => catalogo[chave]?.obra === torre.obra));
+  const doAnime = obra === null ? null : porRaridade(livres.filter((chave) => catalogo[chave]?.obra === obra));
   const escolhidos: string[] = [];
   for (let i = 0; i < 3; i++) {
     const usarAnime = doAnime !== null && doAnime.some((g) => g.length > 0) && aleatorio() < CHANCE_DO_ANIME;

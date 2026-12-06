@@ -96,8 +96,8 @@ export function aplicarComando(estado: EstadoDaPartida, comando: Comando, aleato
     case "turno":
       return aplicarTurno(estado, comando.acaoId, aleatorio, eventos);
     case "rota": {
-      // Saves da v1 terminavam no andar 10: a vitória antiga pode seguir para o andar 11.
-      const vitoriaAntiga = estado.tela === "vitoria" && estado.torre === "classica" && estado.andar === 10;
+      // A Torre clássica cresceu (v1: 10 andares; v2: 20; agora 160): a vitória antiga pode seguir subindo.
+      const vitoriaAntiga = estado.tela === "vitoria" && estado.torre === "classica" && estado.andar < torreDe(estado).total;
       if ((!vitoriaAntiga && estado.tela !== "rota") || !rotasDaPartida(estado).includes(comando.destino)) return "Rota indisponível.";
       estado.andar += 1;
       entrarNaSala(estado, comando.destino, aleatorio);

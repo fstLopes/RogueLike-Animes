@@ -7,8 +7,8 @@ import { esc, medidor } from "../html.ts";
 
 /**
  * Trilha da torre: concluídos (✓), atual (dourado) e chefes (losango ♛).
- * Na torre clássica mostra as quatro regiões abertas; nas torres de 50 andares
- * abre só o arco atual (10 andares) e resume os outros numa linha.
+ * Na jornada original de 20 andares mostra as quatro regiões abertas; nas torres
+ * longas abre só a região atual e resume as outras numa linha.
  */
 function trilhaDaTorre(estado: EstadoDaPartida): string {
   const torre = torreDe(estado);
@@ -31,10 +31,29 @@ function trilhaDaTorre(estado: EstadoDaPartida): string {
     }).join("");
   const porRegiao = torre.total / torre.regioes.length;
   const regiaoAtual = Math.min(torre.regioes.length - 1, Math.floor((Math.max(1, estado.andar) - 1) / porRegiao));
+  // Na Torre clássica de 160 andares, os animes fora do atual viram uma linha só.
+  const obraAtual = torre.obraDoAndar(Math.max(1, estado.andar));
+  const resumoDaObra = (obra: string, fim: number) => {
+    const feito = concluido(fim);
+    const chefe = torre.andares[fim - 1]?.inimigo.nome ?? "";
+    return (
+      `<li class="trilha-regiao compacta${feito ? " concluida" : ""}"><small>${esc(obra)}</small>` +
+      `<span class="trilha-resumo"${feito ? ' aria-label="Anime concluído"' : ""}>${feito ? "✓" : "♛ " + esc(chefe)}</span></li>`
+    );
+  };
   const regioes = torre.regioes.map((r, indice) => {
     const inicio = indice * porRegiao + 1;
     const fim = inicio + porRegiao - 1;
-    const aberta = porRegiao <= 5 || indice === regiaoAtual;
+    const inicioDaRegiao = indice * porRegiao + 1;
+    const obra = torre.id === "classica" ? torre.obraDoAndar(inicioDaRegiao) : null;
+    if (obra && obra !== obraAtual) {
+      // Só a primeira região de cada anime aparece, resumindo o anime inteiro.
+      if (inicioDaRegiao > 1 && torre.obraDoAndar(inicioDaRegiao - 1) === obra) return "";
+      let fim = inicioDaRegiao;
+      while (fim < torre.total && torre.obraDoAndar(fim + 1) === obra) fim++;
+      return resumoDaObra(obra, fim);
+    }
+    const aberta = torre.total <= 20 || indice === regiaoAtual;
     if (aberta) {
       const linhas = [];
       for (let a = inicio; a <= fim; a += 5) linhas.push(`<ol class="trilha-andares">${linha(a, Math.min(fim, a + 4))}</ol>`);

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import type { EventoDoTurno } from "../src/dominio/tipos.ts";
+import { inimigoDaPartida } from "../src/dados/torres.ts";
 import { aleatorioFixo } from "../src/motor/aleatorio.ts";
 import { acoesDisponiveis, intencao, resolverTurno } from "../src/motor/combate.ts";
 import { cenario, idDoItem } from "./ajudantes/cenario.ts";
@@ -114,27 +115,30 @@ describe("energia e fim de turno", () => {
     const tipos = r.eventos.map((e) => e.tipo);
     assert.deepEqual(tipos, ["acaoDoJogador", "danoNoInimigo", "acaoInimiga", "danoNoJogador"]);
     assert.equal(r.estado.batalha!.turno, 2);
-    assert.equal(r.estado.batalha!.pv, 100 - 8);
+    assert.equal(r.estado.batalha!.pv, 100 - inimigoDaPartida(estado).ataque);
   });
 
   test("defender divide o dano por 2 e soma a guarda do equipamento", () => {
     const estado = cenario({ itens: [{ chave: "vest" }] });
-    estado.batalha!.turno = 3; // golpe pesado: 24
+    estado.batalha!.turno = 3; // golpe pesado
     estado.batalha!.primeiroGolpe = false;
+    const pesado = inimigoDaPartida(estado).ataquePesado;
     const r = resolverTurno(estado, "defender", rng);
     const dano = eventosDo(r.eventos, "danoNoJogador")[0]!;
-    assert.equal(dano.valor, Math.max(1, Math.ceil((24 - 3) / 2) - 2));
+    assert.equal(dano.valor, Math.max(1, Math.ceil((pesado - 3) / 2) - 2));
     assert.equal(dano.bloqueado, true);
   });
 
   test("barreira absorve o primeiro golpe da luta e só ele", () => {
     let estado = cenario({ itens: [{ chave: "armament" }] });
+    const ataque = inimigoDaPartida(estado).ataque;
+    const absorvido = Math.min(11, ataque); // a barreira do Haki do Armamento
     let r = resolverTurno(estado, "soco", rng);
-    assert.equal(eventosDo(r.eventos, "danoNoJogador")[0]?.valor, 0);
-    assert.equal(eventosDo(r.eventos, "danoNoJogador")[0]?.absorvido, 8);
+    assert.equal(eventosDo(r.eventos, "danoNoJogador")[0]?.valor, ataque - absorvido);
+    assert.equal(eventosDo(r.eventos, "danoNoJogador")[0]?.absorvido, absorvido);
     estado = r.estado;
     r = resolverTurno(estado, "soco", rng);
-    assert.equal(eventosDo(r.eventos, "danoNoJogador")[0]?.valor, 8);
+    assert.equal(eventosDo(r.eventos, "danoNoJogador")[0]?.valor, ataque);
   });
 
   test("especial evita a próxima ação inimiga uma vez por luta", () => {

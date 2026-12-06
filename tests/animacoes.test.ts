@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { catalogo } from "../src/dados/catalogo.ts";
-import { itensDoArsenal } from "../src/dados/arsenal/index.ts";
+import { itensDoArsenal, itensDosOutrosAnimes } from "../src/dados/arsenal/index.ts";
 import { idsDasTorres, torres } from "../src/dados/torres.ts";
 import { animacaoDaIntencao, intencao } from "../src/motor/combate.ts";
 import { estadoInicial } from "../src/motor/jornada.ts";
@@ -81,8 +81,9 @@ describe("registro de animações", () => {
   });
 
   test("inventário de ações e formas após a expansão", () => {
-    // A torre clássica tem o inventário fixo abaixo; o arsenal das torres de anime soma o resto.
-    const doArsenal = new Set(itensDoArsenal.flatMap((i) => [i.efeitos.golpe?.id, i.efeitos.habilidade?.id, i.efeitos.especial?.id, "consumivel:" + i.chave, ...(i.efeitos.formas ?? []).map((f) => f.id)]));
+    // A jornada original tem o inventário fixo abaixo; o arsenal das torres de anime e os
+    // itens dos outros animes somam o resto.
+    const doArsenal = new Set([...itensDoArsenal, ...itensDosOutrosAnimes].flatMap((i) => [i.efeitos.golpe?.id, i.efeitos.habilidade?.id, i.efeitos.especial?.id, "consumivel:" + i.chave, ...(i.efeitos.formas ?? []).map((f) => f.id)]));
     const contar = (prefixo: string) => acoes.filter((id) => id.startsWith(prefixo) && !doArsenal.has(id)).length;
     assert.deepEqual(
       {
