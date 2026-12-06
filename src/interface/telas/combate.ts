@@ -1,5 +1,5 @@
 import { nomesDosTiposDeDano } from "../../dados/catalogo.ts";
-import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
+import { retratoDoAndar, retratoPorNome } from "../../dados/icones-ilustrados.ts";
 import { andarDaTorre, inimigoDaPartida } from "../../dados/torres.ts";
 import type { AcaoDeCombate, EstadoDaPartida } from "../../dominio/tipos.ts";
 import { acoesDisponiveis, intencao, opcoesDeForma } from "../../motor/combate.ts";
@@ -105,7 +105,8 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
   const formas = b?.formas ?? [];
   // A silhueta mostra a transformação mais recente; as duas aparecem nos chips.
   const forma = formas.at(-1);
-  const retrato = retratoDoAndar(estado.torre, dados.numero);
+  // Na clássica o retrato vem do nome: a jornada original de 20 andares tem outros inimigos por andar.
+  const retrato = estado.torre === "classica" ? retratoPorNome(inimigo.nome) : retratoDoAndar(estado.torre, dados.numero);
   const arte = retrato
     ? `<img class="retrato-inimigo" src="${esc(retrato)}" alt="" width="176" height="176" decoding="async">`
     : `<span>${esc(inimigo.simbolo)}</span>`;

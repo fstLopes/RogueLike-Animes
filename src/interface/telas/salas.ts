@@ -1,5 +1,5 @@
 import { tiposDeSala } from "../../dados/andares.ts";
-import { retratoDoAndar } from "../../dados/icones-ilustrados.ts";
+import { ICONE_DA_TORRE_CLASSICA, retratoDoAndar } from "../../dados/icones-ilustrados.ts";
 import { NOMES_DE_SALA, iconeDeSala, type TipoVisualDeSala } from "../icones-de-sala.ts";
 import { catalogo, nomesDosSlots, raridades } from "../../dados/catalogo.ts";
 import { andarDaTorre, idsDasTorres, rotasDaPartida, salasDoAndar as salasPrevistas, torreDe, torres } from "../../dados/torres.ts";
@@ -159,10 +159,10 @@ function telaDeDerrota(estado: EstadoDaPartida): string {
   );
 }
 
-/** Carta compacta de uma torre na tela inicial: nome, arte do chefe final e faixa "Subir". */
+/** Carta compacta de uma torre na tela inicial: nome, arte do chefe final (ou o ícone da clássica) e faixa "Subir". */
 function cartaDaTorre(id: (typeof idsDasTorres)[number]): string {
   const t = torres[id];
-  const chefeFinal = id === "classica" ? undefined : retratoDoAndar(id, t.total);
+  const chefeFinal = id === "classica" ? ICONE_DA_TORRE_CLASSICA : retratoDoAndar(id, t.total);
   const arte = chefeFinal
     ? `<img class="torre-retrato" src="${esc(chefeFinal)}" alt="" width="176" height="176" loading="lazy" decoding="async">`
     : `<span class="torre-simbolo" aria-hidden="true">${esc(t.simbolo)}</span>`;
@@ -188,7 +188,9 @@ function cartaDeContinuar(estado: EstadoDaPartida): string {
   return botao(
     "continuar-jornada",
     null,
-    `<span class="torre-simbolo" aria-hidden="true">${esc(torre.simbolo)}</span>` +
+    (estado.torre === "classica"
+      ? `<img class="torre-simbolo" src="${esc(ICONE_DA_TORRE_CLASSICA)}" alt="" width="44" height="44">`
+      : `<span class="torre-simbolo" aria-hidden="true">${esc(torre.simbolo)}</span>`) +
       `<span class="continuar-texto"><small>Jornada salva</small><strong>Continuar · ${esc(torre.nome)}</strong>` +
       `<span>Andar ${estado.andar} de ${torre.total} · nível ${estado.nivel} · ${estado.itens.length} itens</span></span>` +
       `<span class="torre-subir" aria-hidden="true">Continuar ›</span>`,

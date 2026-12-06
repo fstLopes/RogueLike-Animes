@@ -39,15 +39,18 @@ interface InimigoDoManifesto {
   nome: string;
   torre: IdDaTorre;
   obra: string;
-  arco: string;
+  /** Ausentes nos retratos inéditos da torre clássica. */
+  arco?: string;
   andares: number[];
-  papel: "comum" | "subchefe" | "chefe";
+  papel?: "comum" | "subchefe" | "chefe";
   arquivo: string;
   provisorio?: boolean;
 }
 interface Manifesto {
   itens: Record<string, ItemDoManifesto>;
   inimigos: InimigoDoManifesto[];
+  /** Ícones das torres (hoje só a clássica) e o retrato de cada andar dela. */
+  torres?: Record<string, { nome: string; arquivo: string }>;
 }
 
 const textoDoManifesto = readFileSync(new URL("manifesto.json", PUBLICO), "utf8");
@@ -234,6 +237,9 @@ const NOMES_DE_SLOT: Record<Slot, string> = {
 };
 const NOMES_DE_PAPEL = { comum: "Comum", subchefe: "Subchefe", chefe: "Chefe" } as const;
 
+const artigoDeTorre = (t: { nome: string; arquivo: string }) =>
+  `<article data-tipo="torre" data-obra="${esc(t.nome)}"><a href="${t.arquivo}"><img src="${t.arquivo}" alt="" width="96" height="96" loading="lazy" decoding="async"><strong>${esc(t.nome)}</strong></a><small>Ícone da torre</small></article>`;
+
 function refazerGaleria(): void {
   const arquivo = new URL("index.html", PUBLICO);
   const original = readFileSync(arquivo, "utf8");
@@ -243,21 +249,27 @@ function refazerGaleria(): void {
       (i) =>
         `<article data-tipo="item" data-obra="${esc(i.obra)}"><a href="${i.arquivo}"><img src="${i.arquivo}" alt="" width="96" height="96" loading="lazy" decoding="async"><strong>${esc(i.nome)}</strong></a><small>${NOMES_DE_SLOT[i.slot]} · ${raridades[i.raridade]} · ${i.chave}</small></article>`,
     ),
-    ...manifesto.inimigos.map(
-      (m) =>
-        `<article data-tipo="inimigo" data-obra="${esc(m.obra)}"><a href="${m.arquivo}"><img src="${m.arquivo}" alt="" width="96" height="96" loading="lazy" decoding="async"><strong>${esc(m.nome)}</strong></a><small>${esc(m.arco)} · ${NOMES_DE_PAPEL[m.papel]} · Andar ${m.andares.join(" / ")}</small></article>`,
-    ),
+    ...manifesto.inimigos.flatMap((m, i) => [
+      // O ícone de uma torre vem logo antes do primeiro retrato dela.
+      ...Object.entries(manifesto.torres ?? {})
+        .filter(([id]) => manifesto.inimigos.findIndex((n) => n.torre === id) === i)
+        .map(([, t]) => artigoDeTorre(t)),
+      `<article data-tipo="inimigo" data-obra="${esc(m.obra)}"><a href="${m.arquivo}"><img src="${m.arquivo}" alt="" width="96" height="96" loading="lazy" decoding="async"><strong>${esc(m.nome)}</strong></a><small>${m.arco && m.papel ? `${esc(m.arco)} · ${NOMES_DE_PAPEL[m.papel]}` : esc(m.obra)} · Andar ${m.andares.join(" / ")}</small></article>`,
+    ]),
+    ...Object.entries(manifesto.torres ?? {})
+      .filter(([id]) => !manifesto.inimigos.some((n) => n.torre === id))
+      .map(([, t]) => artigoDeTorre(t)),
   ];
   html = html.replace(/<main>[\s\S]*<\/main>/, `<main>${artigos.join("")}</main>`);
   const obrasDasTorres = [...new Set(manifesto.inimigos.map((m) => m.obra))];
-  const torresDeAnime = obrasDasTorres.length;
   const obras = [...obrasDasTorres, ...new Set(Object.values(manifesto.itens).map((i) => i.obra).filter((o) => !obrasDasTorres.includes(o)))];
-  const temOutros = obras.length > torresDeAnime;
-  const porExtenso = ["zero", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"][torresDeAnime] ?? String(torresDeAnime);
+  const iconesDeTorre = Object.values(manifesto.torres ?? {}).map((t) => `o ícone da ${t.nome}`);
   html = html.replace(
     /<header><h1>Ícones da Torre do Eclipse<\/h1><p>[^<]*<\/p><\/header>/,
-    `<header><h1>Ícones da Torre do Eclipse</h1><p>${Object.keys(manifesto.itens).length} itens e ${manifesto.inimigos.length} inimigos das ${porExtenso} torres de anime${temOutros ? " e dos outros animes" : ""}.</p></header>`,
+    `<header><h1>Ícones da Torre do Eclipse</h1><p>${Object.keys(manifesto.itens).length} itens${iconesDeTorre.length ? ", " : " e "}${manifesto.inimigos.length} retratos de inimigos${iconesDeTorre.length ? ` e ${iconesDeTorre.join(", ")}` : ""}.</p></header>`,
   );
+  if (manifesto.torres && !html.includes(`<option value="torre">`))
+    html = html.replace(/(<select id="tipo">[\s\S]*?)(<\/select>)/, `$1<option value="torre">Torres</option>$2`);
   html = html.replace(/(<select id="obra"><option value="">Todos<\/option>)[\s\S]*?(<\/select>)/, `$1${obras.map((o) => `<option>${esc(o)}</option>`).join("")}$2`);
   writeFileSync(arquivo, comFimDeLinha(original, html));
 }
