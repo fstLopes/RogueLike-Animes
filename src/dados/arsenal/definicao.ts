@@ -55,7 +55,11 @@ export type Camada =
   | "punho-gigante"
   | "nuvens"
   | "sabio"
-  | "chifre";
+  | "chifre"
+  | "bigodes"
+  | "faiscas"
+  | "sobrancelhas"
+  | "vapor-ombros";
 
 export interface VisualDeForma {
   /** Cor da aura e dos efeitos. */

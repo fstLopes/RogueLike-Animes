@@ -75,8 +75,10 @@ próprios tempos, raios, cores, peso e partículas.
 1. Crie o item em `src/dados/catalogo.ts` com ids únicos (`golpe:…`,
    `habilidade:…`, `especial:…`, `forma:…`).
 2. Registre a animação em `golpes.ts`, `inimigos.ts` (especiais) ou `formas.ts`.
-   Para formas, adicione também o visual ativo em `src/estilos/formas.css`
-   e, se precisar, uma camada nova em `src/interface/heroi.ts`.
+   Para formas, descreva o visual no corpo em `src/interface/visual-das-formas.ts`
+   (cores, traços, pose, ritmo, contorno) e, se precisar de um traço novo, desenhe-o
+   dentro da parte do corpo certa em `src/interface/heroi.ts` e ligue-o em
+   `src/estilos/formas.css` (veja "Transformações no corpo do herói" abaixo).
 3. Rode `npm test`. O teste `tests/animacoes.test.ts` falha se alguma ação ficar
    sem animação, se duas ações dividirem a mesma sequência ou se houver entradas órfãs.
 
@@ -178,7 +180,41 @@ aparece uma vez só, como na regra.
 
 ## Transformações
 
-Cada forma tem entrada (animação), visual ativo (CSS em `src/estilos/formas.css`, visível mesmo com a arena parada) e saída.
+Cada forma tem entrada (animação), visual ativo no corpo do herói (visível mesmo com a arena parada) e saída.
+
+### Transformações no corpo do herói
+
+O herói da arena é um esqueleto de grupos SVG (`src/interface/heroi.ts`):
+`h-escala › h-ritmo › h-pose`, e dentro dele as costas (`h-costas`: asa, kagune,
+caudas, atrás do corpo), o corpo (`h-corpo` com pernas, `h-tronco-g`, `h-cabeca-g` e
+`h-braco-g`) e o entorno (`h-entorno-tras` e `h-entorno`: tambores, espiral, vapor,
+faíscas, nuvens). Cada traço de forma fica dentro da parte onde nasce: orelhas,
+chifre, cabelos e marcas do rosto na cabeça; marcas, manchas e chamas dos ombros no
+tronco; punho gigante, garras e lâmina no braço; caudas no quadril. Por isso todo
+movimento do herói (avanço, esquiva, golpe, recuo de dano, quique, pose) leva os
+traços junto, sem deslizar.
+
+- **Aura no contorno:** o filtro `#f-forma` dilata a silhueta inteira (corpo, orelhas,
+  cabelo, caudas) e pinta brilho, manto (Kurama, Gear 4, Kaioken), sombra (Black Asta,
+  Demônio Negro) e um halo externo com a cor da segunda forma. Acende e apaga por
+  transição.
+- **Visual de cada forma:** `src/interface/visual-das-formas.ts`. As 14 formas do
+  catálogo original têm tabela própria; as das torres de anime vêm dos dados
+  (`VisualDeForma`) com ajustes de personalidade (pose, contorno, traços extras).
+- **Duas formas ativas:** a ativada por último define a silhueta (cores do corpo,
+  pose, ritmo, contorno). A outra mantém os traços que não disputam região do corpo
+  (com as próprias cores), o halo externo e as partículas. Regiões: cabelo, topo da
+  cabeça, olhos, bochechas, pele, mão, costas e quadril; vapor, faíscas, chamas e
+  anéis sempre se somam. A escala fica com a maior das duas.
+- **Transições:** `src/animacoes/transicoes-de-forma.ts`. `vestirForma` liga a forma e
+  faz cada traço novo crescer do ponto do corpo onde nasce; `despirForma` recolhe os
+  traços e devolve o corpo à outra forma ou ao normal. Cores, pose, escala e aura mudam
+  por transição CSS.
+- **Golpe e dano:** durante o golpe o herói ganha a classe `em-acao` (o braço estica
+  com punho, garras ou lâmina); ao levar dano, `atingido` (cabeça e tronco recuam e a
+  aura acende).
+- **Continuidade:** a arena é redesenhada depois de cada turno; a variável `--fase`
+  (tirada do relógio) faz caudas, aura e vapor continuarem do mesmo ponto.
 
 | Id da forma | Forma | Item | Requisito | Entrada e visual ativo |
 |---|---|---|---|---|

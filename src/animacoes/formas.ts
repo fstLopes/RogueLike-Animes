@@ -1,25 +1,19 @@
 // Entrada e saída de cada transformação. O visual ativo entre os turnos vem do
-// CSS (src/estilos/formas.css), pelo atributo data-forma do herói, e continua
-// visível mesmo com as animações desligadas.
+// esqueleto do herói (src/interface/heroi.ts + visual-das-formas.ts + estilos/formas.css)
+// e continua visível mesmo com as animações desligadas. vestirForma/despirForma
+// fazem os traços crescerem e recolherem a partir da parte do corpo onde nascem.
 import type { Cena } from "./cena.ts";
 import type { AnimacaoDeForma } from "./contexto.ts";
 import { juntos } from "./diretor.ts";
-import { anel, brotar, clarao, luz, mover, murchar, numero, particulas, raio, rotulo, tremor, type FormaDeParticula } from "./efeitos.ts";
-
-function aplicar(c: Cena, id: string) {
-  c.heroi.dataset.forma = id;
-}
-
-function remover(c: Cena) {
-  c.heroi.dataset.forma = "";
-}
+import { anel, clarao, luz, mover, numero, particulas, raio, rotulo, tremor, type FormaDeParticula } from "./efeitos.ts";
+import { despirForma, vestirForma } from "./transicoes-de-forma.ts";
 
 /** Saída padrão por "família" de transformação. */
-function saidaCom(cor: string, forma: FormaDeParticula, camadas: string[], extra?: (c: Cena) => Promise<void>) {
-  return async (c: Cena) => {
+function saidaCom(cor: string, forma: FormaDeParticula, extra?: (c: Cena) => Promise<void>) {
+  return async (c: Cena, id: string) => {
     const centro = c.heroiCentro;
     await juntos(
-      ...camadas.map((s) => murchar(c, s, 420)),
+      despirForma(c, id),
       particulas(c, centro, { cor, forma, quantidade: 12, distancia: 60, direcao: -90, abertura: 160, duracao: 760 }),
       c.d.animar(
         c.heroi,
@@ -34,7 +28,6 @@ function saidaCom(cor: string, forma: FormaDeParticula, camadas: string[], extra
       ),
       extra ? extra(c) : Promise.resolve(),
     );
-    remover(c);
     await juntos(mover(c, c.heroi, { dy: 4, escala: 0.97, duracao: 360, pausa: 0.3 }), rotulo(c, "Forma encerrada", "#cdbbe0", 700));
   };
 }
@@ -49,8 +42,8 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
           duration: 180,
         });
       }
-      aplicar(c, id);
       await juntos(
+        vestirForma(c, id),
         particulas(c, c.heroiCentro, {
           cor: "#ffe3ea",
           forma: "fumaca",
@@ -64,37 +57,41 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         rotulo(c, "Gear 2", "#ff9fb1"),
       );
     },
-    saida: saidaCom("#ffe3ea", "fumaca", [".acc-vapor"]),
+    saida: saidaCom("#ffe3ea", "fumaca"),
   },
 
   // Gear 3: o polegar infla o braço até um punho gigante.
   "forma:gear-3": {
     entrada: async (c, id) => {
       await mover(c, c.heroi, { dx: -6, giro: -6, duracao: 300, pausa: 0.5 });
-      aplicar(c, id);
-      await juntos(brotar(c, ".acc-punho-gigante", 520, "0% 50%"), tremor(c, 4, 300), rotulo(c, "Gear 3", "#ffb08a"));
+      await juntos(
+        vestirForma(c, id), tremor(c, 4, 300), rotulo(c, "Gear 3", "#ffb08a"));
       await anel(c, c.mao, { cor: "#ffb08a", raio: 40, espessura: 4 });
     },
-    saida: saidaCom("#ffe3ea", "fumaca", [".acc-punho-gigante"]),
+    saida: saidaCom("#ffe3ea", "fumaca"),
   },
 
   // Gear 4: o corpo infla, ganha marcas escuras e começa a quicar.
   "forma:gear-4": {
     entrada: async (c, id) => {
-      await c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(1.22,1.12)" }, { transform: "scale(1.12)" }], {
-        duration: 520,
-        easing: "cubic-bezier(.2,.9,.3,1.3)",
+      // O corpo cresce pela escala da forma (transição do CSS); aqui só o "sopro" que infla.
+      await c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(1.06,.94)" }, { transform: "scale(1)" }], {
+        duration: 260,
       });
-      aplicar(c, id);
       await juntos(
+        vestirForma(c, id),
+        c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(1.08,1.02)" }, { transform: "scale(1)" }], {
+          duration: 520,
+          easing: "cubic-bezier(.2,.9,.3,1.3)",
+        }),
         anel(c, c.heroiCentro, { cor: "#3a0f16", raio: 80, espessura: 8 }),
         particulas(c, c.heroiCentro, { cor: "#ffe3ea", forma: "fumaca", quantidade: 16, distancia: 70, duracao: 1000, tamanho: 16 }),
         tremor(c, 6),
         rotulo(c, "Gear 4", "#ff6a7a"),
       );
     },
-    saida: saidaCom("#ffe3ea", "fumaca", [".acc-marcas"], (c) =>
-      c.d.animar(c.heroi, [{ transform: "scale(1.12)" }, { transform: "scale(.9,.95)" }, { transform: "scale(1)" }], { duration: 600 }),
+    saida: saidaCom("#ffe3ea", "fumaca", (c) =>
+      c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(.92,.96)" }, { transform: "scale(1)" }], { duration: 600 }),
     ),
   },
 
@@ -106,8 +103,8 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         await c.d.esperar(170);
       }
       await clarao(c, "#ffffff", 360, 0.9);
-      aplicar(c, id);
       await juntos(
+        vestirForma(c, id),
         c.d.animar(
           c.heroi,
           [{ transform: "scale(1,1)" }, { transform: "scale(1.2,.8)" }, { transform: "scale(.85,1.2)" }, { transform: "scale(1,1)" }],
@@ -117,22 +114,20 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         rotulo(c, "Gear 5", "#ffffff"),
       );
     },
-    saida: saidaCom("#ffffff", "fumaca", [".acc-cabelo-nuvem", ".acc-nuvens"]),
+    saida: saidaCom("#ffffff", "fumaca"),
   },
 
   // Manto da Kurama: bolhas de chakra sobem, o contorno de chamas e as caudas aparecem.
   "forma:manto-da-kurama": {
     entrada: async (c, id) => {
       await particulas(c, c.heroiCentro, { cor: "#ff9a3c", forma: "bolha", quantidade: 16, distancia: 70, convergir: true, duracao: 620 });
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-chamas", 420),
-        brotar(c, ".acc-caudas", 520, "0% 100%"),
+        vestirForma(c, id),
         luz(c, c.heroiCentro, { cor: "#ff9a3c", raio: 80, duracao: 600 }),
         rotulo(c, "Manto da Kurama", "#ff9a3c"),
       );
     },
-    saida: saidaCom("#ff9a3c", "bolha", [".acc-chamas", ".acc-caudas"]),
+    saida: saidaCom("#ff9a3c", "bolha"),
   },
 
   // Modo Chakra: explosão dourada, marcas no corpo e muitas caudas.
@@ -143,15 +138,14 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         luz(c, c.heroiCentro, { cor: "#ffd34d", raio: 60, duracao: 700 }),
       );
       await clarao(c, "#fff1a8", 260, 0.7);
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-caudas", 600, "0% 100%"),
+        vestirForma(c, id),
         anel(c, c.heroiCentro, { cor: "#ffd34d", raio: 90, espessura: 5 }),
         tremor(c, 6),
         rotulo(c, "Modo Chakra da Kurama", "#ffd34d"),
       );
     },
-    saida: saidaCom("#ffd34d", "ponto", [".acc-caudas", ".acc-marcas", ".acc-chamas"]),
+    saida: saidaCom("#ffd34d", "ponto"),
   },
 
   // Super Saiyajin: grito, aura dourada em picos, faíscas e cabelo dourado.
@@ -166,8 +160,8 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
           { cor: "#fff3a0", espessura: 2, duracao: 260, desvio: 12, atraso: i * 90 },
         );
       await c.d.esperar(260);
-      aplicar(c, id);
       await juntos(
+        vestirForma(c, id),
         clarao(c, "#ffe36b", 300, 0.6),
         particulas(
           c,
@@ -177,7 +171,7 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         rotulo(c, "Super Saiyajin", "#ffe36b"),
       );
     },
-    saida: saidaCom("#ffe36b", "faisca", [".acc-cabelo-dourado"]),
+    saida: saidaCom("#ffe36b", "faisca"),
   },
 
   // Black Asta: partículas negras convergem e uma asa rasga as costas.
@@ -192,15 +186,14 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         duracao: 620,
         tamanho: 12,
       });
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-asa", 460, "100% 50%"),
+        vestirForma(c, id),
         anel(c, c.heroiCentro, { cor: "#1a1020", raio: 90, espessura: 10 }),
         tremor(c, 7),
         rotulo(c, "Black Asta", "#b8a8c8"),
       );
     },
-    saida: saidaCom("#0b0710", "fumaca", [".acc-asa", ".acc-chifre"]),
+    saida: saidaCom("#0b0710", "fumaca"),
   },
 
   // Amaru: anel de tambores aparece e o corpo cresce entre relâmpagos.
@@ -208,10 +201,9 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
     entrada: async (c, id) => {
       void raio(c, { x: c.heroiCentro.x + 20, y: -10 }, c.heroiCentro, { cor: "#8fd0ff", espessura: 5, duracao: 360 });
       await clarao(c, "#d9eeff", 220, 0.6);
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-tambores", 520),
-        c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(1.3)" }, { transform: "scale(1.22)" }], { duration: 520 }),
+        vestirForma(c, id),
+        c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], { duration: 520 }),
         rotulo(c, "Amaru", "#8fd0ff"),
       );
       for (let i = 0; i < 3; i++) {
@@ -219,8 +211,8 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         await c.d.esperar(140);
       }
     },
-    saida: saidaCom("#8fd0ff", "faisca", [".acc-tambores"], (c) =>
-      c.d.animar(c.heroi, [{ transform: "scale(1.22)" }, { transform: "scale(1)" }], { duration: 500 }),
+    saida: saidaCom("#8fd0ff", "faisca", (c) =>
+      c.d.animar(c.heroi, [{ transform: "scale(1)" }, { transform: "scale(.94)" }, { transform: "scale(1)" }], { duration: 500 }),
     ),
   },
 
@@ -228,24 +220,21 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
   "forma:leopardo-hibrido": {
     entrada: async (c, id) => {
       await mover(c, c.heroi, { dy: 10, escala: 0.9, giro: 6, duracao: 340, pausa: 0.5 });
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-orelhas", 300),
-        brotar(c, ".acc-garras", 360),
+        vestirForma(c, id),
         particulas(c, c.heroiCentro, { cor: "#ffc86a", forma: "pena", quantidade: 10, distancia: 50, duracao: 600 }),
         rotulo(c, "Leopardo Híbrido", "#ffc86a"),
       );
     },
-    saida: saidaCom("#ffc86a", "pena", [".acc-orelhas", ".acc-garras", ".acc-manchas"]),
+    saida: saidaCom("#ffc86a", "pena"),
   },
 
   // Forma Motosserra: puxa a corda, as lâminas saem com faíscas e vibram.
   "forma:forma-motosserra": {
     entrada: async (c, id) => {
       await mover(c, c.heroi, { dx: -4, dy: -4, giro: 10, duracao: 220, pausa: 0.2 });
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-serra", 300, "50% 100%"),
+        vestirForma(c, id),
         particulas(c, { x: c.heroiCentro.x, y: c.heroiCentro.y - 60 }, { cor: "#ffcf5c", quantidade: 16, distancia: 60, duracao: 500 }),
         c.d.animar(
           c.heroi,
@@ -261,7 +250,7 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         rotulo(c, "Forma Motosserra", "#ff6a7a"),
       );
     },
-    saida: saidaCom("#ffcf5c", "faisca", [".acc-serra"]),
+    saida: saidaCom("#ffcf5c", "faisca"),
   },
 
   // Explosão de 100%: contador sobe, a aura gira e o cabelo se ergue.
@@ -271,24 +260,23 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         void numero(c, { x: c.heroiCentro.x, y: c.heroiCentro.y - 60 }, p, "aviso");
         await c.d.esperar(230);
       }
-      aplicar(c, id);
-      await juntos(brotar(c, ".acc-espiral", 520), clarao(c, "#e7b6ff", 320, 0.5), tremor(c, 6), rotulo(c, "Explosão de 100%", "#e7b6ff"));
+      await juntos(
+        vestirForma(c, id),clarao(c, "#e7b6ff", 320, 0.5), tremor(c, 6), rotulo(c, "Explosão de 100%", "#e7b6ff"));
     },
-    saida: saidaCom("#e7b6ff", "ponto", [".acc-espiral", ".acc-cabelo-erguido"]),
+    saida: saidaCom("#e7b6ff", "ponto"),
   },
 
   // Kagune Rinkaku: tentáculos vermelhos irrompem das costas.
   "forma:kagune-rinkaku": {
     entrada: async (c, id) => {
       await mover(c, c.heroi, { dy: 4, giro: -6, duracao: 260, pausa: 0.5 });
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-kagune", 520, "100% 100%"),
+        vestirForma(c, id),
         particulas(c, c.heroiCentro, { cor: "#c3263a", quantidade: 10, distancia: 60, direcao: 180, abertura: 120 }),
         rotulo(c, "Kagune Rinkaku", "#ff5b6e"),
       );
     },
-    saida: saidaCom("#c3263a", "estilhaco", [".acc-kagune"]),
+    saida: saidaCom("#c3263a", "estilhaco"),
   },
 
   // Modo Sábio: energia da natureza entra devagar; olhos com pigmento laranja.
@@ -298,13 +286,12 @@ export const animacoesDeForma: Record<string, AnimacaoDeForma> = {
         particulas(c, c.heroiCentro, { cor: "#9ef0b0", forma: "folha", quantidade: 14, distancia: 90, convergir: true, duracao: 900 }),
         mover(c, c.heroi, { dy: 2, duracao: 900, pausa: 0.6 }),
       );
-      aplicar(c, id);
       await juntos(
-        brotar(c, ".acc-sabio", 300),
+        vestirForma(c, id),
         luz(c, c.heroiCentro, { cor: "#9ef0b0", raio: 70, duracao: 600, pico: 0.5 }),
         rotulo(c, "Modo Sábio", "#ffb15c"),
       );
     },
-    saida: saidaCom("#9ef0b0", "folha", [".acc-sabio"]),
+    saida: saidaCom("#9ef0b0", "folha"),
   },
 };

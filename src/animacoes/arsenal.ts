@@ -5,10 +5,10 @@ import { acoesDoArsenal, formasDoArsenal } from "../dados/arsenal/index.ts";
 import { catalogo } from "../dados/catalogo.ts";
 import type { Desenho, EstiloDeEspecial, ParametrosDeAnimacao, VisualDeForma } from "../dados/arsenal/definicao.ts";
 import { torres } from "../dados/torres.ts";
-import { aplicarFormaGerada, removerFormaGerada } from "../interface/heroi.ts";
 import type { Cena, Ponto } from "./cena.ts";
 import type { AnimacaoDeForma, AnimacaoDeGolpe, AnimacaoInimiga, ContextoDeGolpe } from "./contexto.ts";
 import { juntos } from "./diretor.ts";
+import { despirForma, vestirForma } from "./transicoes-de-forma.ts";
 import {
   anel,
   angulo,
@@ -22,7 +22,6 @@ import {
   luz,
   marcas,
   mover,
-  murchar,
   numero,
   onda,
   particulas,
@@ -326,22 +325,19 @@ function animacaoDeForma(nome: string, v: VisualDeForma & { cor: string }): Anim
         particulas(c, c.heroiCentro, { cor: v.aura, forma: v.particula, quantidade: 16, distancia: 70, convergir: true, duracao: 420 }),
         luz(c, c.heroiCentro, { cor: v.aura, raio: 60, duracao: 420, pico: 0.8 }),
       );
-      c.heroi.dataset.forma = id;
-      aplicarFormaGerada(c.heroi, id);
       await juntos(
+        vestirForma(c, id),
         anel(c, c.heroiCentro, { cor: v.aura, raio: 80 * (v.escala ?? 1), espessura: 5, duracao: 460 }),
         particulas(c, c.heroiCentro, { cor: v.aura, forma: v.particula, quantidade: 14, distancia: 80, direcao: -90, abertura: 200, duracao: 760 }),
         (v.escala ?? 1) > 1.1 ? tremor(c, 6, 320) : clarao(c, v.aura, 180, 0.35),
         rotulo(c, nome, v.aura),
       );
     },
-    saida: async (c) => {
+    saida: async (c, id) => {
       await juntos(
-        ...v.camadas.map((camada) => murchar(c, ".acc-" + camada, 380)),
+        despirForma(c, id),
         particulas(c, c.heroiCentro, { cor: v.aura, forma: v.particula, quantidade: 10, distancia: 56, direcao: -90, abertura: 160, duracao: 700 }),
       );
-      c.heroi.dataset.forma = "";
-      removerFormaGerada(c.heroi);
       await juntos(mover(c, c.heroi, { dy: 4, escala: 0.97, duracao: 340, pausa: 0.3 }), rotulo(c, "Forma encerrada", "#cdbbe0", 700));
     },
   };
