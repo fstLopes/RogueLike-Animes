@@ -59,6 +59,13 @@ inexistente com a mesma resposta (401), bloqueio após muitas tentativas (429),
   (pederneira), **poder** (Hiken e El Thor), **transformação com término** (Gear 2:
   entrada, 3 turnos ativa com vapor visível e arena parada, saída), silhuetas de
   seis formas, **golpe final** antes da tela de vitória.
+- `npm run test:formas-integradas`: em todas as formas, cada traço está no grupo da
+  parte do corpo onde nasce, encosta nela e não muda de posição em relação a ela
+  durante avanço, esquiva, golpe e recuo de dano; seis combinações de duas formas;
+  e oito lutas reais (Manto da Kurama, Super Saiyajin, Gear 4, Gear 5, Amaru,
+  Leopardo, Black Asta e Kurama + Super Saiyajin) amostradas quadro a quadro na
+  ativação, golpe, dano recebido e fim da forma (nenhum traço some ou pisca, e
+  nenhum oscila mais que 16 px em relação ao corpo enquanto o herói se desloca).
 - Três cliques seguidos numa habilidade resolvem um único turno (energia e dano uma vez).
 - **Pular** encerra a sequência da Excalibur em cerca de 0,3 s e o turno fecha normalmente.
 - Animações **desligadas**: turno resolvido em poucos milissegundos.

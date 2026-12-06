@@ -1,5 +1,5 @@
 // Toda transformação nova das torres de anime entra, fica visível entre os turnos
-// (visual gerado pelos dados) e sai sem erro de JavaScript.
+// (visual gerado pelos dados, vestido no corpo) e sai sem erro de JavaScript.
 //   URL_DO_JOGO=http://localhost:4173/ npm run test:formas
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -28,7 +28,8 @@ for (const item of itensDoArsenal) {
     await p.evaluate((id) => (globalThis as any).torre.comandar({ tipo: "turno", acaoId: id }), acao.id);
     await p.waitForFunction(() => !(globalThis as any).torre.ocupado);
     assert.equal(await p.getAttribute("[data-heroi]", "data-forma"), f.id);
-    assert.ok((await p.getAttribute("[data-heroi]", "data-forma-gerada")) !== null, f.id + " sem visual gerado");
+    assert.ok(((await p.getAttribute("[data-heroi]", "data-formas")) ?? "").includes(f.id), f.id + " sem visual no corpo");
+    assert.ok(await p.getAttribute("[data-heroi]", "data-contorno"), f.id + " sem aura no contorno");
     // gasta os turnos até a forma acabar
     for (let i = 0; i < 8; i++) {
       const ativa = await p.evaluate(() => (globalThis as any).torre.estado.batalha?.formas.length);
@@ -38,7 +39,7 @@ for (const item of itensDoArsenal) {
       await p.waitForFunction(() => !(globalThis as any).torre.ocupado);
     }
     assert.equal(await p.getAttribute("[data-heroi]", "data-forma"), "");
-    assert.equal(await p.getAttribute("[data-heroi]", "data-forma-gerada"), null);
+    assert.equal(await p.getAttribute("[data-heroi]", "data-camadas"), null);
     n++;
   }
 }

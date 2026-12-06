@@ -5,7 +5,7 @@ import type { AcaoDeCombate, EstadoDaPartida } from "../../dominio/tipos.ts";
 import { acoesDisponiveis, intencao, opcoesDeForma } from "../../motor/combate.ts";
 import { atributos, chanceDeCritico, chanceDeEsquiva, duracaoDaForma, efeitos, itemPorId, temPrevisao, energiaDoGolpe } from "../../motor/consultas.ts";
 import { regras } from "../../motor/regras.ts";
-import { atributosDaFormaGerada, heroiSvg } from "../heroi.ts";
+import { heroiDaArena } from "../heroi.ts";
 import { arteDoItem, botao, esc, historia, medidor } from "../html.ts";
 
 /** Como cada tipo de ação aparece: ícone, rótulo e cor (classe). */
@@ -103,8 +103,7 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
   const inimigo = inimigoDaPartida(estado);
   const regiao = dados.regiao;
   const formas = b?.formas ?? [];
-  // A silhueta mostra a transformação mais recente; as duas aparecem nos chips.
-  const forma = formas.at(-1);
+  // Até duas formas no mesmo corpo: a mais recente define a silhueta (visual-das-formas.ts).
   // Na clássica o retrato vem do nome: a jornada original de 20 andares tem outros inimigos por andar.
   const retrato = estado.torre === "classica" ? retratoPorNome(inimigo.nome) : retratoDoAndar(estado.torre, dados.numero);
   const arte = retrato
@@ -134,7 +133,7 @@ export function arenaDeCombate(estado: EstadoDaPartida): string {
         chancesDoHeroi(estado) +
         `</div>`
       : "") +
-    `<div class="heroi" data-heroi data-forma="${esc(forma?.id ?? "")}"${atributosDaFormaGerada(forma?.id)}>${heroiSvg()}</div>` +
+    heroiDaArena(formas.map((f) => f.id)) +
     `<div class="combat-fx" data-fx aria-hidden="true"></div>` +
     `</div>`
   );

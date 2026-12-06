@@ -8,6 +8,7 @@ import { Diretor, juntos } from "./diretor.ts";
 import { anel, clarao, luz, numero, reacaoDoInimigo, rotulo, painelManga } from "./efeitos.ts";
 import { golpeFinal, quedaDoHeroi } from "./inimigos.ts";
 import { animacaoDaAcao, registroDeEvasivas, registroDeFormas, registroInimigo } from "./registro.ts";
+import { despirSemAnimacao, vestirSemAnimacao } from "./transicoes-de-forma.ts";
 
 type Evento<T extends EventoDoTurno["tipo"]> = Extract<EventoDoTurno, { tipo: T }>;
 
@@ -95,6 +96,11 @@ function mostrarDanoRecebido(c: Cena, eventos: EventoDoTurno[]): void {
     void numero(c, { x: c.heroiCentro.x, y: c.heroiCentro.y - 30 }, `ABSORVEU ${dano.absorvido}`, "absorvido");
     void anel(c, c.heroiCentro, { cor: "#8bdfff", raio: 46, espessura: 3, duracao: 360 });
   }
+  // Recuo de dano: cabeça, tronco e todos os traços da forma recuam juntos.
+  if (dano.valor > 0) {
+    c.heroi.classList.add("atingido");
+    void c.d.esperar(300).then(() => c.heroi.classList.remove("atingido"));
+  }
   if (dano.bloqueado) {
     void numero(c, c.heroiCentro, `BLOQUEIO −${dano.valor}`, "bloqueio", 80);
     void luz(c, { x: c.heroiCentro.x + 24, y: c.heroiCentro.y }, { cor: "#8bdfff", raio: 40, duracao: 320 });
@@ -150,7 +156,14 @@ async function tocarCompleto(c: Cena, eventos: EventoDoTurno[], estadoFinal: Est
     if (!c.d.pulado) void painelManga(c, acao.nome.toUpperCase(), "forma", 1100);
     ctx.impacto();
   } else {
-    await animacaoDaAcao(acao.animacaoId)(ctx);
+    // No golpe, o braço (com punho, garras ou lâmina da forma) estica para o alvo.
+    const golpeia = ["basico", "golpe", "habilidade"].includes(acao.categoria) && acao.animacaoId !== "basico:defender";
+    if (golpeia) c.heroi.classList.add("em-acao");
+    try {
+      await animacaoDaAcao(acao.animacaoId)(ctx);
+    } finally {
+      c.heroi.classList.remove("em-acao");
+    }
     ctx.impacto();
   }
   c.d.ritmo = 1;
@@ -181,8 +194,7 @@ async function tocarCompleto(c: Cena, eventos: EventoDoTurno[], estadoFinal: Est
     ctxInimigo.impacto();
   }
 
-  const fim = primeiro(eventos, "formaEncerrada");
-  if (fim) await registroDeFormas[fim.formaId]?.saida(c);
+  for (const fim of eventos) if (fim.tipo === "formaEncerrada") await registroDeFormas[fim.formaId]?.saida(c, fim.formaId);
   if (primeiro(eventos, "derrota")) await quedaDoHeroi(c);
   await mostrarProgresso(c, eventos);
 }
@@ -202,7 +214,7 @@ async function tocarReduzido(c: Cena, eventos: EventoDoTurno[], estadoFinal: Est
   const acao = primeiro(eventos, "acaoDoJogador");
   if (acao) {
     void rotulo(c, acao.nome, "#ffe9ab", 700);
-    if (acao.categoria === "forma") c.heroi.dataset.forma = acao.animacaoId;
+    if (acao.categoria === "forma") vestirSemAnimacao(c, acao.animacaoId);
     mostrarResultadoDoJogador(c, eventos, estadoFinal, 0);
     await c.d.esperar(420);
   }
@@ -219,7 +231,7 @@ async function tocarReduzido(c: Cena, eventos: EventoDoTurno[], estadoFinal: Est
     await c.d.esperar(420);
   }
   if (primeiro(eventos, "formaEncerrada")) {
-    c.heroi.dataset.forma = "";
+    for (const fim of eventos) if (fim.tipo === "formaEncerrada") despirSemAnimacao(c, fim.formaId);
     void rotulo(c, "Forma encerrada", "#cdbbe0", 600);
     await c.d.esperar(300);
   }

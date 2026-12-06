@@ -20,8 +20,8 @@ export type AnimacaoDeGolpe = (ctx: ContextoDeGolpe) => Promise<void>;
 export type AnimacaoInimiga = (ctx: ContextoInimigo) => Promise<void>;
 
 export interface AnimacaoDeForma {
-  /** Entrada: termina com a silhueta já transformada (data-forma aplicado). */
+  /** Entrada: termina com a forma já vestida no corpo (somada à outra forma ativa, se houver). */
   entrada: (c: Cena, id: string) => Promise<void>;
-  /** Saída quando a forma acaba: termina com a silhueta normal. */
-  saida: (c: Cena) => Promise<void>;
+  /** Saída quando a forma acaba: termina com o corpo normal ou só com a outra forma ativa. */
+  saida: (c: Cena, id: string) => Promise<void>;
 }

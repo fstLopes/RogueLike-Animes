@@ -1,337 +1,484 @@
-/* Visual ativo de cada transformação, pelo atributo data-forma do herói.
-   Cada forma muda silhueta, cor, postura e aura. As camadas extras (.acc-*) estão
-   em src/interface/heroi.ts. Os loops param com prefers-reduced-motion, mas a
-   diferença de silhueta continua visível. */
+/* Transformações integradas ao corpo do herói.
+   O herói é um esqueleto de grupos SVG (src/interface/heroi.ts) e cada traço de forma
+   fica dentro da parte do corpo onde nasce, então acompanha pose, escala, quique,
+   avanço, esquiva e recuo de dano. Os atributos vêm de src/interface/visual-das-formas.ts:
+     data-camadas   traços visíveis          data-contorno  brilho | manto | sombra
+     data-pose      postura do corpo         data-ritmo     movimento contínuo
+     data-caudas    quantas caudas           data-da-segunda traços que vêm da 2ª forma
+   Cores por variáveis: --aura, --heroi-corpo, --heroi-borda, --tinta, --olho, --membro,
+   --escala-forma e, com duas formas, --aura-2 / --borda-2 / --tinta-2.
+   Os loops param com movimento reduzido, mas a silhueta transformada continua visível. */
 
-.heroi[data-forma]:not([data-forma=""]) .h-aura {
-  opacity: 1;
+/* ---- Esqueleto: transformações em coordenadas do viewBox ---- */
+.heroi .h-escala,
+.heroi .h-ritmo,
+.heroi .h-pose,
+.heroi .h-tronco-g,
+.heroi .h-cabeca-g,
+.heroi .h-braco-g,
+.heroi .acc,
+.heroi .acc * {
+  transform-box: view-box;
 }
-.heroi .acc-caudas path,
-.heroi .acc-kagune path {
+.heroi .h-escala {
+  transform-origin: 62px 143px;
+  transform: scale(var(--escala-forma, 1));
+  transition: transform 0.6s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+.heroi .h-ritmo,
+.heroi .h-pose {
+  transform-origin: 62px 141px;
+}
+.heroi .h-pose {
+  transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.heroi .h-tronco-g {
+  transform-origin: 62px 97px;
+}
+.heroi .h-cabeca-g {
+  transform-origin: 62px 52px;
+  transition: transform 0.35s ease;
+}
+.heroi .h-braco-g {
+  transform-origin: 72px 62px;
+  transition: transform 0.3s ease;
+}
+
+/* ---- Aura que contorna o corpo (filtro #f-forma) ----
+   O filtro fica sempre ligado; sem forma, as cores têm opacidade 0. Assim a aura
+   acende e apaga suavemente e envolve orelhas, chifres, cabelos e caudas como
+   parte da mesma silhueta. */
+.heroi .h-silhueta {
+  filter: url(#f-forma);
+}
+.heroi .ff-brilho,
+.heroi .ff-manto,
+.heroi .ff-aro,
+.heroi .ff-halo {
+  flood-opacity: 0;
+  transition:
+    flood-opacity 0.5s ease,
+    flood-color 0.5s ease;
+}
+.heroi .ff-brilho,
+.heroi .ff-manto {
+  flood-color: var(--aura);
+}
+.heroi .ff-aro {
+  flood-color: var(--heroi-borda);
+}
+.heroi .ff-halo {
+  flood-color: var(--aura-2, var(--aura));
+}
+.heroi[data-contorno] .ff-brilho {
+  flood-opacity: 0.95;
+}
+.heroi[data-contorno="manto"] .ff-manto {
+  flood-opacity: 0.45;
+}
+.heroi[data-contorno="manto"] .ff-aro {
+  flood-opacity: 0.9;
+}
+.heroi[data-contorno="sombra"] .ff-manto {
+  flood-color: #07040a;
+  flood-opacity: 0.78;
+}
+.heroi[data-contorno="sombra"] .ff-aro {
+  flood-opacity: 0.75;
+}
+/* Segunda forma ativa: um halo externo com a cor dela. */
+.heroi[data-segunda-forma] .ff-halo {
+  flood-opacity: 0.85;
+}
+
+.heroi[data-contorno] .h-aura {
+  opacity: 0.4;
+  animation: aura-respira 2.6s ease-in-out infinite var(--fase, 0s);
+}
+.heroi[data-segunda-forma] .h-aura {
   fill: none;
-  stroke-linecap: round;
 }
 
-/* ---- Gears ---- */
-.heroi[data-forma="forma:gear-2"] {
-  --heroi-corpo: #8a3346;
-  --heroi-borda: #ffb3c0;
-  --aura: #ff9fb1;
+/* ---- Pose ---- */
+.heroi[data-pose="agachado"] .h-pose {
+  transform: scale(1.05, 0.93);
 }
-.heroi[data-forma="forma:gear-2"] .h-corpo {
-  transform: translateY(5px) scaleY(0.95);
-  transform-origin: 50% 100%;
+.heroi[data-pose="agachado"] .h-braco-g {
+  transform: rotate(14deg);
 }
-.heroi[data-forma="forma:gear-2"] .acc-vapor {
-  display: inline;
-  fill: #ffe9ee;
-  opacity: 0.55;
-  animation: vapor 1.6s ease-in infinite;
+.heroi[data-pose="felino"] .h-pose {
+  transform: rotate(7deg) scale(1, 0.92);
+}
+.heroi[data-pose="felino"] .h-cabeca-g {
+  transform: rotate(-10deg);
+}
+.heroi[data-pose="felino"] .h-braco-g {
+  transform: rotate(16deg);
+}
+.heroi[data-pose="investida"] .h-pose {
+  transform: rotate(5deg);
+}
+.heroi[data-pose="investida"] .h-cabeca-g {
+  transform: rotate(-6deg);
+}
+.heroi[data-pose="investida"] .h-braco-g {
+  transform: rotate(6deg);
+}
+.heroi[data-pose="imponente"] .h-pose {
+  transform: rotate(-2deg) scale(1.02);
+}
+.heroi[data-pose="imponente"] .h-braco-g {
+  transform: rotate(30deg);
+}
+.heroi[data-pose="meditacao"] .h-cabeca-g {
+  transform: rotate(5deg);
+}
+.heroi[data-pose="meditacao"] .h-braco-g {
+  transform: rotate(28deg);
 }
 
-.heroi[data-forma="forma:gear-3"] {
-  --aura: #ffb08a;
+/* Golpe do jogador: o braço (com punho gigante, garras ou lâmina) estica para o alvo. */
+.heroi.em-acao .h-braco-g {
+  transform: rotate(-10deg);
+  transition-duration: 0.14s;
 }
-.heroi[data-forma="forma:gear-3"] .acc-punho-gigante {
+.heroi.em-acao .h-pose {
+  transform: rotate(6deg);
+}
+/* Dano recebido: a cabeça e o tronco recuam juntos e a aura acende. */
+.heroi.atingido .h-cabeca-g {
+  transform: rotate(-14deg);
+  transition-duration: 0.08s;
+}
+.heroi.atingido .h-pose {
+  transform: rotate(-6deg);
+  transition-duration: 0.08s;
+}
+.heroi.atingido[data-contorno] .ff-brilho {
+  flood-opacity: 1;
+  transition-duration: 0.08s;
+}
+
+/* ---- Ritmo (corpo inteiro; os traços vão junto) ---- */
+.heroi[data-ritmo="respirar"] .h-ritmo {
+  animation: r-respirar 2.8s ease-in-out infinite var(--fase, 0s);
+}
+.heroi[data-ritmo="pesado"] .h-ritmo {
+  animation: r-pesado 4s ease-in-out infinite var(--fase, 0s);
+}
+.heroi[data-ritmo="quique"] .h-ritmo {
+  animation: r-quique 0.7s ease-in-out infinite var(--fase, 0s);
+}
+.heroi[data-ritmo="elastico"] .h-ritmo {
+  animation: r-elastico 1.1s ease-in-out infinite var(--fase, 0s);
+}
+.heroi[data-ritmo="picos"] .h-ritmo {
+  animation: r-picos 0.18s steps(2) infinite var(--fase, 0s);
+}
+.heroi[data-ritmo="picos"] .h-aura {
+  animation: aura-picos 0.5s steps(2) infinite var(--fase, 0s);
+}
+
+/* ---- Traços: ligados por data-camadas ---- */
+.heroi[data-camadas~="cabelo-dourado"] .acc-cabelo-dourado,
+.heroi[data-camadas~="cabelo-erguido"] .acc-cabelo-erguido,
+.heroi[data-camadas~="cabelo-nuvem"] .acc-cabelo-nuvem,
+.heroi[data-camadas~="vapor"] .acc-vapor,
+.heroi[data-camadas~="vapor-ombros"] .acc-vapor-ombros,
+.heroi[data-camadas~="chamas"] .acc-chamas,
+.heroi[data-camadas~="espiral"] .acc-espiral,
+.heroi[data-camadas~="kagune"] .acc-kagune,
+.heroi[data-camadas~="caudas"] .acc-caudas,
+.heroi[data-camadas~="asa"] .acc-asa,
+.heroi[data-camadas~="tambores"] .acc-tambores,
+.heroi[data-camadas~="marcas"] .acc-marcas,
+.heroi[data-camadas~="manchas"] .acc-manchas,
+.heroi[data-camadas~="garras"] .acc-garras,
+.heroi[data-camadas~="orelhas"] .acc-orelhas,
+.heroi[data-camadas~="serra"] .acc-serra,
+.heroi[data-camadas~="punho-gigante"] .acc-punho-gigante,
+.heroi[data-camadas~="nuvens"] .acc-nuvens,
+.heroi[data-camadas~="sabio"] .acc-sabio,
+.heroi[data-camadas~="chifre"] .acc-chifre,
+.heroi[data-camadas~="bigodes"] .acc-bigodes,
+.heroi[data-camadas~="faiscas"] .acc-faiscas,
+.heroi[data-camadas~="sobrancelhas"] .acc-sobrancelhas {
   display: inline;
-  fill: var(--heroi-corpo);
-  stroke: #ffb08a;
-  stroke-width: 2;
 }
-.heroi[data-forma="forma:gear-3"] .h-punho {
+
+/* Traços que vêm da segunda forma usam as cores dela. */
+.heroi[data-da-segunda~="cabelo-dourado"] .acc-cabelo-dourado,
+.heroi[data-da-segunda~="cabelo-erguido"] .acc-cabelo-erguido,
+.heroi[data-da-segunda~="cabelo-nuvem"] .acc-cabelo-nuvem,
+.heroi[data-da-segunda~="vapor"] .acc-vapor,
+.heroi[data-da-segunda~="vapor-ombros"] .acc-vapor-ombros,
+.heroi[data-da-segunda~="chamas"] .acc-chamas,
+.heroi[data-da-segunda~="espiral"] .acc-espiral,
+.heroi[data-da-segunda~="kagune"] .acc-kagune,
+.heroi[data-da-segunda~="caudas"] .acc-caudas,
+.heroi[data-da-segunda~="asa"] .acc-asa,
+.heroi[data-da-segunda~="tambores"] .acc-tambores,
+.heroi[data-da-segunda~="marcas"] .acc-marcas,
+.heroi[data-da-segunda~="manchas"] .acc-manchas,
+.heroi[data-da-segunda~="garras"] .acc-garras,
+.heroi[data-da-segunda~="orelhas"] .acc-orelhas,
+.heroi[data-da-segunda~="serra"] .acc-serra,
+.heroi[data-da-segunda~="punho-gigante"] .acc-punho-gigante,
+.heroi[data-da-segunda~="nuvens"] .acc-nuvens,
+.heroi[data-da-segunda~="sabio"] .acc-sabio,
+.heroi[data-da-segunda~="chifre"] .acc-chifre,
+.heroi[data-da-segunda~="bigodes"] .acc-bigodes,
+.heroi[data-da-segunda~="faiscas"] .acc-faiscas,
+.heroi[data-da-segunda~="sobrancelhas"] .acc-sobrancelhas {
+  --aura: var(--aura-2);
+  --heroi-borda: var(--borda-2);
+  --tinta: var(--tinta-2);
+}
+
+/* Cabelo: a forma troca o cabelo normal. */
+.heroi[data-camadas~="cabelo-dourado"] .h-cabelo,
+.heroi[data-camadas~="cabelo-erguido"] .h-cabelo,
+.heroi[data-camadas~="cabelo-nuvem"] .h-cabelo,
+.heroi[data-camadas~="serra"] .h-cabelo {
   display: none;
 }
-.heroi[data-forma="forma:gear-3"] .h-braco {
-  stroke-width: 16;
+.heroi .acc-cabelo-dourado {
+  fill: var(--aura);
+  stroke: #fff6c8;
+  stroke-width: 0.8;
+  filter: drop-shadow(0 0 3px var(--aura));
 }
-
-.heroi[data-forma="forma:gear-4"] {
-  --heroi-corpo: #4a1820;
-  --heroi-borda: #ff6a7a;
-  --aura: #ff6a7a;
+.heroi .acc-cabelo-erguido {
+  fill: color-mix(in srgb, var(--aura) 55%, #140e1e);
+  stroke: var(--heroi-borda);
+  stroke-width: 0.8;
 }
-.heroi[data-forma="forma:gear-4"] .h-corpo {
-  transform: scale(1.16, 1.1);
-  transform-origin: 50% 100%;
-}
-.heroi[data-forma="forma:gear-4"] .h-membro {
-  stroke-width: 14;
-}
-.heroi[data-forma="forma:gear-4"] .acc-marcas,
-.heroi[data-forma="forma:gear-4"] .acc-vapor {
-  display: inline;
-}
-.heroi[data-forma="forma:gear-4"] .acc-marcas {
-  stroke: #120408;
-  stroke-width: 3;
-  fill: #120408;
-}
-.heroi[data-forma="forma:gear-4"] .acc-vapor {
-  fill: #ffe9ee;
-  opacity: 0.5;
-  animation: vapor 2s ease-in infinite;
-}
-.heroi[data-forma="forma:gear-4"] .heroi-svg {
-  animation: quique 0.7s ease-in-out infinite;
-}
-
-.heroi[data-forma="forma:gear-5"] {
-  --heroi-corpo: #f4f1ec;
-  --heroi-borda: #ffffff;
-  --aura: #ffffff;
-}
-.heroi[data-forma="forma:gear-5"] .h-cabelo {
-  display: none;
-}
-.heroi[data-forma="forma:gear-5"] .acc-cabelo-nuvem,
-.heroi[data-forma="forma:gear-5"] .acc-nuvens {
-  display: inline;
+.heroi .acc-cabelo-nuvem {
   fill: #ffffff;
   stroke: #d9d4e8;
-}
-.heroi[data-forma="forma:gear-5"] .acc-nuvens {
-  opacity: 0.75;
-}
-.heroi[data-forma="forma:gear-5"] .h-olho {
-  fill: #2a1420;
-}
-.heroi[data-forma="forma:gear-5"] .heroi-svg {
-  animation: elastico 1.1s ease-in-out infinite;
+  stroke-width: 0.8;
 }
 
-/* ---- Kurama ---- */
-.heroi[data-forma="forma:manto-da-kurama"] {
-  --heroi-borda: #ff9a3c;
-  --aura: #ff8a1e;
+/* Cabeça: orelhas e chifres nascem atrás do crânio e fazem parte da silhueta. */
+.heroi .acc-orelhas .orelha {
+  fill: var(--heroi-corpo);
+  stroke: var(--heroi-borda);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
 }
-.heroi[data-forma="forma:manto-da-kurama"] .acc-chamas,
-.heroi[data-forma="forma:manto-da-kurama"] .acc-caudas {
-  display: inline;
-}
-.heroi[data-forma="forma:manto-da-kurama"] .acc-caudas .extra {
-  display: none;
-}
-.heroi[data-forma="forma:manto-da-kurama"] .acc-chamas path,
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-chamas path {
-  fill: #ff8a1e33;
-  stroke: #ff9a3c;
-  stroke-width: 3;
-  filter: drop-shadow(0 0 6px #ff9a3c);
-}
-.heroi[data-forma="forma:manto-da-kurama"] .acc-caudas path,
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-caudas path {
-  stroke: #ff8a1e;
-  stroke-width: 9;
+.heroi .acc-orelhas .orelha-dentro {
+  fill: var(--aura);
   opacity: 0.85;
 }
-.heroi[data-forma="forma:manto-da-kurama"] .acc-caudas,
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-caudas {
-  transform-origin: 52px 92px;
-  animation: caudas 2.4s ease-in-out infinite;
-}
-
-.heroi[data-forma="forma:modo-chakra-da-kurama"] {
-  --heroi-corpo: #e8a92a;
-  --heroi-borda: #fff1a8;
-  --aura: #ffd34d;
-}
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-caudas,
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-marcas,
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-chamas {
-  display: inline;
-}
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-caudas path {
-  stroke: #ffd34d;
-}
-.heroi[data-forma="forma:modo-chakra-da-kurama"] .acc-marcas {
-  stroke: #1a0f06;
-  stroke-width: 2;
-  fill: #1a0f06;
-}
-
-/* ---- Super Saiyajin ---- */
-.heroi[data-forma="forma:super-saiyajin"] {
-  --heroi-borda: #ffe36b;
-  --aura: #ffd84a;
-}
-.heroi[data-forma="forma:super-saiyajin"] .h-cabelo {
-  display: none;
-}
-.heroi[data-forma="forma:super-saiyajin"] .acc-cabelo-dourado {
-  display: inline;
-  fill: #ffd84a;
-  stroke: #fff6b0;
-  filter: drop-shadow(0 0 6px #ffd84a);
-}
-.heroi[data-forma="forma:super-saiyajin"] .h-olho {
-  fill: #7ef0e0;
-}
-.heroi[data-forma="forma:super-saiyajin"] .h-aura {
-  animation: aura-picos 0.5s steps(2) infinite;
-}
-
-/* ---- Black Asta ---- */
-.heroi[data-forma="forma:black-asta"] {
-  --heroi-corpo: #120b18;
-  --heroi-borda: #8a7a9a;
-  --aura: #2a1a38;
-}
-.heroi[data-forma="forma:black-asta"] .acc-asa,
-.heroi[data-forma="forma:black-asta"] .acc-chifre {
-  display: inline;
-  fill: #07040a;
-  stroke: #8a7a9a;
+.heroi .acc-chifre {
+  fill: color-mix(in srgb, var(--heroi-borda) 35%, #120a10);
+  stroke: var(--heroi-borda);
   stroke-width: 1;
+  stroke-linejoin: round;
 }
-.heroi[data-forma="forma:black-asta"] .acc-asa {
-  transform-origin: 50px 66px;
-  animation: asa 1.8s ease-in-out infinite;
+.heroi .acc-sabio {
+  fill: #ff8a1e;
 }
-.heroi[data-forma="forma:black-asta"] .h-olho {
-  fill: #ff4d5e;
-}
-
-/* ---- Amaru ---- */
-.heroi[data-forma="forma:amaru"] {
-  --heroi-corpo: #3a5c94;
-  --heroi-borda: #bfe7ff;
-  --aura: #8fd0ff;
-}
-.heroi[data-forma="forma:amaru"] .h-corpo {
-  transform: scale(1.18);
-  transform-origin: 50% 100%;
-}
-.heroi[data-forma="forma:amaru"] .acc-tambores {
-  display: inline;
-  fill: #ffe86b;
-  stroke: #8fd0ff;
-  stroke-width: 2;
-  transform-origin: 62px 80px;
-  animation: girar 8s linear infinite;
-}
-.heroi[data-forma="forma:amaru"] .anel-tambores {
+.heroi .acc-sobrancelhas {
   fill: none;
-  stroke: #8fd0ff;
-  stroke-dasharray: 4 6;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
 }
-
-/* ---- Leopardo ---- */
-.heroi[data-forma="forma:leopardo-hibrido"] {
-  --heroi-corpo: #a8742c;
-  --heroi-borda: #ffc86a;
-  --aura: #ffc86a;
-}
-.heroi[data-forma="forma:leopardo-hibrido"] .h-corpo {
-  transform: translateY(6px) rotate(5deg);
-  transform-origin: 50% 100%;
-}
-.heroi[data-forma="forma:leopardo-hibrido"] .acc-orelhas,
-.heroi[data-forma="forma:leopardo-hibrido"] .acc-manchas,
-.heroi[data-forma="forma:leopardo-hibrido"] .acc-garras {
-  display: inline;
-  fill: #2a1a08;
-}
-.heroi[data-forma="forma:leopardo-hibrido"] .acc-garras {
-  stroke: #fff1d6;
-  stroke-width: 2;
+.heroi .acc-bigodes {
+  fill: none;
+  stroke: var(--tinta);
+  stroke-width: 1.5;
   stroke-linecap: round;
 }
 
-/* ---- Motosserra ---- */
-.heroi[data-forma="forma:forma-motosserra"] {
-  --heroi-borda: #ff6a7a;
-  --aura: #ff4d5e;
+/* Pele: marcas e manchas sobre o tronco. */
+.heroi .acc-marcas {
+  stroke: var(--tinta);
+  stroke-width: 2;
+  fill: var(--tinta);
 }
-.heroi[data-forma="forma:forma-motosserra"] .acc-serra {
-  display: inline;
+.heroi .acc-manchas {
+  fill: var(--tinta);
+}
+
+/* Braço: o punho gigante substitui o punho e engrossa o braço. */
+.heroi[data-camadas~="punho-gigante"] .h-punho {
+  display: none;
+}
+.heroi[data-camadas~="punho-gigante"] .h-braco {
+  stroke-width: 16;
+}
+.heroi .acc-punho-gigante {
+  fill: var(--heroi-corpo);
+  stroke: var(--aura);
+  stroke-width: 2;
+}
+.heroi .acc-garras {
+  fill: none;
+  stroke: var(--heroi-borda);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.heroi .acc-serra path {
   fill: #c9cdd6;
-  stroke: #ff6a7a;
+  stroke: var(--heroi-borda);
   stroke-width: 1;
   animation: vibrar 0.09s linear infinite;
 }
-.heroi[data-forma="forma:forma-motosserra"] .acc-serra .dentes {
+.heroi .acc-serra .dentes {
   fill: none;
   stroke: #e9edf5;
   stroke-width: 1.5;
 }
-.heroi[data-forma="forma:forma-motosserra"] .h-cabelo {
-  display: none;
-}
 
-/* ---- Mob 100% ---- */
-.heroi[data-forma="forma:explosao-de-100"] {
-  --heroi-borda: #f3c8ff;
-  --aura: #d38bff;
+/* Costas e quadril: atrás do corpo. */
+.heroi .acc-caudas path {
+  fill: color-mix(in srgb, var(--aura) 72%, transparent);
+  stroke: var(--heroi-borda);
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
-.heroi[data-forma="forma:explosao-de-100"] .h-cabelo {
+.heroi .cauda {
   display: none;
+  transform-origin: 53px 91px;
+  animation: cauda 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--fase, 0s) - var(--i) * 0.27s);
 }
-.heroi[data-forma="forma:explosao-de-100"] .acc-cabelo-erguido,
-.heroi[data-forma="forma:explosao-de-100"] .acc-espiral {
+.heroi[data-caudas="1"] .cauda:nth-child(-n + 1),
+.heroi[data-caudas="2"] .cauda:nth-child(-n + 2),
+.heroi[data-caudas="3"] .cauda:nth-child(-n + 3),
+.heroi[data-caudas="4"] .cauda:nth-child(-n + 4),
+.heroi[data-caudas="5"] .cauda:nth-child(-n + 5),
+.heroi[data-caudas="6"] .cauda:nth-child(-n + 6),
+.heroi[data-caudas="7"] .cauda:nth-child(-n + 7),
+.heroi[data-caudas="8"] .cauda:nth-child(-n + 8),
+.heroi[data-caudas="9"] .cauda {
   display: inline;
 }
-.heroi[data-forma="forma:explosao-de-100"] .acc-cabelo-erguido {
-  fill: #140e1e;
-  stroke: #f3c8ff;
+.heroi .acc-kagune {
+  transform-origin: 52px 88px;
+  animation: tentaculos 1.6s ease-in-out infinite var(--fase, 0s);
 }
-.heroi[data-forma="forma:explosao-de-100"] .acc-espiral {
+.heroi .acc-kagune path {
   fill: none;
-  stroke: #e7b6ff;
+  stroke: var(--aura);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.heroi .acc-asa {
+  fill: color-mix(in srgb, var(--aura) 40%, #07040a);
+  stroke: var(--heroi-borda);
+  stroke-width: 1;
+  transform-origin: 50px 64px;
+  animation: asa 1.8s ease-in-out infinite var(--fase, 0s);
+}
+
+/* Chamas de chakra: línguas presas à cabeça e aos ombros, dentro do contorno. */
+.heroi .acc-chamas .lingua {
+  fill: color-mix(in srgb, var(--aura) 60%, transparent);
+  stroke: var(--aura);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lingua 0.9s ease-in-out infinite var(--fase, 0s);
+}
+.heroi .acc-chamas .lingua:nth-child(2) {
+  animation-duration: 1.1s;
+}
+.heroi .acc-chamas .lingua:nth-child(3) {
+  animation-duration: 0.8s;
+}
+
+/* Em volta do corpo. */
+.heroi .acc-vapor {
+  fill: color-mix(in srgb, var(--aura) 50%, #ffffff);
+  opacity: 0.5;
+  animation: vapor 1.5s ease-in infinite var(--fase, 0s);
+}
+.heroi .acc-vapor-ombros .sopro {
+  fill: color-mix(in srgb, var(--aura) 35%, #ffffff);
+  opacity: 0.65;
+  transform-origin: 48px 56px;
+  animation: orbita 1.8s linear infinite;
+  animation-delay: calc(var(--fase, 0s) - var(--i) * 0.9s);
+}
+.heroi .acc-vapor-ombros .sopro.direita {
+  transform-origin: 76px 55px;
+  animation-direction: reverse;
+}
+.heroi .acc-faiscas path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--aura) 55%, #ffffff);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px var(--aura));
+  animation: faisca 0.6s steps(1) infinite;
+  animation-delay: calc(var(--fase, 0s) - var(--i) * 0.17s);
+}
+.heroi .acc-nuvens {
+  fill: #ffffff;
+  opacity: 0.72;
+}
+.heroi .acc-espiral {
+  fill: none;
+  stroke: var(--aura);
   stroke-width: 2;
   stroke-dasharray: 10 8;
   transform-origin: 62px 78px;
-  animation: girar 2.4s linear infinite;
-  filter: drop-shadow(0 0 4px #d38bff);
+  animation: girar 2.4s linear infinite var(--fase, 0s);
+  filter: drop-shadow(0 0 4px var(--aura));
+}
+.heroi .acc-tambores {
+  fill: #ffe86b;
+  stroke: var(--aura);
+  stroke-width: 2;
+  transform-origin: 62px 80px;
+  animation: girar 8s linear infinite var(--fase, 0s);
+}
+.heroi .anel-tambores {
+  fill: none;
+  stroke: var(--aura);
+  stroke-dasharray: 4 6;
 }
 
-/* ---- Kagune ---- */
-.heroi[data-forma="forma:kagune-rinkaku"] {
-  --aura: #c3263a;
+@keyframes aura-respira {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
-.heroi[data-forma="forma:kagune-rinkaku"] .acc-kagune {
-  display: inline;
-  transform-origin: 52px 88px;
-  animation: tentaculos 1.6s ease-in-out infinite;
-}
-.heroi[data-forma="forma:kagune-rinkaku"] .acc-kagune path {
-  stroke: #c3263a;
-  stroke-width: 8;
-  filter: drop-shadow(0 0 5px #ff4d5e);
-}
-.heroi[data-forma="forma:kagune-rinkaku"] .h-olho {
-  fill: #ff2a3e;
-}
-
-/* ---- Modo Sábio ---- */
-.heroi[data-forma="forma:modo-sabio"] {
-  --heroi-borda: #9ef0b0;
-  --aura: #6fd88a;
-}
-.heroi[data-forma="forma:modo-sabio"] .acc-sabio {
-  display: inline;
-  fill: #ff8a1e;
-}
-.heroi[data-forma="forma:modo-sabio"] .h-olho {
-  fill: #ffd34d;
-}
-.heroi[data-forma="forma:modo-sabio"] .h-braco {
-  d: path("M72 62 L82 76 L94 78");
-}
-.heroi[data-forma="forma:modo-sabio"] .h-aura {
-  animation: respirar 3s ease-in-out infinite;
-}
-
-@keyframes vapor {
+@keyframes aura-picos {
   from {
-    transform: translateY(0);
-    opacity: 0.6;
+    transform: scaleY(1);
   }
   to {
-    transform: translateY(-18px);
-    opacity: 0;
+    transform: scaleY(1.08);
   }
 }
-@keyframes quique {
+@keyframes r-respirar {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.01, 1.02);
+  }
+}
+@keyframes r-pesado {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 1.03);
+  }
+}
+@keyframes r-quique {
   0%,
   100% {
     transform: translateY(0);
@@ -340,7 +487,7 @@
     transform: translateY(-8px);
   }
 }
-@keyframes elastico {
+@keyframes r-elastico {
   0%,
   100% {
     transform: scale(1, 1);
@@ -352,21 +499,58 @@
     transform: scale(0.95, 1.06) translateY(-4px);
   }
 }
-@keyframes caudas {
+@keyframes r-picos {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(0.5px, -0.5px);
+  }
+}
+@keyframes vapor {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+@keyframes orbita {
+  from {
+    transform: scale(1, 0.5) rotate(0deg) translateX(9px) rotate(0deg);
+  }
+  to {
+    transform: scale(1, 0.5) rotate(360deg) translateX(9px) rotate(-360deg);
+  }
+}
+@keyframes cauda {
   0%,
   100% {
     transform: rotate(0deg);
   }
   50% {
-    transform: rotate(-7deg);
+    transform: rotate(-6deg);
   }
 }
-@keyframes aura-picos {
-  from {
-    transform: scaleY(1);
+@keyframes lingua {
+  0%,
+  100% {
+    transform: scale(1, 1);
   }
-  to {
-    transform: scaleY(1.08);
+  50% {
+    transform: scale(0.88, 1.18);
+  }
+}
+@keyframes faisca {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  100% {
+    opacity: 0;
   }
 }
 @keyframes asa {
@@ -400,15 +584,6 @@
     transform: rotate(6deg);
   }
 }
-@keyframes respirar {
-  0%,
-  100% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 1;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .heroi *,
@@ -419,98 +594,4 @@
 .arena.reduzido .heroi *,
 .arena.reduzido .heroi .heroi-svg {
   animation: none !important;
-}
-
-/* ---- Formas geradas (torres de anime) ----
-   O visual vem dos dados: data-camadas liga as camadas e as cores chegam por
-   variáveis no style do herói (src/interface/heroi.ts). */
-.heroi[data-forma-gerada] .h-corpo {
-  transform: scale(var(--escala-forma, 1));
-  transform-origin: 50% 100%;
-}
-.heroi[data-forma-gerada] .h-aura {
-  animation: respirar 1.6s ease-in-out infinite;
-}
-.heroi[data-camadas~="cabelo-dourado"] .h-cabelo,
-.heroi[data-camadas~="cabelo-erguido"] .h-cabelo,
-.heroi[data-camadas~="cabelo-nuvem"] .h-cabelo {
-  display: none;
-}
-.heroi[data-camadas~="cabelo-dourado"] .acc-cabelo-dourado,
-.heroi[data-camadas~="cabelo-erguido"] .acc-cabelo-erguido,
-.heroi[data-camadas~="cabelo-nuvem"] .acc-cabelo-nuvem {
-  display: inline;
-  fill: var(--aura);
-  stroke: var(--heroi-borda);
-  filter: drop-shadow(0 0 6px var(--aura));
-}
-.heroi[data-camadas~="cabelo-erguido"][data-camadas~="cabelo-dourado"] .acc-cabelo-dourado {
-  display: none;
-}
-.heroi[data-camadas~="vapor"] .acc-vapor {
-  display: inline;
-  fill: var(--aura);
-  opacity: 0.5;
-  animation: vapor 1.4s ease-in infinite;
-}
-.heroi[data-camadas~="chamas"] .acc-chamas {
-  display: inline;
-}
-.heroi[data-camadas~="chamas"] .acc-chamas path {
-  fill: color-mix(in srgb, var(--aura) 22%, transparent);
-  stroke: var(--aura);
-  stroke-width: 3;
-  filter: drop-shadow(0 0 6px var(--aura));
-}
-.heroi[data-camadas~="espiral"] .acc-espiral {
-  display: inline;
-  fill: none;
-  stroke: var(--aura);
-  stroke-width: 2;
-  stroke-dasharray: 10 8;
-  transform-origin: 62px 78px;
-  animation: girar 2.4s linear infinite;
-}
-.heroi[data-camadas~="asa"] .acc-asa {
-  display: inline;
-  fill: color-mix(in srgb, var(--aura) 45%, #07040a);
-  stroke: var(--heroi-borda);
-  stroke-width: 1;
-  transform-origin: 50px 66px;
-  animation: asa 1.8s ease-in-out infinite;
-}
-.heroi[data-camadas~="marcas"] .acc-marcas {
-  display: inline;
-  stroke: var(--aura);
-  stroke-width: 2;
-  fill: var(--aura);
-}
-.heroi[data-camadas~="manchas"] .acc-manchas,
-.heroi[data-camadas~="orelhas"] .acc-orelhas,
-.heroi[data-camadas~="chifre"] .acc-chifre {
-  display: inline;
-  fill: color-mix(in srgb, var(--aura) 30%, #1a0f06);
-  stroke: var(--heroi-borda);
-  stroke-width: 1;
-}
-.heroi[data-camadas~="garras"] .acc-garras {
-  display: inline;
-  stroke: var(--heroi-borda);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.heroi[data-camadas~="sabio"] .acc-sabio {
-  display: inline;
-  fill: var(--aura);
-}
-.heroi[data-camadas~="nuvens"] .acc-nuvens {
-  display: inline;
-  fill: #ffffff;
-  opacity: 0.7;
-}
-.heroi[data-camadas~="punho-gigante"] .acc-punho-gigante {
-  display: inline;
-  fill: var(--heroi-corpo);
-  stroke: var(--aura);
-  stroke-width: 2;
 }

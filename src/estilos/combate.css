@@ -234,6 +234,9 @@
   --heroi-borda: #ffc779;
   --heroi-pele: #2b3256;
   --aura: #ffc779;
+  --olho: #ffe9ab;
+  --tinta: var(--aura);
+  --membro: 10;
 }
 .heroi-svg {
   width: 100%;
@@ -247,15 +250,18 @@
 }
 .heroi .h-aura {
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.4s;
 }
 .heroi .h-membro {
   fill: none;
   stroke: var(--heroi-corpo);
-  stroke-width: 10;
+  stroke-width: var(--membro);
   stroke-linecap: round;
   stroke-linejoin: round;
   filter: drop-shadow(1.5px 0 0 var(--heroi-borda));
+  transition:
+    stroke 0.45s,
+    stroke-width 0.45s;
 }
 .heroi .h-tronco,
 .heroi .h-cabeca,
@@ -263,6 +269,9 @@
   fill: var(--heroi-corpo);
   stroke: var(--heroi-borda);
   stroke-width: 1.2;
+  transition:
+    fill 0.45s,
+    stroke 0.45s;
 }
 .heroi .h-cabelo {
   fill: #090b16;
@@ -270,15 +279,12 @@
   stroke-width: 0.8;
 }
 .heroi .h-olho {
-  fill: #ffe9ab;
-  filter: drop-shadow(0 0 3px #ffe9ab);
+  fill: var(--olho);
+  filter: drop-shadow(0 0 3px var(--olho));
+  transition: fill 0.3s;
 }
 .heroi .acc {
   display: none;
-}
-.heroi .h-corpo {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
 }
 .pular-animacao {
   position: absolute;
