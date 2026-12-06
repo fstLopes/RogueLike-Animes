@@ -38,8 +38,7 @@ export function alternarEquipamento(estado: EstadoDaPartida, itemId: number): bo
   return true;
 }
 
-function valorDaForma(estado: EstadoDaPartida, item: ItemDoInventario): number {
-  const energia = atributos(estado).energia;
+function valorDaForma(estado: EstadoDaPartida, item: ItemDoInventario, energia = atributos(estado).energia): number {
   const valores = formasDoItem(item)
     .filter((f) => maestria(item) >= f.maestriaMinima && estado.nivel >= f.nivelMinimo && energia >= f.custo)
     .map((f) => f.atk + f.def * 0.9 - f.custo * 0.2);
@@ -47,8 +46,8 @@ function valorDaForma(estado: EstadoDaPartida, item: ItemDoInventario): number {
 }
 
 /** Valor das melhores transformações do conjunto (1 nas regras originais, até 2 nas atuais). */
-function valorDasFormas(estado: EstadoDaPartida, conjunto: ItemDoInventario[]): number {
-  const valores = conjunto.map((i) => valorDaForma(estado, i)).sort((a, b) => b - a);
+function valorDasFormas(conjunto: ItemDoInventario[], valorDaFormaDe: (item: ItemDoInventario) => number): number {
+  const valores = conjunto.map(valorDaFormaDe).sort((a, b) => b - a);
   if (regras().formasSimultaneas <= 1) return Math.max(0, ...valores);
   return valores.slice(0, regras().formasSimultaneas).reduce((a, b) => a + b, 0);
 }
@@ -93,14 +92,33 @@ export function equiparMelhores(estado: EstadoDaPartida): boolean {
     if (melhor) montagem[slot] = [melhor.id];
   }
 
+  // A energia e o valor de cada item não mudam durante a busca: calcula uma vez só
+  // (a busca testa milhares de combinações quando a mochila passa de 100 itens).
+  const energia = atributos(estado).energia;
+  const formas = new Map<number, number>();
+  const valores = new Map<number, number>();
+  const formaDe = (item: ItemDoInventario) => {
+    let v = formas.get(item.id);
+    if (v === undefined) formas.set(item.id, (v = valorDaForma(estado, item, energia)));
+    return v;
+  };
+  const valorDe = (item: ItemDoInventario) => {
+    let v = valores.get(item.id);
+    if (v === undefined) valores.set(item.id, (v = valorDoEquipamento(item)));
+    return v;
+  };
+
   let melhorPontuacao = Number.NEGATIVE_INFINITY;
   let melhorDesempate = -1;
   // Regras originais: 1 poder, testando cada um. Regras atuais: os melhores poderes
   // preenchem os 3 espaços (cada candidato a "principal" + os 2 melhores restantes).
-  const poderes = doSlot("poder").sort((a, b) => valorDoEquipamento(b) + valorDaForma(estado, b) - valorDoEquipamento(a) - valorDaForma(estado, a));
+  const poderes = doSlot("poder").sort((a, b) => valorDe(b) + formaDe(b) - valorDe(a) - formaDe(a));
   const espacos = regras().espacosDePoder;
+  // Jornadas longas (a Torre clássica tem 160 andares) juntam dezenas de poderes: só os
+  // 9 melhores disputam o espaço principal, como as passivas abaixo.
+  const principais = poderes.slice(0, 9);
   const gruposDePoder: ItemDoInventario[][] =
-    espacos <= 1 ? [[], ...doSlot("poder").map((p) => [p])] : [[], ...poderes.map((p) => [p, ...poderes.filter((o) => o !== p).slice(0, espacos - 1)])];
+    espacos <= 1 ? [[], ...doSlot("poder").map((p) => [p])] : [[], ...principais.map((p) => [p, ...poderes.filter((o) => o !== p).slice(0, espacos - 1)])];
   const limiteDePassivas = espacosDoSlot("passiva");
   for (const grupo of gruposDePoder) {
     let candidatas = doSlot("passiva").filter((p) => {
@@ -110,12 +128,12 @@ export function equiparMelhores(estado: EstadoDaPartida): boolean {
     // Com mais de 3 espaços, testar todas as combinações fica caro: só as 9 melhores entram.
     if (limiteDePassivas > LIMITE_DE_PASSIVAS && candidatas.length > 9)
       candidatas = [...candidatas]
-        .sort((a, b) => valorDoEquipamento(b) + valorDaForma(estado, b) - valorDoEquipamento(a) - valorDaForma(estado, a))
+        .sort((a, b) => valorDe(b) + formaDe(b) - valorDe(a) - formaDe(a))
         .slice(0, 9);
     const comparar = (selecionadas: ItemDoInventario[], inicio: number): void => {
       const conjunto = [...grupo, ...selecionadas];
       const pontuacao =
-        conjunto.reduce((soma, i) => soma + valorDoEquipamento(i), 0) + valorDasFormas(estado, conjunto);
+        conjunto.reduce((soma, i) => soma + valorDe(i), 0) + valorDasFormas(conjunto, formaDe);
       const desempate = conjunto.filter(equipadoAgora).length + conjunto.length * 0.01;
       if (pontuacao > melhorPontuacao || (pontuacao === melhorPontuacao && desempate > melhorDesempate)) {
         melhorPontuacao = pontuacao;

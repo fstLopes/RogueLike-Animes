@@ -3031,6 +3031,1536 @@
       "slot": "consumivel",
       "raridade": 3,
       "arquivo": "itens/at_remedio_hange.webp"
+    },
+    "mha_faixa": {
+      "chave": "mha_faixa",
+      "nome": "Faixa de Captura",
+      "obra": "My Hero Academia",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/mha_faixa.webp",
+      "provisorio": true
+    },
+    "mha_manoplas": {
+      "chave": "mha_manoplas",
+      "nome": "Manoplas de Granada",
+      "obra": "My Hero Academia",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/mha_manoplas.webp",
+      "provisorio": true
+    },
+    "mha_explosao": {
+      "chave": "mha_explosao",
+      "nome": "Quirk: Explosão",
+      "obra": "My Hero Academia",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/mha_explosao.webp",
+      "provisorio": true
+    },
+    "mha_meio_a_meio": {
+      "chave": "mha_meio_a_meio",
+      "nome": "Metade Fria, Metade Quente",
+      "obra": "My Hero Academia",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/mha_meio_a_meio.webp",
+      "provisorio": true
+    },
+    "mha_one_for_all": {
+      "chave": "mha_one_for_all",
+      "nome": "One For All",
+      "obra": "My Hero Academia",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/mha_one_for_all.webp",
+      "provisorio": true
+    },
+    "mha_full_cowl": {
+      "chave": "mha_full_cowl",
+      "nome": "Full Cowl",
+      "obra": "My Hero Academia",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/mha_full_cowl.webp",
+      "provisorio": true
+    },
+    "mha_endurecer": {
+      "chave": "mha_endurecer",
+      "nome": "Endurecimento",
+      "obra": "My Hero Academia",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/mha_endurecer.webp",
+      "provisorio": true
+    },
+    "mha_oculos": {
+      "chave": "mha_oculos",
+      "nome": "Óculos do Eraser Head",
+      "obra": "My Hero Academia",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/mha_oculos.webp",
+      "provisorio": true
+    },
+    "mha_traje": {
+      "chave": "mha_traje",
+      "nome": "Traje de Herói da U.A.",
+      "obra": "My Hero Academia",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/mha_traje.webp",
+      "provisorio": true
+    },
+    "mha_almoco": {
+      "chave": "mha_almoco",
+      "nome": "Almoço do Lunch Rush",
+      "obra": "My Hero Academia",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/mha_almoco.webp",
+      "provisorio": true
+    },
+    "tg_maleta": {
+      "chave": "tg_maleta",
+      "nome": "Maleta de Quinque",
+      "obra": "Tokyo Ghoul",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/tg_maleta.webp",
+      "provisorio": true
+    },
+    "tg_narukami": {
+      "chave": "tg_narukami",
+      "nome": "Narukami",
+      "obra": "Tokyo Ghoul",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/tg_narukami.webp",
+      "provisorio": true
+    },
+    "tg_ixa": {
+      "chave": "tg_ixa",
+      "nome": "IXA",
+      "obra": "Tokyo Ghoul",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/tg_ixa.webp",
+      "provisorio": true
+    },
+    "tg_ukaku": {
+      "chave": "tg_ukaku",
+      "nome": "Ukaku",
+      "obra": "Tokyo Ghoul",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/tg_ukaku.webp",
+      "provisorio": true
+    },
+    "tg_koukaku": {
+      "chave": "tg_koukaku",
+      "nome": "Koukaku",
+      "obra": "Tokyo Ghoul",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/tg_koukaku.webp",
+      "provisorio": true
+    },
+    "tg_kakuja": {
+      "chave": "tg_kakuja",
+      "nome": "Kakuja",
+      "obra": "Tokyo Ghoul",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/tg_kakuja.webp",
+      "provisorio": true
+    },
+    "tg_regeneracao": {
+      "chave": "tg_regeneracao",
+      "nome": "Regeneração Ghoul",
+      "obra": "Tokyo Ghoul",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/tg_regeneracao.webp",
+      "provisorio": true
+    },
+    "tg_capuz": {
+      "chave": "tg_capuz",
+      "nome": "Capuz de Ghoul",
+      "obra": "Tokyo Ghoul",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/tg_capuz.webp",
+      "provisorio": true
+    },
+    "tg_casaco_ccg": {
+      "chave": "tg_casaco_ccg",
+      "nome": "Casaco da CCG",
+      "obra": "Tokyo Ghoul",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/tg_casaco_ccg.webp",
+      "provisorio": true
+    },
+    "tg_cafe": {
+      "chave": "tg_cafe",
+      "nome": "Café do Anteiku",
+      "obra": "Tokyo Ghoul",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/tg_cafe.webp",
+      "provisorio": true
+    },
+    "fma_automail": {
+      "chave": "fma_automail",
+      "nome": "Braço de Automail",
+      "obra": "Fullmetal Alchemist",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/fma_automail.webp",
+      "provisorio": true
+    },
+    "fma_rifle": {
+      "chave": "fma_rifle",
+      "nome": "Rifle de Riza Hawkeye",
+      "obra": "Fullmetal Alchemist",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/fma_rifle.webp",
+      "provisorio": true
+    },
+    "fma_circulo": {
+      "chave": "fma_circulo",
+      "nome": "Círculo de Transmutação",
+      "obra": "Fullmetal Alchemist",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/fma_circulo.webp",
+      "provisorio": true
+    },
+    "fma_terra": {
+      "chave": "fma_terra",
+      "nome": "Alquimia da Terra",
+      "obra": "Fullmetal Alchemist",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/fma_terra.webp",
+      "provisorio": true
+    },
+    "fma_carmesim": {
+      "chave": "fma_carmesim",
+      "nome": "Alquimia Carmesim",
+      "obra": "Fullmetal Alchemist",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/fma_carmesim.webp",
+      "provisorio": true
+    },
+    "fma_portao": {
+      "chave": "fma_portao",
+      "nome": "Portão da Verdade",
+      "obra": "Fullmetal Alchemist",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/fma_portao.webp",
+      "provisorio": true
+    },
+    "fma_ouroboros": {
+      "chave": "fma_ouroboros",
+      "nome": "Tatuagem de Ouroboros",
+      "obra": "Fullmetal Alchemist",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/fma_ouroboros.webp",
+      "provisorio": true
+    },
+    "fma_elmo": {
+      "chave": "fma_elmo",
+      "nome": "Elmo de Alphonse",
+      "obra": "Fullmetal Alchemist",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/fma_elmo.webp",
+      "provisorio": true
+    },
+    "fma_casaco": {
+      "chave": "fma_casaco",
+      "nome": "Casaco Vermelho do Ed",
+      "obra": "Fullmetal Alchemist",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/fma_casaco.webp",
+      "provisorio": true
+    },
+    "fma_kit": {
+      "chave": "fma_kit",
+      "nome": "Kit Médico do Exército",
+      "obra": "Fullmetal Alchemist",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/fma_kit.webp",
+      "provisorio": true
+    },
+    "bk_facas": {
+      "chave": "bk_facas",
+      "nome": "Facas de Arremesso",
+      "obra": "Berserk",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bk_facas.webp",
+      "provisorio": true
+    },
+    "bk_besta": {
+      "chave": "bk_besta",
+      "nome": "Besta de Repetição",
+      "obra": "Berserk",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bk_besta.webp",
+      "provisorio": true
+    },
+    "bk_canhao": {
+      "chave": "bk_canhao",
+      "nome": "Canhão do Braço",
+      "obra": "Berserk",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bk_canhao.webp",
+      "provisorio": true
+    },
+    "bk_marca": {
+      "chave": "bk_marca",
+      "nome": "Marca do Sacrifício",
+      "obra": "Berserk",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/bk_marca.webp",
+      "provisorio": true
+    },
+    "bk_behelit": {
+      "chave": "bk_behelit",
+      "nome": "Behelit",
+      "obra": "Berserk",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/bk_behelit.webp",
+      "provisorio": true
+    },
+    "bk_armadura": {
+      "chave": "bk_armadura",
+      "nome": "Armadura Berserker",
+      "obra": "Berserk",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/bk_armadura.webp",
+      "provisorio": true
+    },
+    "bk_elmo": {
+      "chave": "bk_elmo",
+      "nome": "Elmo do Falcão Branco",
+      "obra": "Berserk",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/bk_elmo.webp",
+      "provisorio": true
+    },
+    "bk_capa": {
+      "chave": "bk_capa",
+      "nome": "Capa do Espadachim Negro",
+      "obra": "Berserk",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/bk_capa.webp",
+      "provisorio": true
+    },
+    "bk_botas": {
+      "chave": "bk_botas",
+      "nome": "Botas de Mercenário",
+      "obra": "Berserk",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/bk_botas.webp",
+      "provisorio": true
+    },
+    "bk_po_elfo": {
+      "chave": "bk_po_elfo",
+      "nome": "Pó de Elfo",
+      "obra": "Berserk",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/bk_po_elfo.webp",
+      "provisorio": true
+    },
+    "fate_kanshou": {
+      "chave": "fate_kanshou",
+      "nome": "Kanshō e Bakuya",
+      "obra": "Fate",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/fate_kanshou.webp",
+      "provisorio": true
+    },
+    "fate_ea": {
+      "chave": "fate_ea",
+      "nome": "Ea",
+      "obra": "Fate",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/fate_ea.webp",
+      "provisorio": true
+    },
+    "fate_gate": {
+      "chave": "fate_gate",
+      "nome": "Gate of Babylon",
+      "obra": "Fate",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/fate_gate.webp",
+      "provisorio": true
+    },
+    "fate_ubw": {
+      "chave": "fate_ubw",
+      "nome": "Unlimited Blade Works",
+      "obra": "Fate",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/fate_ubw.webp",
+      "provisorio": true
+    },
+    "fate_selos": {
+      "chave": "fate_selos",
+      "nome": "Selos de Comando",
+      "obra": "Fate",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/fate_selos.webp",
+      "provisorio": true
+    },
+    "fate_rho_aias": {
+      "chave": "fate_rho_aias",
+      "nome": "Rho Aias",
+      "obra": "Fate",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/fate_rho_aias.webp",
+      "provisorio": true
+    },
+    "fate_avalon": {
+      "chave": "fate_avalon",
+      "nome": "Avalon",
+      "obra": "Fate",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/fate_avalon.webp",
+      "provisorio": true
+    },
+    "fate_armadura": {
+      "chave": "fate_armadura",
+      "nome": "Armadura de Saber",
+      "obra": "Fate",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/fate_armadura.webp",
+      "provisorio": true
+    },
+    "fate_grevas": {
+      "chave": "fate_grevas",
+      "nome": "Grevas de Lancer",
+      "obra": "Fate",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/fate_grevas.webp",
+      "provisorio": true
+    },
+    "fate_gema": {
+      "chave": "fate_gema",
+      "nome": "Gema de Mana",
+      "obra": "Fate",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/fate_gema.webp",
+      "provisorio": true
+    },
+    "jo_emperor": {
+      "chave": "jo_emperor",
+      "nome": "Emperor",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jo_emperor.webp",
+      "provisorio": true
+    },
+    "jo_anubis": {
+      "chave": "jo_anubis",
+      "nome": "Anubis",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/jo_anubis.webp",
+      "provisorio": true
+    },
+    "jo_hamon": {
+      "chave": "jo_hamon",
+      "nome": "Hamon",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/jo_hamon.webp",
+      "provisorio": true
+    },
+    "jo_crazy_diamond": {
+      "chave": "jo_crazy_diamond",
+      "nome": "Crazy Diamond",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jo_crazy_diamond.webp",
+      "provisorio": true
+    },
+    "jo_gold_experience": {
+      "chave": "jo_gold_experience",
+      "nome": "Gold Experience",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jo_gold_experience.webp",
+      "provisorio": true
+    },
+    "jo_the_world": {
+      "chave": "jo_the_world",
+      "nome": "The World",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/jo_the_world.webp",
+      "provisorio": true
+    },
+    "jo_mascara": {
+      "chave": "jo_mascara",
+      "nome": "Máscara de Pedra",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/jo_mascara.webp",
+      "provisorio": true
+    },
+    "jo_bone": {
+      "chave": "jo_bone",
+      "nome": "Boné do Jotaro",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/jo_bone.webp",
+      "provisorio": true
+    },
+    "jo_gakuran": {
+      "chave": "jo_gakuran",
+      "nome": "Gakuran do Jotaro",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/jo_gakuran.webp",
+      "provisorio": true
+    },
+    "jo_pizza": {
+      "chave": "jo_pizza",
+      "nome": "Pizza Mozzarella",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/jo_pizza.webp",
+      "provisorio": true
+    },
+    "sl_kasaka": {
+      "chave": "sl_kasaka",
+      "nome": "Presa de Kasaka",
+      "obra": "Solo Leveling",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/sl_kasaka.webp",
+      "provisorio": true
+    },
+    "sl_barca": {
+      "chave": "sl_barca",
+      "nome": "Adaga de Barca",
+      "obra": "Solo Leveling",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/sl_barca.webp",
+      "provisorio": true
+    },
+    "sl_kamish": {
+      "chave": "sl_kamish",
+      "nome": "Fúria de Kamish",
+      "obra": "Solo Leveling",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/sl_kamish.webp",
+      "provisorio": true
+    },
+    "sl_furtividade": {
+      "chave": "sl_furtividade",
+      "nome": "Furtividade",
+      "obra": "Solo Leveling",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/sl_furtividade.webp",
+      "provisorio": true
+    },
+    "sl_igris": {
+      "chave": "sl_igris",
+      "nome": "Igris, o Cavaleiro Rubro",
+      "obra": "Solo Leveling",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/sl_igris.webp",
+      "provisorio": true
+    },
+    "sl_beru": {
+      "chave": "sl_beru",
+      "nome": "Beru, a Formiga Rei",
+      "obra": "Solo Leveling",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/sl_beru.webp",
+      "provisorio": true
+    },
+    "sl_sistema": {
+      "chave": "sl_sistema",
+      "nome": "Janela do Sistema",
+      "obra": "Solo Leveling",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/sl_sistema.webp",
+      "provisorio": true
+    },
+    "sl_autoridade": {
+      "chave": "sl_autoridade",
+      "nome": "Autoridade do Governante",
+      "obra": "Solo Leveling",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/sl_autoridade.webp",
+      "provisorio": true
+    },
+    "sl_casaco": {
+      "chave": "sl_casaco",
+      "nome": "Casaco de Caçador",
+      "obra": "Solo Leveling",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/sl_casaco.webp",
+      "provisorio": true
+    },
+    "sl_pocao": {
+      "chave": "sl_pocao",
+      "nome": "Poção de Recuperação",
+      "obra": "Solo Leveling",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/sl_pocao.webp",
+      "provisorio": true
+    },
+    "bc_morada": {
+      "chave": "bc_morada",
+      "nome": "Espada Morada de Demônios",
+      "obra": "Black Clover",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bc_morada.webp",
+      "provisorio": true
+    },
+    "bc_assassina": {
+      "chave": "bc_assassina",
+      "nome": "Espada Assassina de Demônios",
+      "obra": "Black Clover",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bc_assassina.webp",
+      "provisorio": true
+    },
+    "bc_chamas": {
+      "chave": "bc_chamas",
+      "nome": "Magia de Chamas",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/bc_chamas.webp",
+      "provisorio": true
+    },
+    "bc_vento": {
+      "chave": "bc_vento",
+      "nome": "Magia de Vento",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bc_vento.webp",
+      "provisorio": true
+    },
+    "bc_espaco": {
+      "chave": "bc_espaco",
+      "nome": "Magia do Espaço",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bc_espaco.webp",
+      "provisorio": true
+    },
+    "bc_luz": {
+      "chave": "bc_luz",
+      "nome": "Magia de Luz",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bc_luz.webp",
+      "provisorio": true
+    },
+    "bc_liebe": {
+      "chave": "bc_liebe",
+      "nome": "Pacto com Liebe",
+      "obra": "Black Clover",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/bc_liebe.webp",
+      "provisorio": true
+    },
+    "bc_tres_folhas": {
+      "chave": "bc_tres_folhas",
+      "nome": "Grimório de Três Folhas",
+      "obra": "Black Clover",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/bc_tres_folhas.webp",
+      "provisorio": true
+    },
+    "bc_manto": {
+      "chave": "bc_manto",
+      "nome": "Manto dos Touros Negros",
+      "obra": "Black Clover",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/bc_manto.webp",
+      "provisorio": true
+    },
+    "bc_comida": {
+      "chave": "bc_comida",
+      "nome": "Comida da Charmy",
+      "obra": "Black Clover",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/bc_comida.webp",
+      "provisorio": true
+    },
+    "sao_dark_repulser": {
+      "chave": "sao_dark_repulser",
+      "nome": "Dark Repulser",
+      "obra": "Sword Art Online",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/sao_dark_repulser.webp",
+      "provisorio": true
+    },
+    "sao_lambent": {
+      "chave": "sao_lambent",
+      "nome": "Lambent Light",
+      "obra": "Sword Art Online",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/sao_lambent.webp",
+      "provisorio": true
+    },
+    "sao_ceu_noturno": {
+      "chave": "sao_ceu_noturno",
+      "nome": "Espada do Céu Noturno",
+      "obra": "Sword Art Online",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/sao_ceu_noturno.webp",
+      "provisorio": true
+    },
+    "sao_starburst": {
+      "chave": "sao_starburst",
+      "nome": "Starburst Stream",
+      "obra": "Sword Art Online",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/sao_starburst.webp",
+      "provisorio": true
+    },
+    "sao_rosario": {
+      "chave": "sao_rosario",
+      "nome": "Mother's Rosario",
+      "obra": "Sword Art Online",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/sao_rosario.webp",
+      "provisorio": true
+    },
+    "sao_dual_blades": {
+      "chave": "sao_dual_blades",
+      "nome": "Dual Blades",
+      "obra": "Sword Art Online",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/sao_dual_blades.webp",
+      "provisorio": true
+    },
+    "sao_nervegear": {
+      "chave": "sao_nervegear",
+      "nome": "NerveGear",
+      "obra": "Sword Art Online",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/sao_nervegear.webp",
+      "provisorio": true
+    },
+    "sao_casaco": {
+      "chave": "sao_casaco",
+      "nome": "Coat of Midnight",
+      "obra": "Sword Art Online",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/sao_casaco.webp",
+      "provisorio": true
+    },
+    "sao_botas": {
+      "chave": "sao_botas",
+      "nome": "Botas de Couro de Aincrad",
+      "obra": "Sword Art Online",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/sao_botas.webp",
+      "provisorio": true
+    },
+    "sao_cristal": {
+      "chave": "sao_cristal",
+      "nome": "Cristal de Cura",
+      "obra": "Sword Art Online",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/sao_cristal.webp",
+      "provisorio": true
+    },
+    "nnt_gideon": {
+      "chave": "nnt_gideon",
+      "nome": "Gideon",
+      "obra": "Nanatsu no Taizai",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/nnt_gideon.webp",
+      "provisorio": true
+    },
+    "nnt_chastiefol": {
+      "chave": "nnt_chastiefol",
+      "nome": "Chastiefol",
+      "obra": "Nanatsu no Taizai",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/nnt_chastiefol.webp",
+      "provisorio": true
+    },
+    "nnt_rhitta": {
+      "chave": "nnt_rhitta",
+      "nome": "Rhitta",
+      "obra": "Nanatsu no Taizai",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/nnt_rhitta.webp",
+      "provisorio": true
+    },
+    "nnt_snatch": {
+      "chave": "nnt_snatch",
+      "nome": "Snatch",
+      "obra": "Nanatsu no Taizai",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/nnt_snatch.webp",
+      "provisorio": true
+    },
+    "nnt_hellblaze": {
+      "chave": "nnt_hellblaze",
+      "nome": "Chamas do Inferno",
+      "obra": "Nanatsu no Taizai",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nnt_hellblaze.webp",
+      "provisorio": true
+    },
+    "nnt_full_counter": {
+      "chave": "nnt_full_counter",
+      "nome": "Full Counter",
+      "obra": "Nanatsu no Taizai",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/nnt_full_counter.webp",
+      "provisorio": true
+    },
+    "nnt_imortalidade": {
+      "chave": "nnt_imortalidade",
+      "nome": "Imortalidade de Ban",
+      "obra": "Nanatsu no Taizai",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/nnt_imortalidade.webp",
+      "provisorio": true
+    },
+    "nnt_cla_demonio": {
+      "chave": "nnt_cla_demonio",
+      "nome": "Marca do Clã dos Demônios",
+      "obra": "Nanatsu no Taizai",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/nnt_cla_demonio.webp",
+      "provisorio": true
+    },
+    "nnt_armadura": {
+      "chave": "nnt_armadura",
+      "nome": "Armadura do Cavaleiro Sacro",
+      "obra": "Nanatsu no Taizai",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/nnt_armadura.webp",
+      "provisorio": true
+    },
+    "nnt_cerveja": {
+      "chave": "nnt_cerveja",
+      "nome": "Cerveja do Boar Hat",
+      "obra": "Nanatsu no Taizai",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/nnt_cerveja.webp",
+      "provisorio": true
+    },
+    "ga_tesoura": {
+      "chave": "ga_tesoura",
+      "nome": "Tesoura Gigante",
+      "obra": "Gachiakuta",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/ga_tesoura.webp",
+      "provisorio": true
+    },
+    "ga_luvas": {
+      "chave": "ga_luvas",
+      "nome": "Luvas de Rudo",
+      "obra": "Gachiakuta",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ga_luvas.webp",
+      "provisorio": true
+    },
+    "ga_corrente": {
+      "chave": "ga_corrente",
+      "nome": "Corrente Vital",
+      "obra": "Gachiakuta",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ga_corrente.webp",
+      "provisorio": true
+    },
+    "ga_sucata": {
+      "chave": "ga_sucata",
+      "nome": "Arma de Sucata",
+      "obra": "Gachiakuta",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/ga_sucata.webp",
+      "provisorio": true
+    },
+    "ga_jinki": {
+      "chave": "ga_jinki",
+      "nome": "Jinki Despertado",
+      "obra": "Gachiakuta",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ga_jinki.webp",
+      "provisorio": true
+    },
+    "ga_avalanche": {
+      "chave": "ga_avalanche",
+      "nome": "Ressonância do Abismo",
+      "obra": "Gachiakuta",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/ga_avalanche.webp",
+      "provisorio": true
+    },
+    "ga_faro": {
+      "chave": "ga_faro",
+      "nome": "Faro de Limpador",
+      "obra": "Gachiakuta",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ga_faro.webp",
+      "provisorio": true
+    },
+    "ga_mascara": {
+      "chave": "ga_mascara",
+      "nome": "Máscara de Gás",
+      "obra": "Gachiakuta",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/ga_mascara.webp",
+      "provisorio": true
+    },
+    "ga_jaqueta": {
+      "chave": "ga_jaqueta",
+      "nome": "Jaqueta de Limpador",
+      "obra": "Gachiakuta",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/ga_jaqueta.webp",
+      "provisorio": true
+    },
+    "ga_racao": {
+      "chave": "ga_racao",
+      "nome": "Ração do Abismo",
+      "obra": "Gachiakuta",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/ga_racao.webp",
+      "provisorio": true
+    },
+    "fr_cajado_fern": {
+      "chave": "fr_cajado_fern",
+      "nome": "Cajado de Fern",
+      "obra": "Frieren",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/fr_cajado_fern.webp",
+      "provisorio": true
+    },
+    "fr_machado": {
+      "chave": "fr_machado",
+      "nome": "Machado de Stark",
+      "obra": "Frieren",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/fr_machado.webp",
+      "provisorio": true
+    },
+    "fr_espada_heroi": {
+      "chave": "fr_espada_heroi",
+      "nome": "Espada do Herói Himmel",
+      "obra": "Frieren",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/fr_espada_heroi.webp",
+      "provisorio": true
+    },
+    "fr_flores": {
+      "chave": "fr_flores",
+      "nome": "Magia do Campo de Flores",
+      "obra": "Frieren",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/fr_flores.webp",
+      "provisorio": true
+    },
+    "fr_raio": {
+      "chave": "fr_raio",
+      "nome": "Magia do Raio",
+      "obra": "Frieren",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/fr_raio.webp",
+      "provisorio": true
+    },
+    "fr_ceu": {
+      "chave": "fr_ceu",
+      "nome": "Magia do Céu Estrelado",
+      "obra": "Frieren",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/fr_ceu.webp",
+      "provisorio": true
+    },
+    "fr_defensiva": {
+      "chave": "fr_defensiva",
+      "nome": "Magia Defensiva",
+      "obra": "Frieren",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/fr_defensiva.webp",
+      "provisorio": true
+    },
+    "fr_ocultar": {
+      "chave": "fr_ocultar",
+      "nome": "Ocultação de Mana",
+      "obra": "Frieren",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/fr_ocultar.webp",
+      "provisorio": true
+    },
+    "fr_manto": {
+      "chave": "fr_manto",
+      "nome": "Manto de Viagem",
+      "obra": "Frieren",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/fr_manto.webp",
+      "provisorio": true
+    },
+    "fr_doces": {
+      "chave": "fr_doces",
+      "nome": "Doces da Vila",
+      "obra": "Frieren",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/fr_doces.webp",
+      "provisorio": true
+    },
+    "csm_laminas": {
+      "chave": "csm_laminas",
+      "nome": "Lâminas de Motosserra",
+      "obra": "Chainsaw Man",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/csm_laminas.webp",
+      "provisorio": true
+    },
+    "csm_katana": {
+      "chave": "csm_katana",
+      "nome": "Lâmina do Demônio Katana",
+      "obra": "Chainsaw Man",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/csm_katana.webp",
+      "provisorio": true
+    },
+    "csm_raposa": {
+      "chave": "csm_raposa",
+      "nome": "Contrato da Raposa",
+      "obra": "Chainsaw Man",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/csm_raposa.webp",
+      "provisorio": true
+    },
+    "csm_sangue": {
+      "chave": "csm_sangue",
+      "nome": "Demônio Sangue",
+      "obra": "Chainsaw Man",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/csm_sangue.webp",
+      "provisorio": true
+    },
+    "csm_arma": {
+      "chave": "csm_arma",
+      "nome": "Demônio Arma de Fogo",
+      "obra": "Chainsaw Man",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/csm_arma.webp",
+      "provisorio": true
+    },
+    "csm_futuro": {
+      "chave": "csm_futuro",
+      "nome": "Demônio do Futuro",
+      "obra": "Chainsaw Man",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/csm_futuro.webp",
+      "provisorio": true
+    },
+    "csm_pochita": {
+      "chave": "csm_pochita",
+      "nome": "Coração de Pochita",
+      "obra": "Chainsaw Man",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/csm_pochita.webp",
+      "provisorio": true
+    },
+    "csm_jaqueta": {
+      "chave": "csm_jaqueta",
+      "nome": "Jaqueta de Caçador de Demônios",
+      "obra": "Chainsaw Man",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/csm_jaqueta.webp",
+      "provisorio": true
+    },
+    "csm_tenis": {
+      "chave": "csm_tenis",
+      "nome": "Tênis do Denji",
+      "obra": "Chainsaw Man",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/csm_tenis.webp",
+      "provisorio": true
+    },
+    "csm_pao": {
+      "chave": "csm_pao",
+      "nome": "Pão com Geleia",
+      "obra": "Chainsaw Man",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/csm_pao.webp",
+      "provisorio": true
+    },
+    "mob_faca": {
+      "chave": "mob_faca",
+      "nome": "Faca de Choque da Garra",
+      "obra": "Mob Psycho 100",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/mob_faca.webp",
+      "provisorio": true
+    },
+    "mob_taco": {
+      "chave": "mob_taco",
+      "nome": "Taco Psíquico",
+      "obra": "Mob Psycho 100",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/mob_taco.webp",
+      "provisorio": true
+    },
+    "mob_salt": {
+      "chave": "mob_salt",
+      "nome": "Salt Splash",
+      "obra": "Mob Psycho 100",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/mob_salt.webp",
+      "provisorio": true
+    },
+    "mob_teru": {
+      "chave": "mob_teru",
+      "nome": "Barreira de Teru",
+      "obra": "Mob Psycho 100",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/mob_teru.webp",
+      "provisorio": true
+    },
+    "mob_ritsu": {
+      "chave": "mob_ritsu",
+      "nome": "Telecinese de Ritsu",
+      "obra": "Mob Psycho 100",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/mob_ritsu.webp",
+      "provisorio": true
+    },
+    "mob_dimple": {
+      "chave": "mob_dimple",
+      "nome": "Dimple",
+      "obra": "Mob Psycho 100",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/mob_dimple.webp",
+      "provisorio": true
+    },
+    "mob_cem": {
+      "chave": "mob_cem",
+      "nome": "???%",
+      "obra": "Mob Psycho 100",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/mob_cem.webp",
+      "provisorio": true
+    },
+    "mob_faixa": {
+      "chave": "mob_faixa",
+      "nome": "Faixa do Clube de Musculação",
+      "obra": "Mob Psycho 100",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/mob_faixa.webp",
+      "provisorio": true
+    },
+    "mob_uniforme": {
+      "chave": "mob_uniforme",
+      "nome": "Uniforme do Colégio Salt",
+      "obra": "Mob Psycho 100",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/mob_uniforme.webp",
+      "provisorio": true
+    },
+    "mob_ramen": {
+      "chave": "mob_ramen",
+      "nome": "Ramen do Reigen",
+      "obra": "Mob Psycho 100",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/mob_ramen.webp",
+      "provisorio": true
+    },
+    "ygo_mago_negro": {
+      "chave": "ygo_mago_negro",
+      "nome": "Mago Negro",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ygo_mago_negro.webp",
+      "provisorio": true
+    },
+    "ygo_dragao_branco": {
+      "chave": "ygo_dragao_branco",
+      "nome": "Dragão Branco de Olhos Azuis",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/ygo_dragao_branco.webp",
+      "provisorio": true
+    },
+    "ygo_espadas": {
+      "chave": "ygo_espadas",
+      "nome": "Espadas da Luz Reveladora",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ygo_espadas.webp",
+      "provisorio": true
+    },
+    "ygo_kuriboh": {
+      "chave": "ygo_kuriboh",
+      "nome": "Kuriboh",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/ygo_kuriboh.webp",
+      "provisorio": true
+    },
+    "ygo_espelho": {
+      "chave": "ygo_espelho",
+      "nome": "Força Espelho",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ygo_espelho.webp",
+      "provisorio": true
+    },
+    "ygo_olho": {
+      "chave": "ygo_olho",
+      "nome": "Olho do Milênio",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/ygo_olho.webp",
+      "provisorio": true
+    },
+    "ygo_exodia": {
+      "chave": "ygo_exodia",
+      "nome": "Exodia, o Proibido",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/ygo_exodia.webp",
+      "provisorio": true
+    },
+    "ygo_enigma": {
+      "chave": "ygo_enigma",
+      "nome": "Enigma do Milênio",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/ygo_enigma.webp",
+      "provisorio": true
+    },
+    "ygo_jaqueta": {
+      "chave": "ygo_jaqueta",
+      "nome": "Jaqueta de Duelista",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/ygo_jaqueta.webp",
+      "provisorio": true
+    },
+    "ygo_pote": {
+      "chave": "ygo_pote",
+      "nome": "Pote da Ganância",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/ygo_pote.webp",
+      "provisorio": true
+    },
+    "ror_monohoshizao": {
+      "chave": "ror_monohoshizao",
+      "nome": "Monohoshizao",
+      "obra": "Record of Ragnarok",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ror_monohoshizao.webp",
+      "provisorio": true
+    },
+    "ror_tridente": {
+      "chave": "ror_tridente",
+      "nome": "Tridente de Poseidon",
+      "obra": "Record of Ragnarok",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ror_tridente.webp",
+      "provisorio": true
+    },
+    "ror_mjolnir": {
+      "chave": "ror_mjolnir",
+      "nome": "Mjölnir",
+      "obra": "Record of Ragnarok",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/ror_mjolnir.webp",
+      "provisorio": true
+    },
+    "ror_sumo": {
+      "chave": "ror_sumo",
+      "nome": "Sumô de Raiden",
+      "obra": "Record of Ragnarok",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/ror_sumo.webp",
+      "provisorio": true
+    },
+    "ror_nevoa": {
+      "chave": "ror_nevoa",
+      "nome": "Neblina de Londres",
+      "obra": "Record of Ragnarok",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ror_nevoa.webp",
+      "provisorio": true
+    },
+    "ror_olhos_adao": {
+      "chave": "ror_olhos_adao",
+      "nome": "Olhos de Adão",
+      "obra": "Record of Ragnarok",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ror_olhos_adao.webp",
+      "provisorio": true
+    },
+    "ror_volund": {
+      "chave": "ror_volund",
+      "nome": "Völundr",
+      "obra": "Record of Ragnarok",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ror_volund.webp",
+      "provisorio": true
+    },
+    "ror_elmo": {
+      "chave": "ror_elmo",
+      "nome": "Elmo de Valquíria",
+      "obra": "Record of Ragnarok",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/ror_elmo.webp",
+      "provisorio": true
+    },
+    "ror_armadura": {
+      "chave": "ror_armadura",
+      "nome": "Armadura do Valhalla",
+      "obra": "Record of Ragnarok",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/ror_armadura.webp",
+      "provisorio": true
+    },
+    "ror_hidromel": {
+      "chave": "ror_hidromel",
+      "nome": "Hidromel do Valhalla",
+      "obra": "Record of Ragnarok",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/ror_hidromel.webp",
+      "provisorio": true
+    },
+    "opm_genos": {
+      "chave": "opm_genos",
+      "nome": "Canhão Incinerador de Genos",
+      "obra": "One Punch Man",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/opm_genos.webp",
+      "provisorio": true
+    },
+    "opm_atomic": {
+      "chave": "opm_atomic",
+      "nome": "Espada do Samurai Atômico",
+      "obra": "One Punch Man",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/opm_atomic.webp",
+      "provisorio": true
+    },
+    "opm_soco_normal": {
+      "chave": "opm_soco_normal",
+      "nome": "Soco Normal",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/opm_soco_normal.webp",
+      "provisorio": true
+    },
+    "opm_punho_agua": {
+      "chave": "opm_punho_agua",
+      "nome": "Punho Fluindo da Água",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/opm_punho_agua.webp",
+      "provisorio": true
+    },
+    "opm_tatsumaki": {
+      "chave": "opm_tatsumaki",
+      "nome": "Telecinese de Tatsumaki",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/opm_tatsumaki.webp",
+      "provisorio": true
+    },
+    "opm_soco_serio": {
+      "chave": "opm_soco_serio",
+      "nome": "Soco Sério",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/opm_soco_serio.webp",
+      "provisorio": true
+    },
+    "opm_garou": {
+      "chave": "opm_garou",
+      "nome": "Modo Monstro de Garou",
+      "obra": "One Punch Man",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/opm_garou.webp",
+      "provisorio": true
+    },
+    "opm_luvas": {
+      "chave": "opm_luvas",
+      "nome": "Luvas Vermelhas do Saitama",
+      "obra": "One Punch Man",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/opm_luvas.webp",
+      "provisorio": true
+    },
+    "opm_botas": {
+      "chave": "opm_botas",
+      "nome": "Botas Vermelhas do Saitama",
+      "obra": "One Punch Man",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/opm_botas.webp",
+      "provisorio": true
+    },
+    "opm_promocao": {
+      "chave": "opm_promocao",
+      "nome": "Promoção do Supermercado",
+      "obra": "One Punch Man",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/opm_promocao.webp",
+      "provisorio": true
     }
   },
   "inimigos": [

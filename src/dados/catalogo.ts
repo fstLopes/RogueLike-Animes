@@ -3,7 +3,7 @@
 // habilidade, especial ou formas e registre a animação em src/animacoes/registro.ts.
 // O teste tests/animacoes.test.ts falha se alguma ação ficar sem animação.
 import type { Item, Raridade, Slot, TipoDeDano } from "../dominio/tipos.ts";
-import { exclusivosDoArsenal, itensDoArsenal } from "./arsenal/index.ts";
+import { exclusivosDoArsenal, itensDoArsenal, itensDosOutrosAnimes } from "./arsenal/index.ts";
 import { itensDaExpansao } from "./expansao.ts";
 
 export const raridades = ["Comum", "Rara", "Épica", "Lendária", "Mítica"] as const;
@@ -610,7 +610,7 @@ export const catalogo: Record<string, Item> = {
 
 /** Itens que só caem de inimigos e nunca aparecem em ofertas. */
 for (const item of itensDaExpansao) catalogo[item.chave] = item;
-for (const item of itensDoArsenal) {
+for (const item of [...itensDoArsenal, ...itensDosOutrosAnimes]) {
   if (catalogo[item.chave]) throw new Error("Chave de item repetida: " + item.chave);
   catalogo[item.chave] = item;
 }

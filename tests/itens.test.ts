@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { TOTAL_DE_ANDARES } from "../src/dados/andares.ts";
 import { describe, test } from "node:test";
 import { exclusivos, catalogo } from "../src/dados/catalogo.ts";
+import { itensDosOutrosAnimes, itensSoDasTorres } from "../src/dados/arsenal/index.ts";
+import { obrasDasTorres } from "../src/dados/torres.ts";
 import { inimigoDoAndar } from "../src/dados/inimigos.ts";
 import type { EventoDoTurno } from "../src/dominio/tipos.ts";
 import { aleatorioComSemente, aleatorioFixo } from "../src/motor/aleatorio.ts";
@@ -76,9 +78,10 @@ describe("recompensas com aleatoriedade controlada", () => {
 
   test("sorteio baixo dá item comum; sorteio alto, mítico", () => {
     const estado = estadoInicial();
-    const [comum] = sortearOferta(estado, 1, aleatorioFixo([0, 0]));
+    // Na Torre clássica o 1º sorteio de cada item decide se ele vem do anime da seção.
+    const [comum] = sortearOferta(estado, 1, aleatorioFixo([0, 0, 0]));
     assert.equal(catalogo[comum!]?.raridade, 0);
-    const [mitico] = sortearOferta(estado, 1, aleatorioFixo([0.9999, 0]));
+    const [mitico] = sortearOferta(estado, 1, aleatorioFixo([0.9999, 0.9999, 0]));
     assert.equal(catalogo[mitico!]?.raridade, 4);
   });
 
@@ -131,5 +134,23 @@ describe("equipamento", () => {
     const estado = cenario({ foraDeCombate: true, itens: [{ chave: "marine" }, { chave: "zabuza", equipar: false }] });
     equiparMelhores(estado);
     assert.deepEqual(estado.equipados.arma, [idDoItem(estado, "zabuza")]);
+  });
+});
+
+describe("outros animes", () => {
+  test("toda obra do catálogo tem pelo menos 10 itens", () => {
+    const porObra = new Map<string, number>();
+    for (const item of Object.values(catalogo)) porObra.set(item.obra, (porObra.get(item.obra) ?? 0) + 1);
+    const poucos = [...porObra].filter(([, n]) => n < 10);
+    assert.deepEqual(poucos, []);
+  });
+
+  test("os itens dos outros animes são ofertáveis em todas as torres e nenhum é exclusivo", () => {
+    assert.equal(itensDosOutrosAnimes.length, 170);
+    for (const item of itensDosOutrosAnimes) {
+      assert.ok(!exclusivos.has(item.chave), item.chave);
+      assert.ok(!itensSoDasTorres.has(item.chave), item.chave);
+      assert.ok(!obrasDasTorres.includes(item.obra), item.obra);
+    }
   });
 });

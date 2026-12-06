@@ -12,6 +12,11 @@ export interface ItemDoCenario {
 }
 
 export interface Cenario {
+  /**
+   * Andar da jornada original (1 a 20). A Torre clássica de 160 andares mantém as quatro
+   * regiões originais (East Blue 1–5, País das Ondas 21–25, Castelo Infinito 56–60 e
+   * Arena do Ki 61–65), então o cenário cai no mesmo inimigo (Buggy, Zabuza, Kokushibo…).
+   */
   andar?: number;
   nivel?: number;
   itens?: ItemDoCenario[];
@@ -22,7 +27,7 @@ export interface Cenario {
 
 export function cenario(c: Cenario = {}): EstadoDaPartida {
   const estado = estadoInicial();
-  estado.andar = c.andar ?? 1;
+  estado.andar = andarNaClassica(c.andar ?? 1);
   estado.nivel = c.nivel ?? 1;
   Object.assign(estado.bonus, c.bonus ?? {});
   for (const definido of c.itens ?? []) {
@@ -41,6 +46,12 @@ export function cenario(c: Cenario = {}): EstadoDaPartida {
     entrarNaSala(estado, "combate", aleatorioFixo([0.5]));
   }
   return estado;
+}
+
+/** Andar da jornada original → andar com o mesmo inimigo na Torre clássica atual. */
+export function andarNaClassica(andarOriginal: number): number {
+  const deslocamento = [0, 15, 45, 45][Math.floor((andarOriginal - 1) / 5)] ?? 0;
+  return andarOriginal + deslocamento;
 }
 
 export function idDoItem(estado: EstadoDaPartida, chave: string): number {

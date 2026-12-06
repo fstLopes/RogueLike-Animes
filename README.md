@@ -1,7 +1,7 @@
 # Torre do Eclipse
 
-Roguelike de navegador com combate por turnos: nove torres (420 andares no total),
-rotas, eventos, lojas, descanso, maestria de itens, transformações e 437 itens.
+Roguelike de navegador com combate por turnos: nove torres (560 andares no total),
+rotas, eventos, lojas, descanso, maestria de itens, transformações e 605 itens.
 
 **[Jogue no navegador](https://fstlopes.github.io/RogueLike-Animes/)**
 
@@ -15,6 +15,39 @@ npm run dev
 ```
 
 Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requisitos](#requisitos) para ver as versões e dependências.
+
+## Torre clássica: 20 andares de cada anime
+
+- A Torre clássica agora tem **160 andares**: 20 de cada um dos 8 animes com torre,
+  na ordem das torres (One Piece, Naruto, Demon Slayer, Dragon Ball, Jujutsu Kaisen,
+  Bleach, Hunter × Hunter e Attack on Titan). Cada anime tem 4 regiões de 5 andares;
+  o último chefe é o Titã Fundador.
+- Cada região é um arco da torre daquele anime (os três últimos inimigos comuns, o
+  subchefe e o chefe do arco, com retratos e técnicas) ou uma das quatro regiões da
+  jornada original (East Blue, País das Ondas, Castelo Infinito e Arena do Ki), que
+  continuam com os mesmos inimigos, drops exclusivos e treinos. A lista fica em
+  `src/dados/torres/classica.ts`.
+- A força segue a curva das torres de 50 andares esticada para 160, com reforço de
+  10% de vida e 8% de ataque (`FORCA_DA_CLASSICA`). Nível máximo 30; cada nível custa
+  o triplo do XP de uma torre de anime.
+- Na seção de cada anime, as ofertas favorecem aquele anime e incluem o arsenal dele.
+- A trilha lateral mostra a região atual aberta e resume os outros animes numa linha.
+- O teste de equivalência continua jogando a jornada original de 20 andares: as regras
+  originais ligam `torreClassicaOriginal` em `src/motor/regras.ts`.
+- Vitórias antigas da Torre clássica (20 andares) podem continuar no andar 21.
+
+## Outros animes: 10 itens novos para cada
+
+- As 17 obras sem torre própria (My Hero Academia, Tokyo Ghoul, Fullmetal Alchemist,
+  Berserk, Fate, JoJo, Solo Leveling, Black Clover, Sword Art Online, Nanatsu no
+  Taizai, Gachiakuta, Frieren, Chainsaw Man, Mob Psycho 100, Yu-Gi-Oh!, Record of
+  Ragnarok e One Punch Man) ganharam 10 itens cada (170 no total), em
+  `src/dados/outros-animes.ts`. Agora toda obra tem pelo menos 10 itens.
+- Usam o formato compacto do arsenal (descrição e animação geradas) e aparecem nas
+  ofertas de todas as torres. Transformações novas: Full Cowl 100% e 8%, Kakuja
+  Centopeia, Transmutação sem Círculo, Fúria do Berserker, Forma Demônio Negro, Modo
+  Assalto, Forma Híbrida, Modo ???% de Mob e Garou Monstro.
+- **Ícones provisórios** gerados com `npx tsx ferramentas/icones/provisorios.ts outros`.
 
 ## Torres novas
 
@@ -44,9 +77,8 @@ Abra [http://localhost:5173](http://localhost:5173) no navegador. Consulte [Requ
   quase toda derrota acontecia no último andar.
 - **Nível:** subir pede 3 XP até o nível 5 e 1 XP a mais a cada 5 níveis. Quem luta em
   quase todo andar termina a torre perto do nível 25 (antes, por volta do 17).
-- **Torre clássica:** os inimigos ganham força aos poucos, até +85% de vida e +70% de
-  ataque no andar 20; o 1º andar continua igual. O ajuste fica em `regras.ts`
-  (`forcaDaTorreClassica`), então o teste de equivalência com o jogo original não muda.
+- **Torre clássica:** usa a curva das torres de anime esticada para 160 andares, com
+  `FORCA_DA_CLASSICA` em `src/dados/torres.ts` (veja a seção da Torre clássica acima).
 
 ## Novidades da v2.5 · regras de combate
 
@@ -122,7 +154,7 @@ Na tela inicial você escolhe a torre:
 | **Naruto** | País das Ondas (Zabuza) · Exame Chūnin (Gaara) · Resgate do Sasuke (Sasuke) · Akatsuki (Itachi) · Quarta Guerra (Madara) |
 | **Demon Slayer** | Monte Fujikasane (Kyogai) · Natagumo (Rui) · Trem Infinito (Akaza) · Distrito e Vila (Gyutaro) · Castelo Infinito (Muzan) |
 | **Dragon Ball** | Clássico (Piccolo Daimaoh) · Saiyajin (Vegeta) · Namek (Freeza) · Androides (Cell) · Majin Buu (Majin Buu) |
-| **Torre clássica** | a jornada de 20 andares da v2.1, sem mudanças |
+| **Torre clássica** | 20 andares de cada anime com torre (160 no total) |
 
 - Cada torre de anime tem **50 andares em 5 arcos de 10**. Os andares 1–4 e 6–9 de
   cada arco usam quatro inimigos do arco (a segunda volta é mais forte), o 5º é um
@@ -134,7 +166,7 @@ Na tela inicial você escolhe a torre:
   Susanoo, Oito Portões, Marca do Caçador, Kaioken, Super Saiyajin 2 e 3, Blue,
   Ultra Instinto, Vegetto, Gotenks, Oozaru…).
 - Nas ofertas de uma torre, cada item tem 60% de chance de vir daquele anime; o
-  resto vem do catálogo inteiro. Os itens novos não aparecem na torre clássica.
+  resto vem do catálogo inteiro. Na torre clássica, só o arsenal do anime da seção atual aparece.
 - Nível máximo 30 nas torres de anime, com XP crescente por nível.
 - Saves antigos continuam funcionando e abrem na torre clássica (save v3).
 
@@ -417,7 +449,8 @@ Para expandir:
 - **Item de anime novo**: uma linha em `src/dados/arsenal/<anime>.ts` (efeitos, ícone,
   desenho da animação); a animação e a descrição são geradas.
 - **Torre, arco ou inimigo novo**: `src/dados/torres/conteudo.ts` (a força vem da
-  curva em `src/dados/torres.ts`). A torre clássica usa `inimigos.ts` e `andares.ts`.
+  curva em `src/dados/torres.ts`). A torre clássica junta arcos das torres de anime e as
+  regiões originais (`inimigos.ts` e `andares.ts`) em `src/dados/torres/classica.ts`.
 - **Mudança no formato do save**: aumente `VERSAO_ATUAL` e adicione a migração em
   `src/salvamento/migracoes.ts`.
 

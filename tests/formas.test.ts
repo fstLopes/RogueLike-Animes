@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { aleatorioFixo } from "../src/motor/aleatorio.ts";
+import { inimigoDaPartida } from "../src/dados/torres.ts";
 import { acoesDisponiveis, opcoesDeForma, resolverTurno } from "../src/motor/combate.ts";
 import { duracaoDaForma } from "../src/motor/consultas.ts";
 import { cenario, idDoItem } from "./ajudantes/cenario.ts";
@@ -98,7 +99,7 @@ describe("ciclo da transformação", () => {
     const r = resolverTurno(estado, "forma:" + idDoItem(estado, "kurama") + ":forma:modo-chakra-da-kurama", rng);
     const depois = resolverTurno(r.estado, "soco", rng);
     const dano = depois.eventos.find((e) => e.tipo === "danoNoJogador") as { valor: number };
-    // 2º turno = ataque comum do 1º andar (8) − defesa da forma (5)
-    assert.equal(dano.valor, 8 - 5);
+    // 2º turno = ataque comum do 1º andar − defesa da forma (5)
+    assert.equal(dano.valor, inimigoDaPartida(estado).ataque - 5);
   });
 });

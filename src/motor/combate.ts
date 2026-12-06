@@ -381,7 +381,7 @@ export function opcoesDeForma(estado: EstadoDaPartida): OpcaoDeForma[] {
 function vencer(estado: EstadoDaPartida, aleatorio: Aleatorio, eventos: EventoDoTurno[], golpeFinal: string): void {
   const inimigo = inimigoDaPartida(estado);
   const chefe = andarDaTorre(estado).chefe;
-  const moedas = moedasDaVitoria(estado.andar, chefe);
+  const moedas = moedasDaVitoria(Math.round(torreDe(estado).andarNaCurva(estado.andar)), chefe);
   const xp = xpDaVitoria(chefe, torreDe(estado).xpPorVitoria);
   estado.moedas += moedas;
   ganharXp(estado, xp, eventos);

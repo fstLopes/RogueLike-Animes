@@ -2,6 +2,7 @@
 // de anime que ainda não têm ilustração em public/icones/.
 //
 // Uso: npx tsx ferramentas/icones/provisorios.ts <id-da-torre> [<id-da-torre>…]
+//      npx tsx ferramentas/icones/provisorios.ts outros   (itens dos outros animes, sem torre)
 // (CHROME_PATH aponta para outro Chromium, como nos testes de navegador.)
 //
 // Cada item vira um emblema na cor do item, com a forma do slot (lâmina, orbe,
@@ -16,7 +17,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
-import { iconesDoArsenal, itensDoArsenal } from "../../src/dados/arsenal/index.ts";
+import { iconesDoArsenal, itensDoArsenal, itensDosOutrosAnimes } from "../../src/dados/arsenal/index.ts";
 import { catalogo, raridades } from "../../src/dados/catalogo.ts";
 import { torres } from "../../src/dados/torres.ts";
 import type { IdDaTorre, Slot } from "../../src/dominio/tipos.ts";
@@ -248,12 +249,14 @@ function refazerGaleria(): void {
     ),
   ];
   html = html.replace(/<main>[\s\S]*<\/main>/, `<main>${artigos.join("")}</main>`);
-  const obras = [...new Set(manifesto.inimigos.map((m) => m.obra))];
-  const torresDeAnime = obras.length;
+  const obrasDasTorres = [...new Set(manifesto.inimigos.map((m) => m.obra))];
+  const torresDeAnime = obrasDasTorres.length;
+  const obras = [...obrasDasTorres, ...new Set(Object.values(manifesto.itens).map((i) => i.obra).filter((o) => !obrasDasTorres.includes(o)))];
+  const temOutros = obras.length > torresDeAnime;
   const porExtenso = ["zero", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"][torresDeAnime] ?? String(torresDeAnime);
   html = html.replace(
     /<header><h1>Ícones da Torre do Eclipse<\/h1><p>[^<]*<\/p><\/header>/,
-    `<header><h1>Ícones da Torre do Eclipse</h1><p>${Object.keys(manifesto.itens).length} itens e ${manifesto.inimigos.length} inimigos das ${porExtenso} torres de anime.</p></header>`,
+    `<header><h1>Ícones da Torre do Eclipse</h1><p>${Object.keys(manifesto.itens).length} itens e ${manifesto.inimigos.length} inimigos das ${porExtenso} torres de anime${temOutros ? " e dos outros animes" : ""}.</p></header>`,
   );
   html = html.replace(/(<select id="obra"><option value="">Todos<\/option>)[\s\S]*?(<\/select>)/, `$1${obras.map((o) => `<option>${esc(o)}</option>`).join("")}$2`);
   writeFileSync(arquivo, comFimDeLinha(original, html));
@@ -271,12 +274,22 @@ function refazerListaDoCodigo(): void {
 }
 
 async function main(): Promise<void> {
-  const ids = process.argv.slice(2) as IdDaTorre[];
-  if (!ids.length || ids.some((id) => !torres[id] || id === "classica")) {
-    console.error("Uso: npx tsx ferramentas/icones/provisorios.ts <id-da-torre-de-anime>…");
+  const argumentos = process.argv.slice(2);
+  const outros = argumentos.includes("outros");
+  const ids = argumentos.filter((a) => a !== "outros") as IdDaTorre[];
+  if ((!ids.length && !outros) || ids.some((id) => !torres[id] || id === "classica")) {
+    console.error("Uso: npx tsx ferramentas/icones/provisorios.ts <id-da-torre-de-anime>… | outros");
     process.exit(1);
   }
   const trabalhos: { arquivo: string; svg: string }[] = [];
+  if (outros) {
+    for (const item of itensDosOutrosAnimes) {
+      if (manifesto.itens[item.chave]) continue;
+      const arquivo = `itens/${item.chave}.webp`;
+      manifesto.itens[item.chave] = { chave: item.chave, nome: item.nome, obra: item.obra, slot: item.slot, raridade: item.raridade, arquivo, provisorio: true };
+      trabalhos.push({ arquivo, svg: svgDoItem(item.chave) });
+    }
+  }
   for (const id of ids) {
     const torre = torres[id];
     const obra = torre.obra!;

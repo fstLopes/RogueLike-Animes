@@ -113,8 +113,8 @@ function telaDeVitoria(estado: EstadoDaPartida): string {
   const total = estado.andar;
   const torre = torreDe(estado);
   const chefe = andarDaTorre(estado).inimigo.nome;
-  // Saves da v1 terminavam no andar 10 da torre clássica: dá para seguir para o 11.
-  const continuar = torre.id === "classica" && total === 10 ? botao("rota", "combate", "Continuar no andar 11", "button primary grande") : "";
+  // Vitórias antigas da torre clássica (10 ou 20 andares) podem seguir subindo.
+  const continuar = torre.id === "classica" && total < torre.total ? botao("rota", "combate", `Continuar no andar ${total + 1}`, "button primary grande") : "";
   const destaque = maiorRecompensa(estado);
   const dados = destaque ? dadosDoItem(destaque) : null;
   const resumo =
