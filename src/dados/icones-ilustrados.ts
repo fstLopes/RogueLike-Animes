@@ -557,10 +557,30 @@ export function iconeIlustradoDoItem(chave: string): string | undefined {
   if (itensIlustrados.has(chave)) return "./icones/itens/" + chave + ".webp";
 }
 
+/** Ícone da Torre Clássica (carta da tela inicial e jornada salva). */
+export const ICONE_DA_TORRE_CLASSICA = "./icones/torre-classica.webp";
+
+/** Retratos inéditos dos inimigos que só existem na torre clássica. */
+const retratosDaClassica: Readonly<Record<string, string>> = {
+  Marinheiro: "inimigos/classica/01.webp",
+  "Pirata de Buggy": "inimigos/classica/02.webp",
+  "Atirador pirata": "inimigos/classica/03.webp",
+  "Espadachim pirata": "inimigos/classica/04.webp",
+  "Ninja renegado": "inimigos/classica/05.webp",
+  "Usuário de senbon": "inimigos/classica/06.webp",
+  "Espadachim da Névoa": "inimigos/classica/07.webp",
+  "Demônio do Portão": "inimigos/classica/08.webp",
+};
+
 /** Retratos por nome, para a torre clássica reaproveitar os das torres de anime. */
 let retratosPorNome: Map<string, string> | null = null;
 
-function retratoPorNome(nome: string): string | undefined {
+/**
+ * Retrato de um inimigo da torre clássica pelo nome: primeiro os retratos inéditos
+ * da clássica, depois o mesmo retrato usado nas torres de anime.
+ */
+export function retratoPorNome(nome: string): string | undefined {
+  if (Object.hasOwn(retratosDaClassica, nome)) return "./icones/" + retratosDaClassica[nome];
   if (!retratosPorNome) {
     retratosPorNome = new Map();
     for (const id of idsDasTorres) {
@@ -576,7 +596,8 @@ function retratoPorNome(nome: string): string | undefined {
 
 export function retratoDoAndar(torre: IdDaTorre, andar: number): string | undefined {
   // Na torre clássica, inimigos que também aparecem nas torres de anime (Buggy,
-  // Zabuza, Haku, Kokushibo, Vegeta…) usam o mesmo retrato; os outros mantêm o símbolo.
+  // Zabuza, Haku, Kokushibo, Vegeta…) usam o mesmo retrato; os genéricos da clássica
+  // (marinheiros, piratas, ninjas, Demônio do Portão) têm retratos próprios.
   if (torre === "classica") {
     const nome = torres.classica.andares[andar - 1]?.inimigo.nome;
     return nome ? retratoPorNome(nome) : undefined;
